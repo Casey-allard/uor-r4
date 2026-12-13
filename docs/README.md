@@ -11,11 +11,14 @@
 |---|---|
 | **Milestones** | **1 of 8** complete (M1, 30 Oct 2026) |
 | **Qualified model** | M1 discrete pair, two integer artifacts, two seeds, six bars |
-| **Current model line** | 44.2 M-parameter dense ternary core on a 941 M-token reasoning corpus |
+| **Active line (since 8 Dec)** | [R4](r4-line/README.md), in `Casey-allard/R4`: UORL v7/v8 trained; v9 forward pass built, untrained; Hopf weight-code primitives built, not wired; to merge back here |
+| **Last uor-r4 model line** | 44.2 M-parameter dense ternary core on a 941 M-token reasoning corpus (late Nov; superseded) |
 | **Best measured backend** | **5.4984 bits** at 12,288 steps and 256 rivals, against the 86k sheet core's 5.6238 |
 | **Best measured geometric stack** | **0.292 bits** behind a matched transformer of the same core size |
 | **Open** | Ranking degrades after ~4,096 steps; the D87 count-model comparison; the M2 panel is unused |
 | **Products shipped** | None |
+
+**The active work is in R4.** Since 8 December 2026 the live model line runs in [`Casey-allard/R4`](https://github.com/Casey-allard/R4); this book is the record to 12 December. Start with [the R4 line](r4-line/README.md) for today's status, and the [errata](r4-line/thesis-errata.md) for corrections to the 13 December thesis.
 
 **The canonical synthesis is the [research journal](research/JOURNAL.md):** every line, what it showed, what it closed, where it stopped and how it could resume. Start there for the state of the research; use [where we are](start/where-we-are.md) for the measured evidence behind each number.
 
@@ -24,7 +27,7 @@
 | If you want to… | Start here |
 |---|---|
 | Understand the idea in five minutes | [What UOR-R4 is](start/what-is-uor-r4.md), then the [glossary](start/glossary.md) and [FAQ](start/faq.md) |
-| See the measured state, with numbers | [Where we are](start/where-we-are.md), [PLAN](../PLAN.md) and rendered [STATE](../STATE.md) |
+| See the measured state, with numbers | [The R4 line](r4-line/README.md) for the active work; [where we are](start/where-we-are.md), [PLAN](../PLAN.md) and rendered [STATE](../STATE.md) for this repository's record |
 | Know where it is going | [Where we're going](start/where-were-going.md) and the milestone table in [ROADMAP](../ROADMAP.md) |
 | See each transformer part beside its replacement | [Transformer vs geometry](start/transformer-vs-geometry.md) |
 | Find your way around the folders | [How the repository is laid out](start/repository-layout.md) |

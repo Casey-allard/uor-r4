@@ -9,6 +9,15 @@ closes only when its full bar is met on a saved model. The evidence and limitati
 
 The current experiment asks whether geometric reads improve on a count model at equal memory. It has separate tests for predictive quality, grounded replies, resident bytes and laptop decode speed. [Written-state decision](docs/loop/tasks/written-state-count-model/claude-409/DECISION.md)
 
+**Since 8 Dec 2026: the R4 line.** The active model work has moved to
+[`Casey-allard/R4`](https://github.com/Casey-allard/R4), which measures progress by its own gates
+(Gate 0 to Gate 2E) and rungs rather than M1–M8; the owner plans to merge it back here, and how its
+gates map onto these milestones is not yet decided. On 13 December the owner set R4's target: Hopf
+S³ → S² × S¹ weights trained natively, Cl(0,6) holonomy, nested S³ harmonics with structured Lie
+growth, Cayley–Dickson or SpiralCore attention with a Kuramoto clock, over 10,000 tokens per second
+in the browser, at least DeepSeek V4.1 Flash-level ability, and under 1 GB on Hugging Face. Status
+of each piece: [the R4 line](docs/r4-line/README.md).
+
 | Milestone | Bar to close it | Status |
 |---|---|---|
 | [M1 Language base](https://github.com/UOR-Foundation/uor-r4/issues/2029) | **Original D39 bar, preserved at item start:** one saved discrete model: the right answer reachable (within the candidates the model opens) at ≥ 4,894 of 14,287 positions before training and kept on both seeds; more than 16 of the 256 address cells in use (the occupancy gate, [D39](docs/integration/DECISIONS.md#d39--m1-closing-bar-k16-reachability-gate-post-qualification-sequence-and-lab-self-direction-owner-2026-10-18) item 1); integer top-1 through the integer export beats the unigram table (1,226) and the next-word table (6,300) on each of two seeds, with tokens per second reported; the gain holds on a fresh sealed panel. **Dated close outcome:** the pre-existing D68 decision at [log 6515151261](https://github.com/UOR-Foundation/uor-r4/issues/2029#issuecomment-6515151261), not a new bar in this PR | **complete, 30 Oct 2026** |

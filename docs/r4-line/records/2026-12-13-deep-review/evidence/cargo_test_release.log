@@ -1,0 +1,32 @@
+     Running unittests src/lib.rs (target/release/deps/uor_r4_core-7a2e0f19f3d08e86)
+test model::tests::clean_qa_extractor_strips_think_and_drops_planning_preambles ... ok
+test model::tests::branchless_bitplane_encoders_match_scalar_reference_bit_exact ... ok
+test model::tests::centered_rms_norm_eliminates_dc_offset_and_normalizes_scale ... ok
+test model::tests::clean_qa_extractor_parses_d87_messages_and_turns_single_and_two_turn ... ok
+test model::tests::hoisted_vocab_argmax_matches_scalar_reference_bit_exact ... ok
+test model::tests::parses_raw_and_64_byte_uorm_masks ... ok
+test model::tests::parses_64_byte_uort_v1_header_and_payload ... ok
+test model::tests::single_pass_centered_rms_norm_matches_two_pass_bit_exact ... ok
+test model::tests::ternary_bitplane_init_is_zero_mean_and_disjoint ... ok
+test model::tests::pre_norm_residual_identity_preserved_across_6_blocks_at_step_0 ... ok
+test model::tests::unrolled_1_5m_wpr3_argmax_matches_scalar_reference_bit_exact ... ok
+test model::tests::uorl_v4_zero_block_bigram_roundtrip ... ok
+test model::tests::tier_6m_wpr4_argmax_wpr6_shared_down_and_bpe_encode_roundtrip ... ok
+test model::tests::pre_norm_residual_identity_preserved_over_256_tokens_at_step_0 ... ok
+test model::tests::uorl_v8_learned_content_router_routes_identically_across_positions ... ok
+test model::tests::uorl_v7_content_addressed_associative_memory_recalls_key_value_across_64_tokens ... ok
+test v9::tests::v9_cl06_group_is_exact_64_frame_non_abelian ... ok
+test v9::tests::v9_clean_english_filter_rejects_multilingual_and_latex_dumps ... ok
+test v9::tests::v9_integer_epanechnikov_sparsemax_exact_simplex_and_zeros ... ok
+test v9::tests::v9_nested_s3_and_kuramoto_clock_and_single_file_roundtrip ... ok
+test model::tests::uorl_v8_user_write_recalled_without_sign_flip_in_assistant_phase ... ok
+test model::tests::uorl_v7_bounded_shift_delta_rule_never_hits_16384_even_on_extreme_outlier_channels ... ok
+test model::tests::hyperspherical_residual_locks_carrier_rms_near_256_under_adversarial_weights ... ok
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+     Running unittests src/lib.rs (target/release/deps/uor_r4_cpu_serve-f114a5e427ef3ffc)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (target/release/deps/uor_r4_cpu_serve-f73b0a895f884b19)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+EXIT 0

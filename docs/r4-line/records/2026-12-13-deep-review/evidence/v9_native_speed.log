@@ -1,0 +1,4 @@
+v9 @ TIER_6M: built in 0.1s, file bytes 76.1 MB
+v9 @ TIER_6M: 522.0 tok/s single thread (1915.6 us/tok), distinct argmax tokens in 2000 steps: 1338
+v9 @ TIER_SUB1GB: built in 1.3s, file bytes 803.7 MB
+v9 @ TIER_SUB1GB: 49.4 tok/s single thread (20238.0 us/tok), distinct argmax tokens in 300 steps: 299

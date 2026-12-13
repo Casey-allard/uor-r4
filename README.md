@@ -17,13 +17,23 @@ UOR-R4 is an open research project testing whether geometry and exact memory can
 
 [Documentation](docs/README.md) · [Research journal](docs/research/JOURNAL.md) · [Where we are](docs/start/where-we-are.md) · [Studio](https://uor-foundation.github.io/uor-r4/studio/) · [Research book](https://uor-foundation.github.io/uor-r4/)
 
+> **Where the active work is (13 Dec 2026).** Since 8 December the live model line runs in
+> [`Casey-allard/R4`](https://github.com/Casey-allard/R4): a Rust + CUDA + browser rebuild whose
+> trained models (UORL v7 and v8, on the owner's RTX 4090 machine) beat a bigram on held-out text but do not
+> yet hold a conversation, and whose next format, UORL v9, is built but untrained. The owner's Hopf S³ → S² × S¹ weight
+> code exists as tested primitives and is planned for v10; no file uses it yet. The owner plans to merge R4 back into this repository. Until then this
+> repository is the record to 12 December, and the sections below describe that record. Current
+> status, dated and pinned to commits: **[the R4 line](docs/r4-line/README.md)**. Corrections to
+> the 13 December thesis: **[errata](docs/r4-line/thesis-errata.md)**.
+
 ## At a glance
 
 | | State |
 |---|---|
 | **Status** | Pre-alpha · **1 of 8 milestones** complete (M1, 30 Oct 2026) |
 | **Qualified model** | M1: a saved discrete model exported as two integer artifacts, two seeds, six bars |
-| **Current model line** | A 44.2 M-parameter dense ternary core on a 941 M-token reasoning corpus |
+| **Active line (since 8 Dec)** | [R4](docs/r4-line/README.md): UORL v7/v8 trained on one RTX 4090; v9 forward pass built, untrained; Hopf weight-code primitives built, not wired |
+| **Last uor-r4 model line** | A 44.2 M-parameter dense ternary core on a 941 M-token reasoning corpus (late Nov; superseded) |
 | **Best measured backend result** | **5.4984 bits** at 12,288 steps and 256 rivals, against the 86k sheet core's 5.6238 |
 | **Best measured geometric stack** | **0.292 bits** behind a matched transformer of the same core size |
 | **Serving** | D11 integer tables; int8 dot readout; the ternary core has no integer serving path yet |
@@ -54,7 +64,9 @@ The pair matches the reference model exactly on the development panel and decode
 
 **What M1 does not show.** Its panels come from templated conversations, and 62.5% of the held-out panel's reference replies appear verbatim in training. M1 shows a model reading new prompt phrasings into known kinds of reply. It does not show new reply kinds or useful conversation. Evidence: [M1 close](docs/labs/m1-close-saved-model/README.md) · [#2029](https://github.com/UOR-Foundation/uor-r4/issues/2029).
 
-### The current model line
+### The last model line in this repository (late November)
+
+*Superseded: the late-November backend line below was overtaken by D97 (7 Dec) and the move to [R4](docs/r4-line/README.md) (8 Dec). It is kept as the record.*
 
 The product path is no longer trained on the 86k sheet core. It trains a dense ternary core on a reasoning corpus and reads it out with a dot product rather than a distance.
 

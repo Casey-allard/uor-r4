@@ -15,6 +15,17 @@ Terms are in the [glossary](./glossary.md). Claims are labelled **proof**, **mea
 **hypothesis**. A passing check shows code does what it says; it is not a trained capability, and
 `NOT_RUN` never means passed.
 
+## Since 8 December: the active line is R4
+
+The live model work now runs in [`Casey-allard/R4`](https://github.com/Casey-allard/R4), which the
+owner plans to merge back here. As of 13 December 2026: its best trained model, UORL v7 "v18.1" at
+the 1.5m tier, estimates 2.160 bits per byte against the bigram's 3.117 on its own validation text,
+and still does not answer chat prompts; the 6m v8 line collapsed after step 4,000; the next format,
+UORL v9, is built but untrained, and the owner's Hopf S³ → S² × S¹ weight code exists as tested
+primitives planned for v10. Everything below
+this section is this repository's record to 12 December and does not describe R4. Dated detail,
+pinned to commits: [the R4 line](../r4-line/README.md).
+
 ## A count baseline for the next experiment
 
 On the D87 tuning split, the order-2 modified Kneser–Ney scorer measured 2.004736 bits per byte overall and 2.194312 on novel targets. The GPU scorer agreed with an independent host oracle on the checked real-data slice. This establishes an instrument for comparing later designs. The subsequent order-10 reference scored 1.418136 overall and 1.743746 on novel targets on the sealed test. The geometric model still needs its own comparison. [Scorer report](../loop/tasks/written-state-count-model/claude-421/REPORT.md) · [Next experiment](where-were-going.md#the-current-experiment)
@@ -104,8 +115,10 @@ in the [float-training notebook](../research/notebook/float-training.md) and the
 
 ## The backend line (since 27 November)
 
+*Superseded (13 Dec 2026): this line was overtaken by D97 on 7 December and by the move to [R4](../r4-line/README.md) on 8 December. Kept as the record.*
+
 The product path has moved from the 86k sheet core to a dense ternary core trained on the reasoning
-corpus. This is the current model line; it is not a product and not a useful conversation.
+corpus. This was the current model line until early December; it is not a product and not a useful conversation.
 
 ![Five stages read left to right: a 941 M-token reasoning corpus; a 44.2 M-parameter ternary core; an int8 dot readout; export to an integer artifact; serving through uor-chat. Below, the dense ternary core scores 5.4984 bits against the 86k sheet core's 5.6238 on the same panel.](../figures/start/backend-line.svg)
 

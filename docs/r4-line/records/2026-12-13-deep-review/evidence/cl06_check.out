@@ -1,0 +1,10 @@
+frames 64
+true generated group order 128
+compose pairs outside the 64-set (fallback used): 1872 of 4096
+frame0 is identity: True
+frames whose inverse is outside the set: 0
+associativity failures: 123760 of 262144
+non-commuting ordered pairs in table: 1468
+rows that are permutations (latin): 1 /64
+even elements in full group: 44
+parity mix in the 64-set: even 44 odd 20

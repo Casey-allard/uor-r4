@@ -5,6 +5,8 @@ Every session reads this first, then only the card for its line in [docs/cards/]
 ## Goal
 Owner, 6 Dec 2026, verbatim (only Casey sets it): "a frontier geometric languagemodel that can run locally on a laptop - THAT IS THE END GOAL / we need a working model first / then we make it frontier". A working model answers prompts coherently, runs on a laptop and is built from the project's geometry; none does yet. Pre-alpha: 1 of 8 milestones (M1) complete.
 
+**The active line since 8 Dec 2026 is R4.** Model work now runs in [`Casey-allard/R4`](https://github.com/Casey-allard/R4), to be merged back here by the owner. On 13 Dec 2026 the owner set R4's target, quoted in fragments: "the pure 4d hopf s3 -> s2 * s1 cl(0,6) weights natively trained", structured Lie growth in nested S³ harmonics, "attention should be caley dickson or spiralcore with a kuramoto clock", "serving over 10k tokens/s without exception. It must run in browser", "at the very least deepseek flash4.1 level intelligence", and a package "less than 1gb" served at once from Hugging Face. R4 is not a ternary design: its chosen weight code is the Hopf S³ → S² × S¹ code. Status of each piece, dated and pinned to commits: [docs/r4-line/README.md](r4-line/README.md). This changes no rule in the charter. The sections below, dated 5–6 Dec, describe this repository before the move.
+
 ## The ladder (6 Dec 2026; state in [program/OPERATING-MODEL.md](program/OPERATING-MODEL.md))
 (1) synthetic mechanism tests in minutes, (2) beat count tables on text, (3) answer prompts coherently, (4) recall told facts, (5) scale toward frontier. No unit runs above the lowest unpassed rung: **rung 1 today**, so no corpus training. Sections below dated 5 Dec describe lines that are paused or archived under this rule.
 

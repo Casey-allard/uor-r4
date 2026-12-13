@@ -1,0 +1,16 @@
+[PASS 1/4] Algebraic invariants verified: Cl+(0,6) 64-frame (1920 non-commuting pairs), Nested S^3 Hopf (|S2|=1.000000, |U1|=1.000000), Sparsemax (sum=1.000000, support=2/6, ZERO exp())
+[PASS 2/4] Numerical finite-difference gradcheck PASSED (358 params across all layers + Sparsemax attn + SH spectral + Sparsemax loss): global cos=0.999973
+  [recall step 600] sparsemax_loss=0.064846
+  [recall step 1200] sparsemax_loss=0.002422
+  [recall step 1800] sparsemax_loss=0.000000
+  [recall step 2400] sparsemax_loss=0.000000
+[INFO 3/4] Pure-Neural Associative Recall hits=99/100
+[PASS 3/4] Pure-Neural Associative Recall (ZERO external store!): 99/100 (99%) exact recall across 8 distractors via Cl+(0,6) + Nested-S^3 SH + Kuramoto + Sparsemax
+  [QA #0] Q: capital of France ? -> A: Paris .
+  [QA #8] Q: who are you ? -> A: I am UOR R4 running natively in your browser .
+  [QA #9] Q: what attention do you use ? -> A: Cl06 holonomy and Epanechnikov Sparsemax with zero Softmax .
+  [QA #12] Q: why is the sky blue ? -> A: Sunlight scatters shorter blue wavelengths in the atmosphere .
+  [QA #17] Q: reverse a string in python ? -> A: Use s[::-1] .
+[PASS 4/4] 32-Pair English Q&A + Self-Knowledge Overfit (Structured Lie Growth L1=0.0948 -> L2=0.0370 -> L4=-0.0000): 32/32 exact verbatim answers!
+ALL 4 UORL v9 MATHEMATICAL VERIFICATION GATES PASSED!
+EXIT 0

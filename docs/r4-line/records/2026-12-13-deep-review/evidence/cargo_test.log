@@ -1,0 +1,107 @@
+   Compiling uor-r4-core v0.1.0 (/home/claude/casey-allard/r4/uor-r4-native/crates/uor-r4-core)
+warning: value assigned to `count` is never read
+   --> crates/uor-r4-core/src/v9.rs:137:25
+    |
+137 |         let mut count = 0usize;
+    |                         ^^^^^^ this value is reassigned later and never used
+...
+149 |         count = 1;
+    |         --------- `count` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: `uor-r4-core` (lib) generated 1 warning
+   Compiling uor-r4-cpu-serve v0.1.0 (/home/claude/casey-allard/r4/uor-r4-native/crates/uor-r4-cpu-serve)
+warning: `uor-r4-core` (lib test) generated 1 warning (1 duplicate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.85s
+     Running unittests src/lib.rs (target/debug/deps/uor_r4_core-cb03ff65a924ae40)
+
+running 23 tests
+test model::tests::branchless_bitplane_encoders_match_scalar_reference_bit_exact ... ok
+test model::tests::centered_rms_norm_eliminates_dc_offset_and_normalizes_scale ... ok
+test model::tests::clean_qa_extractor_parses_d87_messages_and_turns_single_and_two_turn ... ok
+test model::tests::clean_qa_extractor_strips_think_and_drops_planning_preambles ... ok
+test model::tests::hoisted_vocab_argmax_matches_scalar_reference_bit_exact ... ok
+test model::tests::parses_64_byte_uort_v1_header_and_payload ... ok
+test model::tests::parses_raw_and_64_byte_uorm_masks ... ok
+test model::tests::pre_norm_residual_identity_preserved_across_6_blocks_at_step_0 ... FAILED
+test model::tests::ternary_bitplane_init_is_zero_mean_and_disjoint ... ok
+test model::tests::single_pass_centered_rms_norm_matches_two_pass_bit_exact ... ok
+test model::tests::hyperspherical_residual_locks_carrier_rms_near_256_under_adversarial_weights ... FAILED
+test model::tests::pre_norm_residual_identity_preserved_over_256_tokens_at_step_0 ... FAILED
+test model::tests::uorl_v7_bounded_shift_delta_rule_never_hits_16384_even_on_extreme_outlier_channels ... FAILED
+test model::tests::tier_6m_wpr4_argmax_wpr6_shared_down_and_bpe_encode_roundtrip ... FAILED
+test model::tests::uorl_v8_learned_content_router_routes_identically_across_positions ... FAILED
+test model::tests::unrolled_1_5m_wpr3_argmax_matches_scalar_reference_bit_exact ... FAILED
+test model::tests::uorl_v4_zero_block_bigram_roundtrip ... ok
+test v9::tests::v9_clean_english_filter_rejects_multilingual_and_latex_dumps ... ok
+test v9::tests::v9_integer_epanechnikov_sparsemax_exact_simplex_and_zeros ... ok
+test model::tests::uorl_v8_user_write_recalled_without_sign_flip_in_assistant_phase ... FAILED
+test model::tests::uorl_v7_content_addressed_associative_memory_recalls_key_value_across_64_tokens ... FAILED
+test v9::tests::v9_cl06_group_is_exact_64_frame_non_abelian ... ok
+test v9::tests::v9_nested_s3_and_kuramoto_clock_and_single_file_roundtrip ... ok
+
+failures:
+
+---- model::tests::pre_norm_residual_identity_preserved_across_6_blocks_at_step_0 stdout ----
+
+thread 'model::tests::pre_norm_residual_identity_preserved_across_6_blocks_at_step_0' (1597) panicked at crates/uor-r4-core/src/model.rs:587:58:
+attempt to multiply with overflow
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- model::tests::hyperspherical_residual_locks_carrier_rms_near_256_under_adversarial_weights stdout ----
+
+thread 'model::tests::hyperspherical_residual_locks_carrier_rms_near_256_under_adversarial_weights' (1594) panicked at crates/uor-r4-core/src/model.rs:587:58:
+attempt to multiply with overflow
+
+---- model::tests::pre_norm_residual_identity_preserved_over_256_tokens_at_step_0 stdout ----
+
+thread 'model::tests::pre_norm_residual_identity_preserved_over_256_tokens_at_step_0' (1598) panicked at crates/uor-r4-core/src/model.rs:587:58:
+attempt to multiply with overflow
+
+---- model::tests::uorl_v7_bounded_shift_delta_rule_never_hits_16384_even_on_extreme_outlier_channels stdout ----
+
+thread 'model::tests::uorl_v7_bounded_shift_delta_rule_never_hits_16384_even_on_extreme_outlier_channels' (1604) panicked at crates/uor-r4-core/src/model.rs:587:58:
+attempt to multiply with overflow
+
+---- model::tests::tier_6m_wpr4_argmax_wpr6_shared_down_and_bpe_encode_roundtrip stdout ----
+
+thread 'model::tests::tier_6m_wpr4_argmax_wpr6_shared_down_and_bpe_encode_roundtrip' (1601) panicked at crates/uor-r4-core/src/model.rs:587:58:
+attempt to multiply with overflow
+
+---- model::tests::uorl_v8_learned_content_router_routes_identically_across_positions stdout ----
+
+thread 'model::tests::uorl_v8_learned_content_router_routes_identically_across_positions' (1606) panicked at crates/uor-r4-core/src/model.rs:587:58:
+attempt to multiply with overflow
+
+---- model::tests::unrolled_1_5m_wpr3_argmax_matches_scalar_reference_bit_exact stdout ----
+
+thread 'model::tests::unrolled_1_5m_wpr3_argmax_matches_scalar_reference_bit_exact' (1602) panicked at crates/uor-r4-core/src/model.rs:587:58:
+attempt to multiply with overflow
+
+---- model::tests::uorl_v8_user_write_recalled_without_sign_flip_in_assistant_phase stdout ----
+
+thread 'model::tests::uorl_v8_user_write_recalled_without_sign_flip_in_assistant_phase' (1607) panicked at crates/uor-r4-core/src/model.rs:587:58:
+attempt to multiply with overflow
+
+---- model::tests::uorl_v7_content_addressed_associative_memory_recalls_key_value_across_64_tokens stdout ----
+
+thread 'model::tests::uorl_v7_content_addressed_associative_memory_recalls_key_value_across_64_tokens' (1605) panicked at crates/uor-r4-core/src/model.rs:587:58:
+attempt to multiply with overflow
+
+
+failures:
+    model::tests::hyperspherical_residual_locks_carrier_rms_near_256_under_adversarial_weights
+    model::tests::pre_norm_residual_identity_preserved_across_6_blocks_at_step_0
+    model::tests::pre_norm_residual_identity_preserved_over_256_tokens_at_step_0
+    model::tests::tier_6m_wpr4_argmax_wpr6_shared_down_and_bpe_encode_roundtrip
+    model::tests::unrolled_1_5m_wpr3_argmax_matches_scalar_reference_bit_exact
+    model::tests::uorl_v7_bounded_shift_delta_rule_never_hits_16384_even_on_extreme_outlier_channels
+    model::tests::uorl_v7_content_addressed_associative_memory_recalls_key_value_across_64_tokens
+    model::tests::uorl_v8_learned_content_router_routes_identically_across_positions
+    model::tests::uorl_v8_user_write_recalled_without_sign_flip_in_assistant_phase
+
+test result: FAILED. 14 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `-p uor-r4-core --lib`
+EXIT 101

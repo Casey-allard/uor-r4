@@ -1,5 +1,9 @@
 # Handoff: backend corpus, data root, and checkpoint format
 
+> **Superseded as the current line (13 Dec 2026).** This backend line was overtaken by D97 (7 Dec) and
+> by the move to the R4 line (8 Dec); see [the R4 line](../../r4-line/README.md). The corpus and
+> checkpoint facts below remain accurate as a record.
+
 For the product line (`uor-r4-discrete`, `uor-chat`, continued training). Everything here is measured
 and hash-pinned; nothing is a plan.
 
