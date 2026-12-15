@@ -27,8 +27,11 @@ pub const D37_SCANNED_FLOAT_CRATES: [&str; 1] = ["crates/uor-r4-float-train/"];
 /// integer model and served by other crates. Their files are not counted by the D23, D25 and D32
 /// ratchets, on the condition that no other crate of the repository depends on them (enforced by the
 /// test `no_crate_depends_on_a_d97_training_only_module`).
-pub const D97_TRAINING_ONLY_CRATES: [&str; 2] =
-    ["crates/uor-r4-ste-train/", "crates/uor-r4-hopf-train/"];
+pub const D97_TRAINING_ONLY_CRATES: [&str; 3] = [
+    "crates/uor-r4-ste-train/",
+    "crates/uor-r4-hopf-train/",
+    "crates/uor-r4-moe-convert/",
+];
 /// File suffixes scanned (the last extension, case-sensitive).
 const SUFFIXES: [&str; 4] = ["rs", "cu", "cuh", "wgsl"];
 

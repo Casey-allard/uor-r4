@@ -1,0 +1,314 @@
+[pod] start 2026-12-08T17:21:54Z
+NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.95.05, 12.0
+overlay         150G  1.3G  149G   1% /
+ 772386 /workspace/c536/text/pg1342.txt
+1276315 /workspace/c536/text/pg2701.txt
+ 807197 /workspace/c536/text/pg98.txt
+2855898 total
+info: downloading installer
+warn: it looks like you have an existing rustup settings file at:
+warn: /root/.rustup/settings.toml
+warn: rustup will install the default toolchain as specified in the settings file,
+warn: instead of the one inferred from the default host tuple.
+info: profile set to minimal
+info: default host tuple is x86_64-unknown-linux-gnu
+warn: Updating existing toolchain, profile choice will be ignored
+info: syncing channel updates for 1.97.1-x86_64-unknown-linux-gnu
+info: default toolchain set to 1.97.1-x86_64-unknown-linux-gnu
+
+  1.97.1-x86_64-unknown-linux-gnu unchanged - rustc 1.97.1 (8bab26f4f 2026-07-14)
+
+
+Rust is installed now. Great!
+
+To get started you may need to restart your current shell.
+This would reload your PATH environment variable to include
+Cargo's bin directory ($HOME/.cargo/bin).
+
+To configure your current shell, you need to source the
+corresponding env file under $HOME/.cargo.
+
+Consider running the right command for your shell (note the leading DOT):
+. "$HOME/.cargo/env" # For sh/ash/dash/pdksh/bash
+cargo:rerun-if-env-changed=CC_x86_64-unknown-linux-gnu
+CC_x86_64-unknown-linux-gnu = None
+cargo:rerun-if-env-changed=CC_x86_64_unknown_linux_gnu
+CC_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=HOST_CC
+HOST_CC = None
+cargo:rerun-if-env-changed=CC
+CC = None
+cargo:rerun-if-env-changed=CC_ENABLE_DEBUG_OUTPUT
+cargo:rerun-if-env-changed=CPATH
+cargo:rerun-if-env-changed=C_INCLUDE_PATH
+cargo:rerun-if-env-changed=CPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJC_INCLUDE_PATH
+cargo:rerun-if-env-changed=OBJCPLUS_INCLUDE_PATH
+cargo:rerun-if-env-changed=COMPILER_PATH
+cargo:rerun-if-env-changed=SOURCE_DATE_EPOCH
+cargo:rerun-if-env-changed=GCC_EXEC_PREFIX
+cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS
+CRATE_CC_NO_DEFAULTS = None
+cargo:rerun-if-env-changed=CFLAGS
+CFLAGS = None
+cargo:rerun-if-env-changed=HOST_CFLAGS
+HOST_CFLAGS = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64_unknown_linux_gnu
+CFLAGS_x86_64_unknown_linux_gnu = None
+cargo:rerun-if-env-changed=CFLAGS_x86_64-unknown-linux-gnu
+CFLAGS_x86_64-unknown-linux-gnu = None
+    Finished `release` profile [optimized] target(s) in 0.06s
+[pod] built 2026-12-08T17:21:56Z
+67G	/workspace/c536/model
+[pod] model ready 2026-12-08T17:22:32Z
+[ppl] layer  0 11.1s
+[ppl] layer  1 0.6s
+[ppl] layer  2 0.6s
+[ppl] layer  3 0.4s
+[ppl] layer  4 0.5s
+[ppl] layer  5 0.5s
+[ppl] layer  6 0.5s
+[ppl] layer  7 0.4s
+[ppl] layer  8 0.5s
+[ppl] layer  9 0.5s
+[ppl] layer 10 0.5s
+[ppl] layer 11 0.4s
+[ppl] layer 12 0.5s
+[ppl] layer 13 0.5s
+[ppl] layer 14 0.5s
+[ppl] layer 15 0.3s
+[ppl] layer 16 0.5s
+[ppl] layer 17 0.5s
+[ppl] layer 18 0.5s
+[ppl] layer 19 0.4s
+[ppl] layer 20 0.5s
+[ppl] layer 21 0.5s
+[ppl] layer 22 0.5s
+[ppl] layer 23 0.4s
+[ppl] layer 24 0.5s
+[ppl] layer 25 0.5s
+[ppl] layer 26 0.5s
+[ppl] layer 27 0.4s
+[ppl] layer 28 0.5s
+[ppl] layer 29 0.5s
+[ppl] layer 30 0.5s
+[ppl] layer 31 0.4s
+[ppl] layer 32 0.5s
+[ppl] layer 33 0.5s
+[ppl] layer 34 0.5s
+[ppl] layer 35 0.4s
+[ppl] layer 36 0.5s
+[ppl] layer 37 0.5s
+[ppl] layer 38 0.5s
+[ppl] layer 39 0.4s
+{
+  "bar": 3.0,
+  "mean_ce_nats": 0.7336009182035923,
+  "pass": true,
+  "tokens": 4088,
+  "top1": 0.8409980430528375
+}
+[pod] ppl done 2026-12-08T17:23:07Z
+[g0] reference layer 0 3.1s
+[g0] reference layer 1 2.8s
+[g0] reference layer 2 2.9s
+[g0] reference layer 3 1.3s
+[g0] layer 2 reference_self_check: 0.0000
+[g0] layer 2 ternary_weights: 2.7826
+[g0] layer 2 int8_activations: 0.0226
+[g0] layer 2 pwl_gates: 0.0514
+[g0] layer 2 entmax_router: 0.3408
+[g0] layer 2 all_untrained: 2.7940
+[g0] layer 2 step 50 train 0.6846 val 0.5962 (33s)
+[g0] layer 2 step 100 train 0.4745 val 0.4903 (69s)
+[g0] layer 2 step 150 train 0.4192 val 0.4459 (105s)
+[g0] layer 2 step 200 train 0.3708 val 0.4272 (142s)
+[g0] layer 2 step 250 train 0.3143 val 0.4115 (178s)
+[g0] layer 2 step 300 train 0.3136 val 0.4011 (216s)
+[g0] layer 2 step 350 train 0.2568 val 0.3958 (256s)
+[g0] layer 2 step 400 train 0.2422 val 0.3907 (296s)
+[g0] layer 2 G0 eval 0.5170 (bar 0.05) FAIL
+[g0] layer 3 reference_self_check: 0.0000
+[g0] layer 3 ternary_weights: 1.2056
+[g0] layer 3 int8_activations: 0.0226
+[g0] layer 3 pwl_gates: 0.0082
+[g0] layer 3 entmax_router: 0.4611
+[g0] layer 3 entmax_attention: 0.4331
+[g0] layer 3 all_untrained: 1.4096
+[g0] layer 3 step 50 train 0.5970 val 0.5105 (19s)
+[g0] layer 3 step 100 train 0.4944 val 0.4603 (37s)
+[g0] layer 3 step 150 train 0.4455 val 0.4378 (55s)
+[g0] layer 3 step 200 train 0.3963 val 0.4281 (72s)
+[g0] layer 3 step 250 train 0.3551 val 0.4117 (91s)
+[g0] layer 3 step 300 train 0.3756 val 0.4000 (109s)
+[g0] layer 3 step 350 train 0.3036 val 0.3940 (128s)
+[g0] layer 3 step 400 train 0.2802 val 0.3861 (146s)
+[g0] layer 3 G0 eval 0.5437 (bar 0.05) FAIL
+{
+  "eval_seqs": 8,
+  "layers": [
+    {
+      "attn_scale": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "attribution_untrained": {
+        "all_untrained": 2.7940218767202416,
+        "entmax_router": 0.3408357914726112,
+        "int8_activations": 0.02260732529536421,
+        "pwl_gates": 0.051423179122074246,
+        "reference_self_check": 0.0,
+        "ternary_weights": 2.7825993350436367
+      },
+      "bar": 0.05,
+      "curve": [
+        {
+          "step": 50,
+          "train_rel": 0.6846441626548767,
+          "val_rel": 0.5961636957932703
+        },
+        {
+          "step": 100,
+          "train_rel": 0.4744960367679596,
+          "val_rel": 0.4903079639423893
+        },
+        {
+          "step": 150,
+          "train_rel": 0.4192202091217041,
+          "val_rel": 0.4459079010892739
+        },
+        {
+          "step": 200,
+          "train_rel": 0.37075915932655334,
+          "val_rel": 0.42721764740985263
+        },
+        {
+          "step": 250,
+          "train_rel": 0.31428393721580505,
+          "val_rel": 0.41154190136157026
+        },
+        {
+          "step": 300,
+          "train_rel": 0.3136139512062073,
+          "val_rel": 0.40112893279733614
+        },
+        {
+          "step": 350,
+          "train_rel": 0.25678011775016785,
+          "val_rel": 0.395755153972329
+        },
+        {
+          "step": 400,
+          "train_rel": 0.2421826869249344,
+          "val_rel": 0.3907268029714448
+        }
+      ],
+      "g0_eval_rel": 0.5170085810418742,
+      "kind": "gated_deltanet",
+      "layer": 2,
+      "pass": false,
+      "router_scale": [
+        0.47567006945610046
+      ]
+    },
+    {
+      "attn_scale": [
+        0.4756770133972168,
+        0.30854350328445435,
+        0.5708282589912415,
+        0.5151011943817139,
+        0.3818304240703583,
+        0.5556711554527283,
+        0.49015575647354126,
+        0.2858274281024933,
+        0.39647603034973145,
+        0.4889812469482422,
+        0.45961639285087585,
+        0.2977042496204376,
+        0.4940861761569977,
+        0.47177356481552124,
+        0.25665906071662903,
+        0.19182449579238892
+      ],
+      "attribution_untrained": {
+        "all_untrained": 1.4096121893041702,
+        "entmax_attention": 0.43306640620425246,
+        "entmax_router": 0.46114126397838834,
+        "int8_activations": 0.022571914446432202,
+        "pwl_gates": 0.008211523423316902,
+        "reference_self_check": 0.0,
+        "ternary_weights": 1.2056298496227706
+      },
+      "bar": 0.05,
+      "curve": [
+        {
+          "step": 50,
+          "train_rel": 0.5970248579978943,
+          "val_rel": 0.51049829148241
+        },
+        {
+          "step": 100,
+          "train_rel": 0.4943695664405823,
+          "val_rel": 0.4602932184107672
+        },
+        {
+          "step": 150,
+          "train_rel": 0.445468544960022,
+          "val_rel": 0.43783902950288567
+        },
+        {
+          "step": 200,
+          "train_rel": 0.3962845504283905,
+          "val_rel": 0.4281325405927387
+        },
+        {
+          "step": 250,
+          "train_rel": 0.3551042675971985,
+          "val_rel": 0.4117266756700876
+        },
+        {
+          "step": 300,
+          "train_rel": 0.3756030201911926,
+          "val_rel": 0.39996466938174774
+        },
+        {
+          "step": 350,
+          "train_rel": 0.3035788834095001,
+          "val_rel": 0.39395813889071263
+        },
+        {
+          "step": 400,
+          "train_rel": 0.28018632531166077,
+          "val_rel": 0.38608719559160304
+        }
+      ],
+      "g0_eval_rel": 0.5437055233551492,
+      "kind": "full_attention",
+      "layer": 3,
+      "pass": false,
+      "router_scale": [
+        0.47320109605789185
+      ]
+    }
+  ],
+  "len": 512,
+  "lr": 0.0001,
+  "steps": 400,
+  "train_seqs": 48,
+  "val_seqs": 4
+}
+[pod] DONE 2026-12-08T17:30:52Z

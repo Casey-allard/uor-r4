@@ -1,0 +1,26 @@
+[g0] reference layer 0 49.3s
+[g0] reference layer 1 48.0s
+[g0] reference layer 2 50.3s
+[g0] reference layer 3 23.1s
+[g0] layer 2 reference_self_check: 0.0000
+[g0] layer 2 ternary_weights: 2.7826
+[g0] layer 2 int8_activations: 0.0226
+[g0] layer 2 pwl_gates: 0.0514
+[g0] layer 2 entmax_router: 0.3408
+[g0] layer 2 all_untrained: 2.7940
+[g0] layer 2 step 50 train 0.5564 val 0.6754 (47s)
+[g0] layer 2 step 100 train 0.4420 val 0.5673 (81s)
+[g0] layer 2 step 150 train 0.4064 val 0.5286 (116s)
+[g0] layer 2 step 200 train 0.3755 val 0.5112 (150s)
+[g0] layer 2 step 250 train 0.3480 val 0.4967 (185s)
+[g0] layer 2 step 300 train 0.3665 val 0.4946 (220s)
+[g0] layer 2 step 350 train 0.5736 val 0.4972 (255s)
+[g0] layer 2 step 400 train 0.4251 val 0.4484 (289s)
+[g0] layer 2 step 450 train 0.4229 val 0.4322 (324s)
+[g0] layer 2 step 500 train 0.4696 val 0.4173 (359s)
+[g0] layer 2 step 550 train 0.4030 val 0.4099 (394s)
+[g0] layer 2 step 600 train 0.3877 val 0.4003 (429s)
+[g0] layer 2 step 650 train 0.3092 val 0.4120 (463s)
+[g0] layer 2 step 700 train 0.3033 val 0.4149 (498s)
+[g0] layer 2 step 750 train 0.3169 val 0.4159 (533s)
+[g0] layer 2 step 800 train 0.3122 val 0.4195 (568s)
