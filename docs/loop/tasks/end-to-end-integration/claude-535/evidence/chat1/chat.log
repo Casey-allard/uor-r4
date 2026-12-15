@@ -1,0 +1,67 @@
+2026-12-07T22:30:19Z WAIT_START pid=1805977 for priority.sh 1663121 to launch C-recall-k64-a512-lr4.6e-4-s3
+2026-12-07T22:34:46Z WAIT_START pid=1821609 for priority.sh 1663121 to launch C-recall-k64-a512-lr4.6e-4-s3
+2026-12-07T22:47:14Z WAIT_START pid=1840497 for priority.sh 1663121 to launch C-recall-k64-a512-lr4.6e-4-s3
+2026-12-07T23:18:10Z PAUSED priority.sh 1663121; chain.sh 1321111 state=T
+2026-12-07T23:23:40Z K64_DONE
+2026-12-07T23:23:47Z PROBE seq=3072 batch=8 rc=1 peak_mib=18868 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:23:50Z PROBE seq=3072 batch=4 rc=1 peak_mib=472 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:23:53Z PROBE seq=2048 batch=12 rc=1 peak_mib=504 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:23:56Z PROBE seq=2048 batch=8 rc=1 peak_mib=504 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:23:59Z PROBE seq=2048 batch=4 rc=1 peak_mib=504 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:24:02Z PROBE seq=1536 batch=24 rc=1 peak_mib=504 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:24:06Z PROBE seq=1536 batch=16 rc=1 peak_mib=504 wall_s=4  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:24:09Z PROBE seq=1536 batch=12 rc=1 peak_mib=504 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:24:12Z PROBE seq=1536 batch=8 rc=1 peak_mib=504 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:24:15Z PROBE seq=1536 batch=4 rc=1 peak_mib=8052 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:24:15Z ABORT: nothing from seq 3072 down to 1536 batch 4 fits
+2026-12-07T23:24:15Z END: priority.sh 1663121 resumed (it then resumes chain.sh)
+2026-12-07T23:27:35Z START pid=1979349 chain.sh 1321111 paused; waiting for the GPU
+2026-12-07T23:27:35Z WAIT probe: GPU held by 1967705 1968709 1969323 
+2026-12-07T23:28:59Z START pid=1984221 chain.sh 1321111 paused; waiting for the GPU
+2026-12-07T23:28:59Z WAIT probe: GPU held by 1967705 1968709 1969323 
+2026-12-07T23:42:02Z PROBE d=256 layers=6 seq=3072 batch=8 rc=1 finite=false peak_mib=408 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:42:05Z PROBE d=256 layers=6 seq=3072 batch=4 rc=1 finite=false peak_mib=22068 wall_s=3  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:42:19Z PROBE d=384 layers=6 seq=2048 batch=4 rc=1 finite=false peak_mib=23860 wall_s=14 {"event":"train","grad_norm":21.680249148130194,"loss":1.8533704280853271,"lr":0.00002,"sec":0.339625435,"step":1,"tok_per_s":24120.690489509423,"tokens":8192} Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:42:21Z PROBE d=256 layers=6 seq=2048 batch=8 rc=1 finite=false peak_mib=21364 wall_s=2  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:42:39Z PROBE d=256 layers=6 seq=2048 batch=4 rc=1 finite=false peak_mib=15700 wall_s=18 {"event":"train","grad_norm":1.916866755062017,"loss":1.2364009618759155,"lr":0.00017259824442455925,"sec":11.026438885,"step":50,"tok_per_s":37307.01045816609,"tokens":409600} Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:42:57Z PROBE d=384 layers=6 seq=1536 batch=4 rc=1 finite=false peak_mib=20852 wall_s=18 {"event":"train","grad_norm":2.330916708676933,"loss":1.2944884300231934,"lr":0.00017259824442455925,"sec":11.036121419,"step":50,"tok_per_s":28060.022324185262,"tokens":307200} Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-07T23:42:57Z ABORT: no d384 or d256 candidate fits
+2026-12-07T23:42:57Z END: chain.sh 1321111 resumed
+2026-12-07T23:44:19Z START pid=2037049 chain.sh 1321111 paused; waiting for the GPU
+2026-12-07T23:44:19Z WAIT leak check: GPU held by 2032093 2033732 2034206 
+2026-12-08T00:05:53Z ABORT: memory grows 340 MiB/min; not even 5 minutes fit
+2026-12-08T00:05:53Z END: chain.sh 1321111 resumed
+2026-12-08T00:07:16Z START pid=2116345 chain.sh 1321111 paused; waiting for the GPU
+2026-12-08T00:07:16Z LEAKCHECK train_s=268 mem_mib 15700@41s -> 16948@261s growth_mib_per_min=340 minutes_that_fit=22 plan=3x14min
+2026-12-08T00:07:16Z LEAKCHECK_LAST {"event":"train","grad_norm":0.1208037780784722,"loss":0.9767587184906006,"lr":0.00040000616849922743,"sec":268.59030821,"step":1200,"tok_per_s":36194.42560201526,"tokens":9830400}
+2026-12-08T00:07:16Z LEAKCHECK_GAP {"event":"reply_gap","other_question_loss":1.0158521852322988,"own_question_loss":0.9830766213791711,"windows":28}
+2026-12-08T00:07:16Z CUT_STATS seq=2048 {"no_marker_in_window":1771,"reply_cut_at_seq":2900,"sampled":20000}
+2026-12-08T00:07:16Z CHOSEN d=256 layers=6 seq=2048 batch=4
+2026-12-08T00:07:16Z WAIT segment 1: GPU held by 2111324 2111704 2112765 
+2026-12-08T00:23:16Z SEG_START 1 d=256 layers=6 seq=2048 batch=4 pieces=3x14min init=none
+2026-12-08T00:37:21Z PIECE_DONE seg=1 piece=1 rc=1 {"event":"train","grad_norm":0.09239172459010432,"loss":0.6393511295318604,"lr":0.0004001795659584483,"sec":836.452873033,"step":3700,"tok_per_s":30716.799748716625,"tokens":30310400}
+2026-12-08T00:37:21Z PIECE_GAP seg=1 piece=1 {"event":"reply_gap","other_question_loss":0.8759507696543422,"own_question_loss":0.7998787547860827,"windows":28}  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-08T00:39:20Z BINARIES swapped to f3f785e8a (piece 2 still runs the 552259668 binary; piece 3 on is new)
+2026-12-08T00:51:28Z PIECE_DONE seg=1 piece=2 rc=1 {"event":"train","grad_norm":0.12093254480264663,"loss":0.5021209120750427,"lr":0.0004000963956251451,"sec":837.678716678,"step":2400,"tok_per_s":17744.276726566124,"tokens":19660800}
+2026-12-08T00:51:28Z PIECE_GAP seg=1 piece=2 {"event":"reply_gap","other_question_loss":0.8235839892710958,"own_question_loss":0.7670282082898277,"windows":28}  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-08T00:51:28Z PIECE_DONE seg=1 piece=3 rc=1 
+2026-12-08T00:51:28Z PIECE_GAP seg=1 piece=3  Error: the candle crate has not been built with cuda support
+2026-12-08T00:51:28Z PIECE_FAIL seg=1 piece=3: died while training, no checkpoint
+2026-12-08T00:51:28Z SEG_DONE 1 pieces_completed=2 of 3
+2026-12-08T00:51:32Z DECODE_DONE 1
+2026-12-08T00:51:32Z FLOAT_LOGITS_FAIL 1
+2026-12-08T00:51:32Z PARITY_DONE 1 tokens=200
+2026-12-08T00:51:36Z PUBLISHED 1 a07aa513173d9d7a92664460f8beba7c8fcb6094
+2026-12-08T00:51:36Z WAIT segment 2: GPU held by 2249052 
+2026-12-08T00:52:58Z BINARY ste-train f3f785e8a was built without --features cuda (piece 3 died of it); restored 552259668 while rebuilding
+2026-12-08T00:53:03Z BINARY ste-train f3f785e8a rebuilt with cuda, GPU logits ran, swapped in
+2026-12-08T00:53:36Z SEG_START 2 d=256 layers=6 seq=2048 batch=4 pieces=3x14min init=/mnt/plexpool/uor-r4-archive/c535/chat1/seg1/model.safetensors
+2026-12-08T01:07:43Z PIECE_DONE seg=2 piece=1 rc=1 {"event":"train","grad_norm":0.0966644949487521,"loss":0.5428673028945923,"lr":0.0004001581772925141,"sec":836.912565711,"step":1850,"tok_per_s":18056.435595498107,"tokens":15155200}
+2026-12-08T01:07:43Z PIECE_GAP seg=2 piece=1 {"event":"reply_gap","other_question_loss":0.8148359049643789,"own_question_loss":0.7446314351899284,"windows":28}  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-08T01:21:50Z PIECE_DONE seg=2 piece=2 rc=1 {"event":"train","grad_norm":0.07051757866384381,"loss":0.6978610754013062,"lr":0.00040511676162635336,"sec":820.314129415,"step":1850,"tok_per_s":18130.356241633355,"tokens":15155200}
+2026-12-08T01:21:50Z PIECE_GAP seg=2 piece=2 {"event":"reply_gap","other_question_loss":0.7965977990201542,"own_question_loss":0.7309301463621003,"windows":28}  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-08T01:35:57Z PIECE_DONE seg=2 piece=3 rc=1 {"event":"train","grad_norm":0.16261119614321132,"loss":0.6284512877464294,"lr":0.00040080708069331297,"sec":832.433221433,"step":1850,"tok_per_s":32828.78851880297,"tokens":15155200}
+2026-12-08T01:35:57Z PIECE_GAP seg=2 piece=3 {"event":"reply_gap","other_question_loss":0.7810427727443832,"own_question_loss":0.7164395270603043,"windows":28}  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-08T01:35:57Z SEG_DONE 2 pieces_completed=3 of 3
+2026-12-08T01:36:04Z DECODE_DONE 2
+2026-12-08T01:36:08Z PARITY_DONE 2 tokens=200

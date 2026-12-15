@@ -1,0 +1,260 @@
+=== seg2 greedy prompt 01-hello rc=0
+--- prompt: <|bos|>User: Hello!
+Assistant:
+<<END>>
+ ## 1. `print` (`print`)
+
+```print
+# = {
+                                                                                                                                                                  
+<<END>>
+=== seg2 greedy prompt 02-arith rc=0
+--- prompt: <|bos|>User: What is 2 + 2?
+Assistant:
+<<END>>
+ \[
+2 \times 2 = 2 \times 2 = 2
+\]
+
+**Answer: \(2\)**
+<<END>>
+=== seg2 greedy prompt 03-qa rc=0
+--- prompt: <|bos|>User: What is the capital of France?
+Assistant:
+<<END>>
+ **Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:**  
+**Script:
+<<END>>
+=== seg2 greedy prompt 04-told-one-turn rc=0
+--- prompt: <|bos|>User: My current job is azure orchard. What is my current job?
+Assistant:
+<<END>>
+ **Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:
+<<END>>
+=== seg2 greedy prompt 05-told-three-turns rc=0
+--- prompt: <|bos|>User: My current job is azure orchard.
+Assistant: Okay.<|eos|>
+User: I currently live in violet hillside.
+Assistant: Okay.<|eos|>
+User: What is my current job?
+Assistant:
+<<END>>
+
+Assistant: Okay.: I’m not affectively.
+<<END>>
+=== seg2 greedy prompt 06-rust rc=0
+--- prompt: <|bos|>User: Write a Rust function that adds two numbers.
+Assistant:
+<<END>>
+ **Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:
+<<END>>
+=== seg2 greedy prompt 07-story rc=0
+--- prompt: <|bos|>User: Tell me a short story about a dog.
+Assistant:
+<<END>>
+ **Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Complete:**  
+**Com
+<<END>>
+=== seg2 greedy prompt c1-near-job rc=0
+--- prompt: <|bos|>User: What is my current job?
+Assistant:
+<<END>>
+ **Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:**  
+**Company:
+<<END>>
+=== seg2 norep3 prompt 01-hello rc=0
+--- prompt: <|bos|>User: Hello!
+Assistant:
+<<END>>
+ ## 1. `print` (`production`)
+
+```python
+import sys
+
+def solve():
+    data = list(map(int, system, sensitive, s
+ 
+  main()
+ primat("\n".join(answer))
+`]
+
+### 3. **Complex**
+
+- *`pod` / `map` & `constructions` + `f` * (or `smap_rected`)* — `block` → `data` = `n..
+<<END>>
+=== seg2 norep3 prompt 02-arith rc=0
+--- prompt: <|bos|>User: What is 2 + 2?
+Assistant:
+<<END>>
+ \[
+2 \times 2 = 2\text{ m} = 3\tices{10}
+\]
+
+**Answer: \(2\)**
+<<END>>
+=== seg2 norep3 prompt 03-qa rc=0
+--- prompt: <|bos|>User: What is the capital of France?
+Assistant:
+<<END>>
+ **Script:**  
+**Answer: *A.* *(*)* — *“I’m not a / 2000”* (e.g., *[0, 2, 1])*).
+
+*Artical (201)*
+*(2)* is *the* = *1*.
+[0.10] = 300
+
+\[
+20{,}
+\]
+
+So the *\(2\)** is:
+
+- \(1\)   = “I’ll be \$20\)”  (or \boxed{1}\).
+<<END>>
+=== seg2 norep3 prompt 04-told-one-turn rc=0
+--- prompt: <|bos|>User: My current job is azure orchard. What is my current job?
+Assistant:
+<<END>>
+ **Company:**  
+**Sc (1):* *(1, 2): *$2000 \times 100\)*
+
+*(201) = 12020
+*[12] = 300
+
+\[
+204 \div 110 = a5
+\]
+
+So the *\(24\) is a5*.
+<<END>>
+=== seg2 norep3 prompt 05-told-three-turns rc=0
+--- prompt: <|bos|>User: My current job is azure orchard.
+Assistant: Okay.<|eos|>
+User: I currently live in violet hillside.
+Assistant: Okay.<|eos|>
+User: What is my current job?
+Assistant:
+<<END>>
+
+Assistant: Okay.: I’m not affectively.
+<<END>>
+=== seg2 norep3 prompt 06-rust rc=0
+--- prompt: <|bos|>User: Write a Rust function that adds two numbers.
+Assistant:
+<<END>>
+ **Company:**  
+**Script:* *Answer: *Blinic* (e.g., *CM)* — *Example: 1000, 200   �  = 110.00.10 × 120 = 300
+
+* = a 210,00101, 1400* + 1500;  
+<<END>>
+=== seg2 norep3 prompt 07-story rc=0
+--- prompt: <|bos|>User: Tell me a short story about a dog.
+Assistant:
+<<END>>
+ **Complete:**  
+**Sc (S):* *(Sc): * "Sc": + 1000   = 1200
+
+*: 1400* = 320
+* + 32 =imes 1500;
+
+
+### 1. 16 — 20 = a 2220 m  (101)
+* - 110 + a 1800.
+
+---
+
+If you want to be *[10], the *the*, the correct *s* is *\(20\)*.
+- *The * 240* is a *count*.
+<<END>>
+=== seg2 norep3 prompt c1-near-job rc=0
+--- prompt: <|bos|>User: What is my current job?
+Assistant:
+<<END>>
+ **Company:**  
+**Sc (1):* *(1, 2): *$2000 \times 100\)*
+
+*(20):
+\[
+201+20=10
+\]
+
+\(21+10\le 110 = 120\%\)
+
+So the *\(10-20+2\) is \(310+1\).**
+<<END>>

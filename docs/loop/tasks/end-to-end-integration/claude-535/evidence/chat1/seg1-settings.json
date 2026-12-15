@@ -1,0 +1,43 @@
+{
+  "adam_eps": 1e-8,
+  "architecture": "matmul-free-lm (arXiv 2406.02528), claude-533 substitutions",
+  "batch": 4,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "corpus_dir": "/mnt/plexpool/uor-r4-archive/c534/chat",
+  "d": 256,
+  "dtype": "f32",
+  "grad_clip": 1.0,
+  "heldout_record_starts": 2670,
+  "heldout_tokens": 3805298,
+  "init": "/mnt/plexpool/uor-r4-archive/c535/chat1/seg1/p1/model.safetensors",
+  "layers": 6,
+  "loss": "entmax15 Fenchel-Young",
+  "lr": 0.004,
+  "max_steps": 0,
+  "minutes": 14.0,
+  "mlp_inter": 768,
+  "params": 8808448,
+  "read": true,
+  "read_gain": 0.01,
+  "read_shift": true,
+  "record_starts_permille": 0,
+  "recurrence": "Scan",
+  "reply_cut_stats": {
+    "no_marker_in_window": 1798,
+    "reply_cut_at_seq": 2925,
+    "sampled": 20000
+  },
+  "reply_only": true,
+  "schedule": "cosine to 0.1 of lr over the run",
+  "schema": "uor-r4.ste-train/1",
+  "seed": 102,
+  "seq": 2048,
+  "train_record_starts": 0,
+  "train_tokens": 737542620,
+  "vocab": 4096,
+  "warmup_steps": 200,
+  "weight_decay": 0.0
+}

@@ -130,6 +130,93 @@ fn load(m: &Model, path: &str, dt: DType, dev: &Device) -> Res<()> {
     Ok(())
 }
 
+/// The assistant marker that ends every user turn in the chat records (proto2 layout).
+const MARKER: [u16; 6] = [201, 35, 560, 652, 714, 28];
+
+/// Index of the last marker token in `w`, if the marker occurs.
+fn marker_end(w: &[u16]) -> Option<usize> {
+    w.windows(MARKER.len()).position(|x| x == MARKER).map(|p| p + MARKER.len() - 1)
+}
+
+/// Loss weights for the `w.len() - 1` next-token targets of window `w`: 1 for the reply (every target after the
+/// marker, up to and including the first end token, id 1), 0 for the user turn and anything after the reply.
+/// A window without the marker has no weight.
+fn reply_mask(w: &[u16]) -> Vec<f32> {
+    let mut m = vec![0f32; w.len() - 1];
+    if let Some(e) = marker_end(w) {
+        for j in e..w.len() - 1 {
+            m[j] = 1.0;
+            if w[j + 1] == 1 {
+                break;
+            }
+        }
+    }
+    m
+}
+
+/// `bs` whole-record windows from `order[*pos..]` (cycling): inputs `[bs, seq]`, targets `[bs * seq]` and the
+/// reply mask of every row, flattened.
+fn record_batch(src: &[u16], order: &[u32], pos: &mut usize, bs: usize, seq: usize, dev: &Device) -> Res<(Tensor, Tensor, Vec<f32>)> {
+    let (mut x, mut y, mut mk) = (Vec::with_capacity(bs * seq), Vec::with_capacity(bs * seq), Vec::with_capacity(bs * seq));
+    for _ in 0..bs {
+        let i = order[*pos % order.len()] as usize;
+        *pos += 1;
+        let w = &src[i..i + seq + 1];
+        x.extend(w[..seq].iter().map(|&t| u32::from(t)));
+        y.extend(w[1..].iter().map(|&t| u32::from(t)));
+        mk.extend(reply_mask(w));
+    }
+    Ok((Tensor::from_vec(x, (bs, seq), dev)?, Tensor::from_vec(y, bs * seq, dev)?, mk))
+}
+
+/// Mean entmax loss over the rows with weight 1 (`None` when no row has any).
+fn masked_loss(m: &Model, x: &Tensor, y: &Tensor, mk: &[f32], rec: Rec) -> Res<Option<Tensor>> {
+    let idx: Vec<u32> = mk.iter().enumerate().filter(|(_, &v)| v > 0.0).map(|(i, _)| i as u32).collect();
+    if idx.is_empty() {
+        return Ok(None);
+    }
+    let idx = Tensor::from_vec(idx.clone(), idx.len(), x.device())?;
+    let z = m.forward(x, Mode::Ste, rec)?.reshape(((), m.vocab))?;
+    Ok(Some(entmax15_loss(&z.index_select(&idx, 0)?, &y.index_select(&idx, 0)?, 8192)?))
+}
+
+/// Held-out reply loss given the record's own user turn and given another record's: window A's reply after
+/// window B's user turn. Returns (own, swapped, windows used). A reply that depends on its question has a
+/// larger swapped loss.
+fn reply_gap(m: &Model, held: &[u16], starts: &[u32], seq: usize, rec: Rec, dev: &Device) -> Res<(f64, f64, usize)> {
+    let (mut own, mut swp, mut n) = (0.0, 0.0, 0usize);
+    for k in 0..starts.len().min(64) {
+        let a = &held[starts[k] as usize..starts[k] as usize + seq + 1];
+        let b = &held[starts[(k + 1) % starts.len()] as usize..starts[(k + 1) % starts.len()] as usize + seq + 1];
+        let (Some(ea), Some(eb)) = (marker_end(a), marker_end(b)) else { continue };
+        let mut w: Vec<u16> = b[..=eb].to_vec();
+        w.extend(&a[ea + 1..]);
+        w.truncate(seq + 1);
+        if w.len() != seq + 1 {
+            continue;
+        }
+        let mut one = |win: &[u16]| -> Res<Option<f64>> {
+            let x = Tensor::from_vec(win[..seq].iter().map(|&t| u32::from(t)).collect::<Vec<_>>(), (1, seq), dev)?;
+            let y = Tensor::from_vec(win[1..].iter().map(|&t| u32::from(t)).collect::<Vec<_>>(), seq, dev)?;
+            Ok(match masked_loss(m, &x, &y, &reply_mask(win), rec)? {
+                Some(l) => Some(scalar(&l.detach())?),
+                None => None,
+            })
+        };
+        if let (Some(lo), Some(ls)) = (one(a)?, one(&w)?) {
+            own += lo;
+            swp += ls;
+            n += 1;
+        }
+    }
+    Ok((own / n.max(1) as f64, swp / n.max(1) as f64, n))
+}
+
+/// The read's score gain and shift as the model constructor takes them from the environment.
+fn env_read() -> (f64, bool) {
+    (std::env::var("UOR_READ_GAIN").ok().and_then(|v| v.parse().ok()).unwrap_or(1.0), std::env::var("UOR_READ_SHIFT").map_or(false, |v| v == "1"))
+}
+
 fn cmd_train(a: &Args) -> Res<()> {
     let dev = a.device()?;
     let (corpus, out) = (a.s("corpus-dir")?, a.s("out")?);
@@ -150,7 +237,22 @@ fn cmd_train(a: &Args) -> Res<()> {
     if permille > 0 && starts.is_empty() {
         return Err("--record-starts: the train stream has no BOS token".into());
     }
-    let m = Model::new(vocab, d, layers, seed, DType::F32, &dev)?;
+    // `--read 1`: a causal in-context read in every block (not in the port). `--reply-only 1`: every window is a
+    // whole record from its start, in shuffled epochs, and the loss is on the reply tokens only.
+    let read = a.num("read", 0usize)? != 0;
+    let reply_only = a.num("reply-only", 0usize)? != 0;
+    let mut order: Vec<u32> = if reply_only { record_starts(&train, seq) } else { Vec::new() };
+    if reply_only {
+        if order.is_empty() {
+            return Err("--reply-only: the train stream has no BOS token".into());
+        }
+        let mut r = Rng(seed ^ 0x0DE7);
+        for i in (1..order.len()).rev() {
+            order.swap(i, r.below(i + 1));
+        }
+    }
+    let mut pos = 0usize;
+    let m = Model::new_read(vocab, d, layers, seed, DType::F32, &dev, read)?;
     // `--init CKPT`: start from saved weights; the optimizer state is fresh and the warmup is kept.
     let init = a.0.get("init").cloned();
     if let Some(p) = &init {
@@ -164,7 +266,7 @@ fn cmd_train(a: &Args) -> Res<()> {
         "grad_clip": opt.clip, "warmup_steps": warm, "schedule": "cosine to 0.1 of lr over the run",
         "loss": "entmax15 Fenchel-Young", "dtype": "f32", "recurrence": format!("{rec:?}"), "minutes": minutes,
         "max_steps": max_steps, "seed": seed, "corpus_dir": corpus, "init": init, "train_tokens": train.len(), "heldout_tokens": held.len(),
-        "record_starts_permille": permille, "train_record_starts": starts.len(), "heldout_record_starts": held_starts.len(),
+        "read": read, "read_gain": env_read().0, "read_shift": env_read().1, "reply_only": reply_only, "record_starts_permille": permille, "train_record_starts": starts.len(), "heldout_record_starts": held_starts.len(),
     });
     std::fs::write(format!("{out}/settings.json"), serde_json::to_string_pretty(&settings)?)?;
     println!("{}", serde_json::json!({"event": "start", "settings": settings}));
@@ -192,8 +294,17 @@ fn cmd_train(a: &Args) -> Res<()> {
             break;
         }
         let lr = lr0 * ((step + 1) as f64 / warm as f64).min(1.0) * (0.1 + 0.9 * 0.5 * (1.0 + (std::f64::consts::PI * frac).cos()));
-        let (x, y) = batch(&train, bs, seq, &starts, permille, &mut rng, &dev)?;
-        let (loss, _) = loss_of(&m, &x, &y, Mode::Ste, rec)?;
+        let (x, y, loss) = if reply_only {
+            let (x, y, mk) = record_batch(&train, &order, &mut pos, bs, seq, &dev)?;
+            match masked_loss(&m, &x, &y, &mk, rec)? {
+                Some(l) => (x, y, l),
+                None => continue,
+            }
+        } else {
+            let (x, y) = batch(&train, bs, seq, &starts, permille, &mut rng, &dev)?;
+            let (l, _) = loss_of(&m, &x, &y, Mode::Ste, rec)?;
+            (x, y, l)
+        };
         let gn = opt.step(&m.params, &loss, lr)?;
         step += 1;
         if step % 50 == 0 || step == 1 {
@@ -215,8 +326,12 @@ fn cmd_train(a: &Args) -> Res<()> {
     }
     let train_sec = t0.elapsed().as_secs_f64();
     save(&m, &format!("{out}/model.safetensors"))?;
+    if reply_only {
+        let (own, swapped, n) = reply_gap(&m, &held, &held_starts, seq, rec, &dev)?;
+        println!("{}", serde_json::json!({"event": "reply_gap", "own_question_loss": own, "other_question_loss": swapped, "windows": n}));
+    }
     let (vl, va) = evaluate(&m, false)?;
-    if !held_starts.is_empty() {
+    if !held_starts.is_empty() && !reply_only {
         let (sl, sa) = evaluate(&m, true)?;
         println!("{}", serde_json::json!({"event": "val_record_starts", "step": step, "val_loss": sl, "val_top1": sa, "windows": 512}));
     }
@@ -229,7 +344,13 @@ fn model_from_settings(a: &Args, dt: DType, dev: &Device) -> Res<Model> {
     let dir = a.s("run")?;
     let s: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("{dir}/settings.json"))?)?;
     let g = |k: &str| s[k].as_u64().map(|v| v as usize).ok_or_else(|| format!("settings.json: no {k}"));
-    let m = Model::new(g("vocab")?, g("d")?, g("layers")?, 0, dt, dev)?;
+    if let Some(g) = s["read_gain"].as_f64() {
+        std::env::set_var("UOR_READ_GAIN", g.to_string());
+    }
+    if let Some(sh) = s["read_shift"].as_bool() {
+        std::env::set_var("UOR_READ_SHIFT", if sh { "1" } else { "0" });
+    }
+    let m = Model::new_read(g("vocab")?, g("d")?, g("layers")?, 0, dt, dev, s["read"].as_bool().unwrap_or(false))?;
     load(&m, &format!("{dir}/model.safetensors"), dt, dev)?;
     Ok(m)
 }
@@ -596,6 +717,90 @@ fn cmd_profile(a: &Args) -> Res<()> {
     Ok(())
 }
 
+/// Synthetic mechanism tests (no corpus). `recall`: K distinct keys (ids 0..512) each followed by a value (ids
+/// 512..1024), the query marker 1024, then one of the keys; the answer is its value, scored at the last position.
+/// `copy`: 16 tokens, the marker, then the same tokens; the copy is scored. Returns inputs, targets, the window
+/// length and the number of scored positions (the last ones).
+fn synth_batch(task: &str, k: usize, alpha: usize, bs: usize, rng: &mut Rng, dev: &Device) -> Res<(Tensor, Tensor, usize, usize)> {
+    let (mut x, mut y) = (Vec::new(), Vec::new());
+    let (t, nt) = if task == "recall" { (2 * k + 2, 1) } else { (32, 16) };
+    for _ in 0..bs {
+        if task == "recall" {
+            let mut pool: Vec<u32> = (0..alpha as u32).collect();
+            let mut kv = Vec::with_capacity(k);
+            for i in 0..k {
+                let j = i + rng.below(alpha - i);
+                pool.swap(i, j);
+                kv.push((pool[i], 512 + rng.below(alpha) as u32));
+            }
+            for &(a, b) in &kv {
+                x.extend([a, b]);
+            }
+            let q = kv[rng.below(k)];
+            x.extend([1024, q.0]);
+            y.push(q.1);
+        } else {
+            let a: Vec<u32> = (0..16).map(|_| rng.below(alpha) as u32).collect();
+            x.extend(&a);
+            x.push(1024);
+            x.extend(&a[..15]);
+            y.extend(&a);
+        }
+    }
+    Ok((Tensor::from_vec(x, (bs, t), dev)?, Tensor::from_vec(y, bs * nt, dev)?, t, nt))
+}
+
+fn cmd_synth(a: &Args) -> Res<()> {
+    let (task, k) = (a.num("task", "recall".to_owned())?, a.num("k", 4usize)?);
+    if task != "recall" && task != "copy" {
+        return Err("--task is recall or copy".into());
+    }
+    let (d, layers, steps, bs) = (a.num("d", 128usize)?, a.num("layers", 2usize)?, a.num("steps", 2000usize)?, a.num("batch", 64usize)?);
+    let alpha = a.num("alpha", 512usize)?;
+    if alpha > 512 || (task == "recall" && k > alpha) {
+        return Err("--alpha is at most 512 and at least k".into());
+    }
+    let (lr0, seed, every, read) = (a.num("lr", 2e-3f64)?, a.num("seed", 1u64)?, a.num("eval-every", 250usize)?, a.num("read", 0usize)? != 0);
+    let (dev, rec) = (a.device()?, a.rec()?);
+    let m = Model::new_read(1026, d, layers, seed, DType::F32, &dev, read)?;
+    let mut opt = AdamW::new(&m.params)?;
+    let s0 = if task == "recall" { 512 } else { 0 };
+    println!("{}", serde_json::json!({"event": "start", "task": task, "k": k, "read": read, "d": d, "layers": layers, "params": m.param_count(), "steps": steps, "batch": bs, "lr": lr0,
+        "alpha": alpha, "chance": 1.0 / alpha as f64}));
+    let eval = |m: &Model| -> Res<f64> {
+        let mut rng = Rng(0x5EED_0000 + k as u64);
+        let (mut ok, mut n) = (0.0, 0.0);
+        for _ in 0..8 {
+            let (x, y, t, nt) = synth_batch(&task, k, alpha, 250, &mut rng, &dev)?;
+            let z = m.forward(&x, Mode::Ste, rec)?.narrow(1, t - nt, nt)?.narrow(2, s0, alpha)?.argmax(D::Minus1)?.flatten_all()?;
+            let (zv, yv) = (z.to_vec1::<u32>()?, y.to_vec1::<u32>()?);
+            ok += zv.iter().zip(&yv).filter(|(p, t)| **p + s0 as u32 == **t).count() as f64;
+            n += (250 * nt) as f64;
+        }
+        Ok(ok / n)
+    };
+    let mut rng = Rng(seed ^ 0xA11CE);
+    let t0 = Instant::now();
+    for step in 1..=steps {
+        let frac = step as f64 / steps as f64;
+        let lr = lr0 * (step as f64 / 100.0).min(1.0) * (0.1 + 0.9 * 0.5 * (1.0 + (std::f64::consts::PI * frac).cos()));
+        let (x, y, t, nt) = synth_batch(&task, k, alpha, bs, &mut rng, &dev)?;
+        let z = m.forward(&x, Mode::Ste, rec)?.narrow(1, t - nt, nt)?.contiguous()?.reshape((bs * nt, 1026))?;
+        let loss = entmax15_loss(&z, &y, 8192)?;
+        let gn = opt.step(&m.params, &loss, lr)?;
+        if step % every == 0 || step == steps {
+            println!("{}", serde_json::json!({"event": "eval", "step": step, "loss": scalar(&loss)?, "grad_norm": gn, "acc": eval(&m)?, "sec": t0.elapsed().as_secs_f64()}));
+        }
+    }
+    if let Some(dir) = a.0.get("save") {
+        std::fs::create_dir_all(dir)?;
+        save(&m, &format!("{dir}/model.safetensors"))?;
+        let (rg, rs) = env_read();
+        std::fs::write(format!("{dir}/settings.json"), serde_json::to_string_pretty(&serde_json::json!({"vocab": 1026, "d": d, "layers": layers, "read": read, "read_gain": rg, "read_shift": rs}))?)?;
+    }
+    Ok(())
+}
+
 fn main() -> Res<()> {
     let argv: Vec<String> = std::env::args().collect();
     let cmd = argv.get(1).map(String::as_str).unwrap_or("");
@@ -605,10 +810,16 @@ fn main() -> Res<()> {
         "decode" => cmd_decode(&rest),
         "parity" => cmd_parity(&rest),
         "port-loss" => cmd_port_loss(&rest),
-        "export" => export::export(&rest.s("ckpt")?, rest.num("vocab", 4096usize)?, rest.num("d", 512usize)?, rest.num("layers", 8usize)?, &rest.s("out")?),
+        "export" => {
+            // `--read 1 --read-gain G --read-shift 0|1`: the checkpoint has the causal read (as trained with the
+            // same UOR_READ_GAIN and UOR_READ_SHIFT); the file is then UORTRN02.
+            let read = (rest.num("read", 0usize)? != 0).then(|| -> Res<(f64, bool)> { Ok((rest.num("read-gain", 1.0f64)?, rest.num("read-shift", 0usize)? != 0)) }).transpose()?;
+            export::export(&rest.s("ckpt")?, rest.num("vocab", 4096usize)?, rest.num("d", 512usize)?, rest.num("layers", 8usize)?, read, &rest.s("out")?)
+        }
         "compare" => export::compare(&rest.s("float")?, &rest.s("int")?, rest.num("vocab", 4096usize)?),
         "logits" => cmd_logits(&rest),
         "profile" => cmd_profile(&rest),
+        "synth" => cmd_synth(&rest),
         "tok-encode" => cmd_tok(&rest, true),
         "tok-decode" => cmd_tok(&rest, false),
         _ => Err("usage: ste-train train|decode|parity|port-loss|export|logits|compare --flag value ...".into()),
@@ -657,5 +868,25 @@ mod tests {
     fn token_file_with_wrong_count_is_refused() {
         assert!(tokens_of(&file(4, &[7, 8, 9]), "t").is_err());
         assert!(tokens_of(&file(2, &[7, 8, 9]), "t").is_err());
+    }
+}
+
+#[cfg(test)]
+mod reply_tests {
+    use super::{reply_mask, MARKER};
+
+    #[test]
+    fn reply_mask_covers_only_the_reply_up_to_the_end_token() {
+        // BOS, three user tokens, the marker, reply 7 8 9, EOS (id 1), then the next record's BOS and a token.
+        let mut w: Vec<u16> = vec![0, 50, 51, 52];
+        w.extend(MARKER);
+        w.extend([7, 8, 9, 1, 0, 60]);
+        let m = reply_mask(&w);
+        assert_eq!(m.len(), w.len() - 1);
+        let first = 4 + MARKER.len() - 1; // the last marker token predicts the first reply token
+        assert!(m[..first].iter().all(|&v| v == 0.0), "user turn must not be scored");
+        assert_eq!(&m[first..first + 4], &[1.0, 1.0, 1.0, 1.0], "7 8 9 and the end token are scored");
+        assert!(m[first + 4..].iter().all(|&v| v == 0.0), "nothing after the end token is scored");
+        assert!(reply_mask(&[0, 5, 6, 7]).iter().all(|&v| v == 0.0), "a window without the marker has no weight");
     }
 }

@@ -1,0 +1,174 @@
+=== seg1 greedy prompt 01-hello rc=0
+--- prompt: <|bos|>User: Hello!
+Assistant:
+<<END>>
+ **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer:
+<<END>>
+=== seg1 greedy prompt 02-arith rc=0
+--- prompt: <|bos|>User: What is 2 + 2?
+Assistant:
+<<END>>
+ **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer:
+<<END>>
+=== seg1 greedy prompt 03-qa rc=0
+--- prompt: <|bos|>User: What is the capital of France?
+Assistant:
+<<END>>
+ **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer:
+<<END>>
+=== seg1 greedy prompt 04-told-one-turn rc=0
+--- prompt: <|bos|>User: My current job is azure orchard. What is my current job?
+Assistant:
+<<END>>
+ **Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:
+<<END>>
+=== seg1 greedy prompt 05-told-three-turns rc=0
+--- prompt: <|bos|>User: My current job is azure orchard.
+Assistant: Okay.<|eos|>
+User: I currently live in violet hillside.
+Assistant: Okay.<|eos|>
+User: What is my current job?
+Assistant:
+<<END>>
+
+Assistant: I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m azerative, and I’m a
+<<END>>
+=== seg1 greedy prompt 06-rust rc=0
+--- prompt: <|bos|>User: Write a Rust function that adds two numbers.
+Assistant:
+<<END>>
+ **Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:**  
+**Shod:
+<<END>>
+=== seg1 greedy prompt 07-story rc=0
+--- prompt: <|bos|>User: Tell me a short story about a dog.
+Assistant:
+<<END>>
+ ### 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 1. 
+<<END>>
+=== seg1 greedy prompt c1-near-job rc=0
+--- prompt: <|bos|>User: What is my current job?
+Assistant:
+<<END>>
+ **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer: **Answer:
+<<END>>
+=== seg1 norep3 prompt 01-hello rc=0
+--- prompt: <|bos|>User: Hello!
+Assistant:
+<<END>>
+ **Answer: *(“I’m a / // * Answers)* — *A* (“Programs”).
+<<END>>
+=== seg1 norep3 prompt 02-arith rc=0
+--- prompt: <|bos|>User: What is 2 + 2?
+Assistant:
+<<END>>
+ **Answer: *(“I’m a / // * / “I’ll be /”)*
+
+**Since \({1, 1,}\)**
+*(The /* 1 = 2 + 2*)*
+<<END>>
+=== seg1 norep3 prompt 03-qa rc=0
+--- prompt: <|bos|>User: What is the capital of France?
+Assistant:
+<<END>>
+ **Answer: *(“I’m a / // *Segr*)* (“You’re a *specific*).
+<<END>>
+=== seg1 norep3 prompt 04-told-one-turn rc=0
+--- prompt: <|bos|>User: My current job is azure orchard. What is my current job?
+Assistant:
+<<END>>
+ **Shod:**  
+**Answer: *(“I’m azer”)**
+
+*(The Comple:*) * (“Phods”):* *“I—the, I’m not azency.”*
+*[Your]*
+Since *[Aniron]* — *{"Anount”*
+(“Your”)   *Sa* = *b / 1000*
+WAnection  = 300  # 1  15  / 30 // 200
+
+- *Define =*("A') /*() {"B"A"A
+<<END>>
+=== seg1 norep3 prompt 05-told-three-turns rc=0
+--- prompt: <|bos|>User: My current job is azure orchard.
+Assistant: Okay.<|eos|>
+User: I currently live in violet hillside.
+Assistant: Okay.<|eos|>
+User: What is my current job?
+Assistant:
+<<END>>
+
+Assistant: I’m azerative, and I’ll azative.
+<<END>>
+=== seg1 norep3 prompt 06-rust rc=0
+--- prompt: <|bos|>User: Write a Rust function that adds two numbers.
+Assistant:
+<<END>>
+ **Shod:**  
+**Answer: *(“I’m a Rust”):*
+
+*(The 1):   * *“I—the / 1”**
+*[0]**
+<<END>>
+=== seg1 norep3 prompt 07-story rc=0
+--- prompt: <|bos|>User: Tell me a short story about a dog.
+Assistant:
+<<END>>
+ ### 1. 1:00 — `1:1:2:1`
+
+## 3. 2:2 – `2:3`
+2. **``** ‗ `3`* (`1.2:4)`
+3.  *`1`* is a `` `0` ‘`
+4. `*`*(``)** is *(or `5.2`*).
+
+---
+
+**Answer: `f`*xt `production`
+- `.`   
+- For *Comple `-` / `n`*, `mod` (or a 2). •
+<<END>>
+=== seg1 norep3 prompt c1-near-job rc=0
+--- prompt: <|bos|>User: What is my current job?
+Assistant:
+<<END>>
+ **Answer: *(“I’m a / // * / “I’ll”)*
+
+**SENEN (SESER)**
+*(SI)*  
+*[Aniron]   1  (Anount)*, *[By] /* (“Phod”)  / Aniroms ([A', ] *)*) — *“I—the / I’m not a *SI*.
+
+---
+
+### 1. *Comple (Common)* for *s*
+- *Define* – *{///context”* 
+<<END>>

@@ -16,6 +16,10 @@
 #![forbid(unsafe_code)]
 
 pub const MAGIC: &[u8; 8] = b"UORTRN01";
+/// `UORTRN02`: as `UORTRN01`, plus after `inter` a u32 flags word (bit 0: every layer has a causal in-context read;
+/// bit 1: the read's key comes from the previous position), a u64 Q32 score multiplier (`gain / sqrt(d)`), and per
+/// layer, after `g_norm`, the read: `read_norm` (i32 Q16) then the ternary layers `q k v o`.
+pub const MAGIC2: &[u8; 8] = b"UORTRN02";
 pub const ONE: i64 = 1 << 16;
 /// `1e-6` and `1e-8` in Q32, the two norm epsilons of the trained model.
 pub const EPS_BLOCK_Q32: i128 = 4295;
@@ -124,6 +128,16 @@ impl Ternary {
     }
 }
 
+/// Causal in-context read: `w_ij = relu(s_ij)^2 / (eps + sum_j relu(s_ij)^2)` over `j <= i`; the output is
+/// `o(sum_j w_ij v_j)`. No exponential, one division per position.
+struct ReadLayer {
+    norm: Vec<i32>,
+    q: Ternary,
+    k: Ternary,
+    v: Ternary,
+    o: Ternary,
+}
+
 struct Layer {
     lb: Option<Vec<i32>>,
     attn_norm: Vec<i32>,
@@ -132,6 +146,7 @@ struct Layer {
     g_proj: Ternary,
     o_proj: Ternary,
     g_norm: Vec<i32>,
+    read: Option<ReadLayer>,
     mlp_norm: Vec<i32>,
     gate_proj: Ternary,
     down_proj: Ternary,
@@ -145,10 +160,17 @@ pub struct Model {
     layers: Vec<Layer>,
     norm: Vec<i32>,
     head: Ternary,
+    /// `(score multiplier in Q32, key from the previous position)` when the layers carry a read.
+    read: Option<(i64, bool)>,
 }
 
-/// The recurrent state: one Q16 vector of width `d` per layer.
-pub struct State(Vec<Vec<i64>>);
+/// The state: one Q16 recurrent vector of width `d` per layer; with a read also, per layer, the previous
+/// position's normed input and every earlier position's key and value.
+pub struct State {
+    h: Vec<Vec<i64>>,
+    prev: Vec<Vec<i64>>,
+    kv: Vec<Vec<(Vec<i64>, Vec<i64>)>>,
+}
 
 struct Reader<'a>(&'a [u8]);
 
@@ -196,10 +218,22 @@ impl<'a> Reader<'a> {
 impl Model {
     pub fn from_bytes(bytes: &[u8]) -> Result<Self, String> {
         let mut r = Reader(bytes);
-        if r.take(8)? != MAGIC {
-            return Err("not a UORTRN01 file".to_owned());
+        let magic = r.take(8)?;
+        if magic != MAGIC && magic != MAGIC2 {
+            return Err("not a UORTRN01 or UORTRN02 file".to_owned());
         }
         let (vocab, d, n_layers, inter) = (r.u32()?, r.u32()?, r.u32()?, r.u32()?);
+        let mut read = None;
+        if magic == MAGIC2 {
+            let flags = r.u32()?;
+            let scale = i64::try_from(r.u64s(1)?[0]).ok().filter(|&s| s <= 1 << 40).ok_or("the read's score multiplier is out of range")?;
+            if flags > 3 {
+                return Err("unknown flag bits".to_owned());
+            }
+            if flags & 1 != 0 {
+                read = Some((scale, flags & 2 != 0));
+            }
+        }
         if vocab == 0 || d == 0 || inter == 0 || vocab > 1 << 20 || d > 1 << 16 || inter > 1 << 18 || n_layers > 1 << 10 {
             return Err("header sizes out of range".to_owned());
         }
@@ -215,6 +249,11 @@ impl Model {
                 g_proj: r.ternary(d, d)?,
                 o_proj: r.ternary(d, d)?,
                 g_norm: r.i32s(d)?,
+                read: if read.is_some() {
+                    Some(ReadLayer { norm: r.i32s(d)?, q: r.ternary(d, d)?, k: r.ternary(d, d)?, v: r.ternary(d, d)?, o: r.ternary(d, d)? })
+                } else {
+                    None
+                },
                 mlp_norm: r.i32s(d)?,
                 gate_proj: r.ternary(d, 2 * inter)?,
                 down_proj: r.ternary(inter, d)?,
@@ -225,11 +264,12 @@ impl Model {
         if !r.0.is_empty() {
             return Err("model file has trailing bytes".to_owned());
         }
-        Ok(Self { vocab, d, inter, emb, layers, norm, head })
+        Ok(Self { vocab, d, inter, emb, layers, norm, head, read })
     }
 
     pub fn new_state(&self) -> State {
-        State(vec![vec![0i64; self.d]; self.layers.len()])
+        let n = self.layers.len();
+        State { h: vec![vec![0i64; self.d]; n], prev: vec![vec![0i64; self.d]; n], kv: vec![Vec::new(); n] }
     }
 
     /// Feed one token; `logits` (Q16, length `vocab`) receives the scores for the next token.
@@ -243,7 +283,7 @@ impl Model {
         let (mut x, mut a, mut b, mut c) = (vec![0i64; d], vec![0i64; d], vec![0i64; d], vec![0i64; d]);
         let mut gy = vec![0i64; 2 * self.inter];
         let mut z = vec![0i64; self.inter];
-        for (layer, hs) in self.layers.iter().zip(st.0.iter_mut()) {
+        for (li, (layer, hs)) in self.layers.iter().zip(st.h.iter_mut()).enumerate() {
             rms_norm(&h, &layer.attn_norm, EPS_BLOCK_Q32, &mut x);
             layer.i_proj.forward(&x, &mut scratch, &mut a);
             layer.f_proj.forward(&x, &mut scratch, &mut b);
@@ -264,6 +304,31 @@ impl Model {
             layer.o_proj.forward(&b, &mut scratch, &mut c);
             for j in 0..d {
                 h[j] += c[j];
+            }
+            if let (Some(rd), Some((scale, shift))) = (&layer.read, self.read) {
+                rms_norm(&h, &rd.norm, EPS_BLOCK_Q32, &mut x);
+                let (mut q, mut k, mut v) = (vec![0i64; d], vec![0i64; d], vec![0i64; d]);
+                rd.q.forward(&x, &mut scratch, &mut q);
+                rd.v.forward(&x, &mut scratch, &mut v);
+                rd.k.forward(if shift { &st.prev[li] } else { &x }, &mut scratch, &mut k);
+                st.prev[li].clone_from(&x);
+                st.kv[li].push((k, v));
+                // Scores in Q16: (q . k) is Q32, times the Q32 multiplier is Q64, shifted down to Q16.
+                let mut w2: Vec<i128> = Vec::with_capacity(st.kv[li].len());
+                for (kj, _) in &st.kv[li] {
+                    let dot: i128 = q.iter().zip(kj).map(|(&a, &b)| i128::from(a) * i128::from(b)).sum();
+                    let s = (dot * i128::from(scale)) >> 48;
+                    w2.push(if s > 0 { s * s } else { 0 });
+                }
+                let den: i128 = w2.iter().sum::<i128>() + EPS_BLOCK_Q32;
+                for j in 0..d {
+                    let num: i128 = w2.iter().zip(&st.kv[li]).map(|(&w, (_, vj))| w * i128::from(vj[j])).sum();
+                    b[j] = (num / den) as i64;
+                }
+                rd.o.forward(&b, &mut scratch, &mut c);
+                for j in 0..d {
+                    h[j] += c[j];
+                }
             }
             rms_norm(&h, &layer.mlp_norm, EPS_BLOCK_Q32, &mut x);
             layer.gate_proj.forward(&x, &mut scratch, &mut gy);

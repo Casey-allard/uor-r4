@@ -57,13 +57,18 @@ fn put_ternary(out: &mut Vec<u8>, map: &HashMap<String, Tensor>, name: &str, n_i
 }
 
 /// `export --ckpt model.safetensors --vocab V --d D --layers L --out model.uortrn`
-pub fn export(ckpt: &str, vocab: usize, d: usize, layers: usize, out_path: &str) -> Res<()> {
+/// With `read = Some((gain, shift))` the file is `UORTRN02` and carries the causal read of every layer.
+pub fn export(ckpt: &str, vocab: usize, d: usize, layers: usize, read: Option<(f64, bool)>, out_path: &str) -> Res<()> {
     let map = candle_core::safetensors::load(ckpt, &Device::Cpu)?;
     let inter = mlp_inter(d);
     let mut out: Vec<u8> = Vec::new();
-    out.extend(b"UORTRN01");
+    out.extend(if read.is_some() { b"UORTRN02" } else { b"UORTRN01" });
     for v in [vocab, d, layers, inter] {
         out.extend((v as u32).to_le_bytes());
+    }
+    if let Some((gain, shift)) = read {
+        out.extend((1u32 | if shift { 2 } else { 0 }).to_le_bytes());
+        out.extend((((gain / (d as f64).sqrt()) * 4_294_967_296.0).round() as u64).to_le_bytes());
     }
     put_q16(&mut out, &vec_of(&map, "embeddings.weight")?);
     // Lower bounds as the model computes them: p^2 / sum over layers, cumulative sum minus the first row.
@@ -87,6 +92,12 @@ pub fn export(ckpt: &str, vocab: usize, d: usize, layers: usize, out_path: &str)
             put_ternary(&mut out, &map, &format!("{pre}.attn.{k}"), d, d, &mut counts)?;
         }
         put_q16(&mut out, &vec_of(&map, &format!("{pre}.attn.g_norm.weight"))?);
+        if read.is_some() {
+            put_q16(&mut out, &vec_of(&map, &format!("{pre}.read.norm.weight"))?);
+            for k in ["q_proj", "k_proj", "v_proj", "o_proj"] {
+                put_ternary(&mut out, &map, &format!("{pre}.read.{k}"), d, d, &mut counts)?;
+            }
+        }
         put_q16(&mut out, &vec_of(&map, &format!("{pre}.mlp_norm.weight"))?);
         put_ternary(&mut out, &map, &format!("{pre}.mlp.gate_proj"), d, 2 * inter, &mut counts)?;
         put_ternary(&mut out, &map, &format!("{pre}.mlp.down_proj"), inter, d, &mut counts)?;

@@ -1,0 +1,1 @@
+{"event":"parity","model":"synth recall k4 alpha32 d128 l2, shifted read gain 0.01, 600 steps","float_acc":1.0,"integer_server_acc":1.0,"top1_agree":1.0,"n":40,"max_logit_diff_final_pos":0.12,"note":"random-id sequences off distribution: top1 agree 91/120, max diff 2.57 (quantisation gap, not the read)"}

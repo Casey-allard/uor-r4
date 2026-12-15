@@ -1,0 +1,2 @@
+{"alpha":32,"batch":64,"chance":0.03125,"d":128,"event":"start","k":4,"layers":2,"lr":0.004,"params":922880,"read":true,"steps":3000,"task":"recall"}
+{"acc":0.9855,"event":"eval","grad_norm":2.5002142814355897,"loss":0.02202785015106201,"sec":85.495549878,"step":250}

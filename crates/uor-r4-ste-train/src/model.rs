@@ -210,9 +210,54 @@ impl Mlp {
     }
 }
 
+/// Causal in-context read, no exponential: `w_ij = relu(s_ij)^2 / (eps + sum_j relu(s_ij)^2)` over `j <= i`,
+/// `s_ij = q_i . k_j / sqrt(d)`; the output is `sum_j w_ij v_j` through a ternary map. Training-only float; the
+/// served form would be bounded integer dots, a square and one division per position (D94).
+pub struct ReadHead {
+    norm: RmsNorm,
+    q: BitLinear,
+    k: BitLinear,
+    v: BitLinear,
+    o: BitLinear,
+    d: usize,
+    /// Scale of the scores before the square (`UOR_READ_GAIN`, default 1): a small start keeps the read soft.
+    gain: f64,
+    /// `UOR_READ_SHIFT=1`: the key is computed from the previous position's input (induction-style, Olsson et al.
+    /// arXiv 2209.11895), so the key at a value position is the token before it.
+    shift: bool,
+}
+
+impl ReadHead {
+    fn forward(&self, x: &Tensor, mode: Mode) -> Result<Tensor> {
+        let (_, t, _) = x.dims3()?;
+        let xn = self.norm.forward(x)?;
+        let q = self.q.forward(&xn, mode)?;
+        let kin = if self.shift {
+            let (b, _, d) = xn.dims3()?;
+            Tensor::cat(&[&Tensor::zeros((b, 1, d), xn.dtype(), xn.device())?, &xn.narrow(1, 0, t - 1)?], 1)?
+        } else {
+            xn.clone()
+        };
+        let k = self.k.forward(&kin, mode)?;
+        let v = self.v.forward(&xn, mode)?;
+        let s = (q.matmul(&k.transpose(1, 2)?.contiguous()?)? * (self.gain / (self.d as f64).sqrt()))?;
+        let mut m = vec![0f32; t * t];
+        for i in 0..t {
+            for j in 0..=i {
+                m[i * t + j] = 1.0;
+            }
+        }
+        let mask = Tensor::from_vec(m, (t, t), x.device())?.to_dtype(x.dtype())?;
+        let w = s.relu()?.sqr()?.broadcast_mul(&mask)?;
+        let den = (w.sum_keepdim(D::Minus1)? + 1e-6)?;
+        self.o.forward(&w.broadcast_div(&den)?.matmul(&v)?, mode)
+    }
+}
+
 struct Block {
     attn_norm: RmsNorm,
     attn: Mixer,
+    read: Option<ReadHead>,
     mlp_norm: RmsNorm,
     mlp: Mlp,
 }
@@ -238,6 +283,12 @@ impl Model {
     /// Reference initialisation: normal 0.02 for embeddings, head and channel mixer; Xavier uniform with
     /// gain 2^-2.5 for the four token-mixer matrices; `o_proj` and `down_proj` divided by sqrt(2 L).
     pub fn new(vocab: usize, d: usize, layers: usize, seed: u64, dt: DType, dev: &Device) -> Result<Self> {
+        Self::new_read(vocab, d, layers, seed, dt, dev, false)
+    }
+
+    /// As `new`; with `read` every block gets a causal in-context `ReadHead` after the mixer (not part of the
+    /// port, so such a model has no counterpart in the reference).
+    pub fn new_read(vocab: usize, d: usize, layers: usize, seed: u64, dt: DType, dev: &Device, read: bool) -> Result<Self> {
         let mut rng = Rng(seed);
         let mut ps: Params = Vec::new();
         let embeddings = new_var("embeddings.weight", normal_vec(&mut rng, vocab * d, 0.02), &[vocab, d], dt, dev, &mut ps)?;
@@ -261,6 +312,22 @@ impl Model {
                 o_proj: BitLinear::new(&format!("{p}.attn.o_proj"), d, d, wo, dt, dev, &mut ps)?,
                 g_norm: RmsNorm::new(&format!("{p}.attn.g_norm.weight"), d, 1e-6, dt, dev, &mut ps)?,
             };
+            let read = if read {
+                let mut w = |rng: &mut Rng, div: f64| -> Vec<f64> { (0..d * d).map(|_| (2.0 * rng.uniform() - 1.0) * bound / div).collect() };
+                let (wq, wk, wv, wo) = (w(&mut rng, 1.0), w(&mut rng, 1.0), w(&mut rng, 1.0), w(&mut rng, depth));
+                Some(ReadHead {
+                    norm: RmsNorm::new(&format!("{p}.read.norm.weight"), d, 1e-6, dt, dev, &mut ps)?,
+                    q: BitLinear::new(&format!("{p}.read.q_proj"), d, d, wq, dt, dev, &mut ps)?,
+                    k: BitLinear::new(&format!("{p}.read.k_proj"), d, d, wk, dt, dev, &mut ps)?,
+                    v: BitLinear::new(&format!("{p}.read.v_proj"), d, d, wv, dt, dev, &mut ps)?,
+                    o: BitLinear::new(&format!("{p}.read.o_proj"), d, d, wo, dt, dev, &mut ps)?,
+                    d,
+                    gain: std::env::var("UOR_READ_GAIN").ok().and_then(|v| v.parse().ok()).unwrap_or(1.0),
+                    shift: std::env::var("UOR_READ_SHIFT").map_or(false, |v| v == "1"),
+                })
+            } else {
+                None
+            };
             let mlp_norm = RmsNorm::new(&format!("{p}.mlp_norm.weight"), d, 1e-6, dt, dev, &mut ps)?;
             let wgate = normal_vec(&mut rng, 2 * inter * d, 0.02);
             let wdown = normal_vec(&mut rng, d * inter, 0.02 / depth);
@@ -268,7 +335,7 @@ impl Model {
                 gate_proj: BitLinear::new(&format!("{p}.mlp.gate_proj"), d, 2 * inter, wgate, dt, dev, &mut ps)?,
                 down_proj: BitLinear::new(&format!("{p}.mlp.down_proj"), inter, d, wdown, dt, dev, &mut ps)?,
             };
-            blocks.push(Block { attn_norm, attn, mlp_norm, mlp });
+            blocks.push(Block { attn_norm, attn, read, mlp_norm, mlp });
         }
         let norm = RmsNorm::new("norm.weight", d, 1e-6, dt, dev, &mut ps)?;
         let lm_head = BitLinear::new("lm_head", d, vocab, normal_vec(&mut rng, vocab * d, 0.02), dt, dev, &mut ps)?;
@@ -289,7 +356,10 @@ impl Model {
         for (l, blk) in self.blocks.iter().enumerate() {
             let bound = if l > 0 { Some(lb.narrow(0, l, 1)?.squeeze(0)?) } else { None };
             let a = blk.attn.forward(&blk.attn_norm.forward(&h)?, bound.as_ref(), mode, rec)?;
-            let res = (a + &h)?;
+            let mut res = (a + &h)?;
+            if let Some(r) = &blk.read {
+                res = (&res + r.forward(&res, mode)?)?;
+            }
             h = (&res + blk.mlp.forward(&blk.mlp_norm.forward(&res)?, mode)?)?;
         }
         self.lm_head.forward(&self.norm.forward(&h)?, mode)
