@@ -1,0 +1,38 @@
+# Build output.
+/target/
+**/target/
+/.prism/
+/.lexlean/
+/.lake/
+
+# The scaling harness writes its fits here; the committed artifact is the
+# report in `oracles/`, not the raw run.
+/reports/
+criterion/
+
+# cargo-fuzz working state. The corpus that matters is committed under
+# `fuzz/corpus/`; the rest is machine-local.
+/fuzz/artifacts/
+/fuzz/coverage/
+/fuzz/target/
+
+# Editor and OS noise.
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# Ephemeral build artifacts
+*.rlib
+rust_out
+/.r4-settled
+/.r4-advisory-dbs
+/.r4-engine-status.txt
+/.r4-engine-output.env
+
+# Agent workspace metadata
+.agents/
+
+# `Cargo.lock` is NOT ignored: the resolved version of every oracle is part of
+# the claim made against it (R11).

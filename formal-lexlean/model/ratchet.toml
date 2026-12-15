@@ -1,0 +1,26 @@
+# Authoritative Verdant M15 bidirectional ratchet & Peirce triadic invariants (`r4/ratchet/1`).
+# Governed by `src/R4/{AutonomousEngine,PrismFactory,Rule30Evolution,VerdantRatchetCycle}.lex.tex` (`R4-41`, `R4-69`).
+
+spec = "r4/ratchet/1"
+peirce_phases = ["Abduction", "Deduction", "Induction"]
+rule30_rule_number = 30
+rule30_min_generation = 1
+max_handwritten_bypass_files = 0
+max_deferral_markers = 0
+max_ignored_conformance_tests = 0
+max_ungrounded_defs = 0
+max_orphaned_point_rows = 0
+max_trajectory_l1_milli = 250000
+max_residue_functions = 40
+max_float_serving_ops = 0
+max_dense_matmul_ops = 0
+max_unwired_ui_controls = 0
+rust_tree_sha256 = "bfe4054a0725c4e74a2d77e19b1b2a12da1dc0ba10c7582349372fddfc213989"
+js_tree_sha256 = "5cd79cce33c518f2f771691bd508b07f501d994efe734b7ba0cedd7a1f5dfa68"
+lifecycle_categories = 7
+min_lifted_functions = 2828
+min_verified_lexlean_modules = 514
+max_rust_file_lines = 9492
+max_js_file_lines = 8607
+max_wasm_core_bytes = 14155776
+max_classical_choice_count = 0

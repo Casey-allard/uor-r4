@@ -1,0 +1,6102 @@
+# Consolidated autonomous engine state (`r4/engine/1`).
+# Governed by `src/R4/AutonomousEngine.lex.tex` (`R4-28`).
+
+spec = "r4/engine/1"
+rule30_state = 7704459959961782717
+rule30_generation = 347
+
+[[weight]]
+strategy = "corpus-induction"
+family = "dialogue-stem"
+value = 12
+
+[[weight]]
+strategy = "pointkey-resonance"
+family = "dialogue-stem"
+value = 16
+
+[[weight]]
+strategy = "reply-4gram-deduction"
+family = "dialogue-stem"
+value = 10
+
+[[weight]]
+strategy = "bvgk-writer-refinement"
+family = "dialogue-stem"
+value = 8
+
+[[weight]]
+strategy = "corpus-induction"
+family = "stem-reasoning"
+value = 12
+
+[[weight]]
+strategy = "pointkey-resonance"
+family = "stem-reasoning"
+value = 10
+
+[[weight]]
+strategy = "reply-4gram-deduction"
+family = "stem-reasoning"
+value = 16
+
+[[weight]]
+strategy = "bvgk-writer-refinement"
+family = "stem-reasoning"
+value = 10
+
+[[weight]]
+strategy = "corpus-induction"
+family = "code-synthesis"
+value = 8
+
+[[weight]]
+strategy = "pointkey-resonance"
+family = "code-synthesis"
+value = 13
+
+[[weight]]
+strategy = "reply-4gram-deduction"
+family = "code-synthesis"
+value = 9
+
+[[weight]]
+strategy = "bvgk-writer-refinement"
+family = "code-synthesis"
+value = 16
+
+[[weight]]
+strategy = "corpus-induction"
+family = "open-basin"
+value = 16
+
+[[weight]]
+strategy = "pointkey-resonance"
+family = "open-basin"
+value = 8
+
+[[weight]]
+strategy = "reply-4gram-deduction"
+family = "open-basin"
+value = 8
+
+[[weight]]
+strategy = "bvgk-writer-refinement"
+family = "open-basin"
+value = 8
+
+[[attempt]]
+kappa = "r4:v1:stem:identity-greeting:k=4"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-opening-turn"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T03:00:00Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:favorite-food-culinary:k=6"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T03:15:00Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:exact-radix-addition:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-m6-radix"
+library = "r4-exact-arithmetic@1"
+outcome = "proved"
+tick = "2026-11-05T03:20:00Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:autonomous-homeostasis:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-homeostasis"
+library = "r4-autonomous-engine@1"
+outcome = "proved"
+tick = "2026-11-05T03:30:00Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:rule30-cellular-automaton:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T04:54:59Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:icosian-golden-snap:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T04:58:53Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:rust-binary-search:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T05:19:34Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:favorite-book-recommendation:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T05:41:24Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:blake3-merkle-custody:k=10"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T07:37:48Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:webassembly-zero-copy-serving:k=10"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T07:49:35Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:prll-mass-conservation:k=12"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T13:04:24Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:durable-turn-memory-sieve:k=12"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T13:19:20Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:hebbian-schedule-invariant:k=12"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T14:36:12Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:discrete-trunk-19table:k=14"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T14:43:59Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:raft-consensus-safety-leader-completeness:k=14"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T14:52:05Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:rust-borrow-checker-aliasing-xor-mutability:k=14"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T14:59:38Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:ssa-dominance-frontier-phi-placement:k=14"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T15:09:03Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:mvcc-snapshot-isolation-write-skew:k=14"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T15:19:29Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:noether-symmetry-conservation-laws:k=14"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T15:25:39Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:dijkstra-monotonic-nonnegative-edge-invariant:k=14"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T15:33:01Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:shannon-channel-capacity-awgn-bound:k=14"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T15:41:33Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:tcp-bbr-vs-cubic-congestion-control:k=14"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T15:48:45Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:multi-basin-complementary-stem-synthesis:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T15:54:59Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:zero-knowledge-succinct-proof-soundness:k=14"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T16:03:16Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:lock-free-cas-aba-epoch-reclamation:k=14"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "exhausted"
+tick = "2026-11-05T16:42:00Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:lock-free-cas-aba-epoch-reclamation:k=14"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "exhausted"
+tick = "2026-11-05T16:42:00Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:lock-free-cas-aba-epoch-reclamation:k=14"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T16:42:00Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:curry-howard-propositions-as-types:k=14"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T16:48:42Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:crispr-cas9-pam-hdr-nhej-editing:k=14"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "exhausted"
+tick = "2026-11-05T16:58:01Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:crispr-cas9-pam-hdr-nhej-editing:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T16:58:01Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:lsm-tree-vs-btree-write-read-amplification:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T17:06:18Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:thermodynamic-landauer-erasure-limit:k=14"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "exhausted"
+tick = "2026-11-05T17:14:28Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:thermodynamic-landauer-erasure-limit:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-05T17:14:28Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:radix-otel-17408-bucket-dedup:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T00:10:00Z"
+
+[[attempt]]
+kappa = "r4:v1:stem:secops-sha256-merkle-sandbox:k=14"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T00:20:00Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T02:55:39Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=0, l1_shift=0, max_delta=0, points=2541"
+tick = "2026-11-08T02:55:39Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2403.05530:H-LIT-2403.05530-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T10:26:29Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T10:26:29Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=256, l1_shift=419114, max_delta=10917, points=32"
+tick = "2026-11-08T10:26:29Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2401.04088:H-LIT-2401.04088-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T10:46:34Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T10:46:34Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=214, l1_shift=660, max_delta=12, points=33"
+tick = "2026-11-08T10:46:34Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.08483:H-LIT-2611.08483-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T11:01:09Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T11:01:09Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=217, l1_shift=669, max_delta=14, points=34"
+tick = "2026-11-08T11:01:09Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.08469:H-LIT-2611.08469-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T11:21:17Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T11:21:17Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=230, l1_shift=910, max_delta=21, points=35"
+tick = "2026-11-08T11:21:17Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2402.10172:H-LIT-2402.10172-01:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T11:39:18Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T11:39:18Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=217, l1_shift=760, max_delta=17, points=36"
+tick = "2026-11-08T11:39:18Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2206.10708:H-LIT-2206.10708-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T11:56:55Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T11:56:55Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=224, l1_shift=810, max_delta=16, points=37"
+tick = "2026-11-08T11:56:55Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2310.06825:H-LIT-2310.06825-01:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T12:15:16Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T12:15:16Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=209, l1_shift=662, max_delta=16, points=38"
+tick = "2026-11-08T12:15:16Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.08478:H-LIT-2611.08478-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T12:34:08Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T12:34:08Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=222, l1_shift=753, max_delta=19, points=39"
+tick = "2026-11-08T12:34:08Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.08472:H-LIT-2611.08472-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T12:52:09Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T12:52:09Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=229, l1_shift=861, max_delta=22, points=40"
+tick = "2026-11-08T12:52:09Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.08465:H-LIT-2611.08465-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T13:12:19Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T13:12:19Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=224, l1_shift=958, max_delta=24, points=41"
+tick = "2026-11-08T13:12:19Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:strugg-here:r79:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T13:27:53Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T13:27:53Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=232, l1_shift=872, max_delta=25, points=42"
+tick = "2026-11-08T13:27:53Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:create-nothing:r8289:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T17:07:04Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T17:07:04Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=229, l1_shift=902, max_delta=26, points=43"
+tick = "2026-11-08T17:07:04Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:ting-impro:r9433:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T17:24:15Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T17:24:15Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=224, l1_shift=965, max_delta=26, points=44"
+tick = "2026-11-08T17:24:15Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:city-ines:r833:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T17:45:01Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T17:45:01Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=225, l1_shift=1005, max_delta=22, points=45"
+tick = "2026-11-08T17:45:01Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:using-create:r11284:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T18:01:29Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T18:01:29Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=223, l1_shift=1023, max_delta=22, points=46"
+tick = "2026-11-08T18:01:29Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:ating-number:r1649:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T18:43:49Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T18:43:49Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=229, l1_shift=1061, max_delta=22, points=47"
+tick = "2026-11-08T18:43:49Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:bird-four:r1314:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T19:05:55Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T19:05:55Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=224, l1_shift=1129, max_delta=22, points=48"
+tick = "2026-11-08T19:05:55Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:circle-ages:r9471:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T19:44:06Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T19:44:06Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=229, l1_shift=1131, max_delta=24, points=49"
+tick = "2026-11-08T19:44:06Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:ital-using:r11304:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T22:13:48Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T22:13:48Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=234, l1_shift=1249, max_delta=25, points=50"
+tick = "2026-11-08T22:13:48Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:create-return:r10548:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T22:33:39Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T22:33:39Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=229, l1_shift=1390, max_delta=28, points=51"
+tick = "2026-11-08T22:33:39Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:ches-half:r9258:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-08T23:19:44Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-08T23:19:44Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=229, l1_shift=1565, max_delta=31, points=52"
+tick = "2026-11-08T23:19:44Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:ming-work:r2130:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-09T00:04:01Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-09T00:04:01Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=230, l1_shift=1691, max_delta=35, points=53"
+tick = "2026-11-09T00:04:01Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:numbers-number:r7456:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-09T00:23:25Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-09T00:23:25Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=233, l1_shift=1597, max_delta=31, points=54"
+tick = "2026-11-09T00:23:25Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:head-ches:r3923:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-09T00:47:18Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-09T00:47:18Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=234, l1_shift=1515, max_delta=30, points=55"
+tick = "2026-11-09T00:47:18Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.09889:H-LIT-2611.09889-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-09T06:34:31Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-09T06:34:31Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=233, l1_shift=1262, max_delta=24, points=56"
+tick = "2026-11-09T06:34:31Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.09872:H-LIT-2611.09872-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-09T06:56:27Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-09T06:56:27Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=236, l1_shift=1111, max_delta=23, points=57"
+tick = "2026-11-09T06:56:27Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.09892:H-LIT-2611.09892-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-09T17:47:42Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-09T17:47:42Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=226, l1_shift=924, max_delta=18, points=58"
+tick = "2026-11-09T17:47:42Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.09891:H-LIT-2611.09891-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-09T18:12:43Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-09T18:12:43Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=245, l1_shift=2533, max_delta=46, points=59"
+tick = "2026-11-09T18:12:43Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.09879:H-LIT-2611.09879-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T00:55:32Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T00:55:32Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=244, l1_shift=2194, max_delta=38, points=60"
+tick = "2026-11-10T00:55:32Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:ention-favorite:r4469:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T01:20:47Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T01:20:47Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=242, l1_shift=1984, max_delta=35, points=61"
+tick = "2026-11-10T01:20:47Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:sleeping-numbers:r11938:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T01:49:37Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T01:49:37Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=242, l1_shift=1834, max_delta=33, points=62"
+tick = "2026-11-10T01:49:37Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:display-create:r9866:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T02:12:12Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T02:12:12Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=243, l1_shift=1653, max_delta=30, points=63"
+tick = "2026-11-10T02:12:12Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:someone-come:r10920:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T02:40:53Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T02:40:53Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=242, l1_shift=1489, max_delta=27, points=64"
+tick = "2026-11-10T02:40:53Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:using-ence:r8284:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T03:05:21Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T03:05:21Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=240, l1_shift=1333, max_delta=24, points=65"
+tick = "2026-11-10T03:05:21Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.11497:H-LIT-2611.11497-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T05:14:01Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T05:14:01Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=240, l1_shift=1271, max_delta=23, points=66"
+tick = "2026-11-10T05:14:01Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:work-novel:r2518:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T05:41:27Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T05:41:27Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=231, l1_shift=1172, max_delta=21, points=67"
+tick = "2026-11-10T05:41:27Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:step-ence:r7620:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T06:14:42Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T06:14:42Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=229, l1_shift=1075, max_delta=20, points=68"
+tick = "2026-11-10T06:14:42Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:ises-work:r2139:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T06:44:23Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T06:44:23Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=231, l1_shift=1000, max_delta=20, points=69"
+tick = "2026-11-10T06:44:23Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.12865:H-LIT-2611.12865-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T07:12:30Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T07:12:30Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=227, l1_shift=955, max_delta=19, points=70"
+tick = "2026-11-10T07:12:30Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.12872:H-LIT-2611.12872-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T07:38:54Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T07:38:54Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=232, l1_shift=939, max_delta=18, points=71"
+tick = "2026-11-10T07:38:54Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.12854:H-LIT-2611.12854-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T08:08:59Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T08:08:59Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=224, l1_shift=795, max_delta=15, points=72"
+tick = "2026-11-10T08:08:59Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.12848:H-LIT-2611.12848-01:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T09:36:06Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T09:36:06Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=224, l1_shift=824, max_delta=17, points=73"
+tick = "2026-11-10T09:36:06Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.12834:H-LIT-2611.12834-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T10:08:20Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T10:08:20Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=222, l1_shift=775, max_delta=14, points=74"
+tick = "2026-11-10T10:08:20Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:bird-five:r1312:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T10:37:56Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T10:37:56Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=221, l1_shift=699, max_delta=13, points=75"
+tick = "2026-11-10T10:37:56Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:ject-different:r5273:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T11:10:13Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T11:10:13Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=223, l1_shift=617, max_delta=12, points=76"
+tick = "2026-11-10T11:10:13Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:create-four:r8619:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T11:37:47Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T11:37:47Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=218, l1_shift=601, max_delta=13, points=77"
+tick = "2026-11-10T11:37:47Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:value-ries:r11210:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T12:02:28Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T12:02:28Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=221, l1_shift=585, max_delta=13, points=78"
+tick = "2026-11-10T12:02:28Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:ines-valu:r11248:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T12:27:36Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T12:27:36Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=213, l1_shift=538, max_delta=12, points=79"
+tick = "2026-11-10T12:27:36Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:available-only:r9114:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T13:03:11Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T13:03:11Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=218, l1_shift=538, max_delta=11, points=80"
+tick = "2026-11-10T13:03:11Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:display-create:r9941:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T13:34:55Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T13:34:55Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=217, l1_shift=531, max_delta=12, points=81"
+tick = "2026-11-10T13:34:55Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:ence-ment:r2822:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T14:10:16Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T14:10:16Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=218, l1_shift=555, max_delta=12, points=82"
+tick = "2026-11-10T14:10:16Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:space-explor:r4820:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T14:37:42Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T14:37:42Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=213, l1_shift=537, max_delta=11, points=83"
+tick = "2026-11-10T14:37:42Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:task-comput:r8814:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T15:41:07Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T15:41:07Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=219, l1_shift=551, max_delta=11, points=84"
+tick = "2026-11-10T15:41:07Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:using-such:r10886:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T16:14:11Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T16:14:11Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=215, l1_shift=540, max_delta=11, points=85"
+tick = "2026-11-10T16:14:11Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:word-amazing:r10897:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T16:47:37Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T16:47:37Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=212, l1_shift=542, max_delta=11, points=86"
+tick = "2026-11-10T16:47:37Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:cooking-ating:r11157:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T17:21:19Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T17:21:19Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=216, l1_shift=539, max_delta=10, points=87"
+tick = "2026-11-10T17:21:19Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:favorite-book:r5821:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T17:50:18Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T17:50:18Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=215, l1_shift=541, max_delta=11, points=88"
+tick = "2026-11-10T17:50:18Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:surf-ital:r9927:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T18:20:30Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T18:20:30Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=210, l1_shift=516, max_delta=10, points=89"
+tick = "2026-11-10T18:20:30Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:base-work:r9039:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T18:47:18Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T18:47:18Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=211, l1_shift=522, max_delta=10, points=90"
+tick = "2026-11-10T18:47:18Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:cient-ance:r1063:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T19:22:39Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T19:22:39Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=210, l1_shift=513, max_delta=10, points=91"
+tick = "2026-11-10T19:22:39Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:ment-powder:r8333:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T19:51:45Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T19:51:45Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=215, l1_shift=535, max_delta=11, points=92"
+tick = "2026-11-10T19:51:45Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:enth-mark:r9792:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T20:19:56Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T20:19:56Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=207, l1_shift=481, max_delta=9, points=93"
+tick = "2026-11-10T20:19:56Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:impro-really:r10001:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T20:48:50Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T20:48:50Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=207, l1_shift=492, max_delta=10, points=94"
+tick = "2026-11-10T20:48:50Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:three-pract:r1692:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T21:23:14Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T21:23:14Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=198, l1_shift=455, max_delta=10, points=95"
+tick = "2026-11-10T21:23:14Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:valu-gives:r10977:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T21:49:14Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T21:49:14Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=207, l1_shift=491, max_delta=11, points=96"
+tick = "2026-11-10T21:49:14Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:circle-ured:r9567:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T22:15:58Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T22:15:58Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=203, l1_shift=456, max_delta=10, points=97"
+tick = "2026-11-10T22:15:58Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:video-favorite:r7519:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T22:52:59Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T22:52:59Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=205, l1_shift=464, max_delta=10, points=98"
+tick = "2026-11-10T22:52:59Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:factor-order:r7850:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-10T23:24:17Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-10T23:24:17Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=206, l1_shift=451, max_delta=10, points=99"
+tick = "2026-11-10T23:24:17Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:space-ation:r5248:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T00:02:10Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T00:02:10Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=204, l1_shift=461, max_delta=11, points=100"
+tick = "2026-11-11T00:02:10Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:rever-ment:r9454:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T00:37:49Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T00:37:49Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=198, l1_shift=432, max_delta=9, points=101"
+tick = "2026-11-11T00:37:49Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:inclu-create:r8495:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T01:14:03Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T01:14:03Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=198, l1_shift=443, max_delta=9, points=102"
+tick = "2026-11-11T01:14:03Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.13512:H-LIT-2611.13512-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T02:44:05Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T02:44:05Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=194, l1_shift=370, max_delta=8, points=103"
+tick = "2026-11-11T02:44:05Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.13504:H-LIT-2611.13504-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T03:19:31Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T03:19:31Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=174, l1_shift=289, max_delta=6, points=104"
+tick = "2026-11-11T03:19:31Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.13496:H-LIT-2611.13496-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T03:50:14Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T03:50:14Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=179, l1_shift=299, max_delta=6, points=105"
+tick = "2026-11-11T03:50:14Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.14051:H-LIT-2611.14051-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T04:21:08Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T04:21:08Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=141, l1_shift=199, max_delta=4, points=106"
+tick = "2026-11-11T04:21:08Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.14033:H-LIT-2611.14033-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T05:24:47Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T05:24:47Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=175, l1_shift=283, max_delta=6, points=107"
+tick = "2026-11-11T05:24:47Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.14519:H-LIT-2611.14519-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T06:02:47Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T06:02:47Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=188, l1_shift=357, max_delta=8, points=108"
+tick = "2026-11-11T06:02:47Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.14518:H-LIT-2611.14518-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T06:33:11Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T06:33:11Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=194, l1_shift=427, max_delta=10, points=109"
+tick = "2026-11-11T06:33:11Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.14514:H-LIT-2611.14514-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T07:01:08Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T07:01:08Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=201, l1_shift=420, max_delta=8, points=110"
+tick = "2026-11-11T07:01:08Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.14493:H-LIT-2611.14493-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T07:38:17Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T07:38:17Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=194, l1_shift=418, max_delta=9, points=111"
+tick = "2026-11-11T07:38:17Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.14492:H-LIT-2611.14492-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T08:08:45Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T08:08:45Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=205, l1_shift=456, max_delta=9, points=112"
+tick = "2026-11-11T08:08:45Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:ffee-temp:r1221:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T08:39:04Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T08:39:04Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=187, l1_shift=381, max_delta=9, points=113"
+tick = "2026-11-11T08:39:04Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:steps-made:r9882:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T09:06:57Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T09:06:57Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=176, l1_shift=338, max_delta=7, points=114"
+tick = "2026-11-11T09:06:57Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:soap-clean:r354:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T09:38:00Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T09:38:00Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=183, l1_shift=288, max_delta=5, points=115"
+tick = "2026-11-11T09:38:00Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:separ-sell:r7722:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T10:11:31Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T10:11:31Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=161, l1_shift=223, max_delta=5, points=116"
+tick = "2026-11-11T10:11:31Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:hours-ross:r9547:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T10:49:58Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T10:49:58Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=147, l1_shift=197, max_delta=5, points=117"
+tick = "2026-11-11T10:49:58Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:drawing-norm:r8480:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T11:17:45Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T11:17:45Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=147, l1_shift=219, max_delta=5, points=118"
+tick = "2026-11-11T11:17:45Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:dough-ture:r11090:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T11:59:34Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T11:59:34Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=144, l1_shift=204, max_delta=5, points=119"
+tick = "2026-11-11T11:59:34Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:check-atter:r8158:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T12:39:43Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T12:39:43Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=147, l1_shift=209, max_delta=5, points=120"
+tick = "2026-11-11T12:39:43Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:uper-salt:r2442:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T13:20:21Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T13:20:21Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=154, l1_shift=207, max_delta=4, points=121"
+tick = "2026-11-11T13:20:21Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:gener-stream:r9941:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T13:55:21Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T13:55:21Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=162, l1_shift=239, max_delta=5, points=122"
+tick = "2026-11-11T13:55:21Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:valu-ions:r11220:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T14:25:53Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T14:25:53Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=159, l1_shift=231, max_delta=5, points=123"
+tick = "2026-11-11T14:25:53Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:size-ffee:r8297:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T15:05:35Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T15:05:35Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=166, l1_shift=258, max_delta=6, points=124"
+tick = "2026-11-11T15:05:35Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:engine-work:r11517:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T15:36:40Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T15:36:40Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=166, l1_shift=245, max_delta=5, points=125"
+tick = "2026-11-11T15:36:40Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:atch-numbers:r1382:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T16:17:30Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T16:17:30Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=169, l1_shift=268, max_delta=5, points=126"
+tick = "2026-11-11T16:17:30Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:measure-using:r8509:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T16:59:11Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T16:59:11Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=169, l1_shift=264, max_delta=6, points=127"
+tick = "2026-11-11T16:59:11Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:pattern-ither:r9439:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T17:40:07Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T17:40:07Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=165, l1_shift=273, max_delta=7, points=128"
+tick = "2026-11-11T17:40:07Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:using-cient:r9205:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T18:15:50Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T18:15:50Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=172, l1_shift=269, max_delta=6, points=129"
+tick = "2026-11-11T18:15:50Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:handle-acce:r7834:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T18:50:04Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T18:50:04Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=169, l1_shift=272, max_delta=6, points=130"
+tick = "2026-11-11T18:50:04Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:market-factor:r11050:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T19:21:50Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T19:21:50Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=162, l1_shift=261, max_delta=6, points=131"
+tick = "2026-11-11T19:21:50Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:hunt-hours:r9881:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T19:57:02Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T19:57:02Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=169, l1_shift=279, max_delta=7, points=132"
+tick = "2026-11-11T19:57:02Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:order-ased:r7637:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-11T23:54:26Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-11T23:54:26Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=160, l1_shift=251, max_delta=7, points=133"
+tick = "2026-11-11T23:54:26Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:letter-peanut:r12016:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T00:30:22Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T00:30:22Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=177, l1_shift=289, max_delta=6, points=134"
+tick = "2026-11-12T00:30:22Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:building-person:r8208:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T01:05:04Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T01:05:04Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=178, l1_shift=280, max_delta=6, points=135"
+tick = "2026-11-12T01:05:04Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:using-raft:r10118:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T01:41:23Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T01:41:23Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=176, l1_shift=287, max_delta=7, points=136"
+tick = "2026-11-12T01:41:23Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:bird-alarm:r1310:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T02:12:55Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T02:12:55Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=165, l1_shift=250, max_delta=6, points=137"
+tick = "2026-11-12T02:12:55Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:determ-ellig:r8161:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T02:56:54Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T02:56:54Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=162, l1_shift=259, max_delta=5, points=138"
+tick = "2026-11-12T02:56:54Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:ship-ment:r11505:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T03:32:57Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T03:32:57Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=160, l1_shift=251, max_delta=6, points=139"
+tick = "2026-11-12T03:32:57Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:numbers-number:r10820:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T04:16:03Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T04:16:03Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=175, l1_shift=276, max_delta=7, points=140"
+tick = "2026-11-12T04:16:03Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:cost-ffee:r9083:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T04:53:44Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T04:53:44Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=162, l1_shift=253, max_delta=6, points=141"
+tick = "2026-11-12T04:53:44Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:create-surf:r9043:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T05:28:44Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T05:28:44Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=158, l1_shift=256, max_delta=5, points=142"
+tick = "2026-11-12T05:28:44Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:number-know:r9828:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T05:59:47Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T05:59:47Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=164, l1_shift=258, max_delta=6, points=143"
+tick = "2026-11-12T05:59:47Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:ions-ines:r964:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T06:43:30Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T06:43:30Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=173, l1_shift=280, max_delta=6, points=144"
+tick = "2026-11-12T06:43:30Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:ions-joke:r4359:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T07:20:21Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T07:20:21Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=153, l1_shift=240, max_delta=5, points=145"
+tick = "2026-11-12T07:20:21Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:using-interest:r10658:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T08:04:32Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T08:04:32Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=165, l1_shift=253, max_delta=5, points=146"
+tick = "2026-11-12T08:04:32Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:work-land:r3146:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T08:49:16Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T08:49:16Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=161, l1_shift=239, max_delta=6, points=147"
+tick = "2026-11-12T08:49:16Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:sort-order:r8285:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T09:35:05Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T09:35:05Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=170, l1_shift=268, max_delta=6, points=148"
+tick = "2026-11-12T09:35:05Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:carrot-case:r224:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T10:11:53Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T10:11:53Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=145, l1_shift=218, max_delta=5, points=149"
+tick = "2026-11-12T10:11:53Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:word-four:r10885:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T10:50:48Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T10:50:48Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=163, l1_shift=238, max_delta=5, points=150"
+tick = "2026-11-12T10:50:48Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:night-pack:r9140:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T11:35:48Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T11:35:48Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=147, l1_shift=213, max_delta=5, points=151"
+tick = "2026-11-12T11:35:48Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:burn-ress:r5268:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T12:12:08Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T12:12:08Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=165, l1_shift=244, max_delta=6, points=152"
+tick = "2026-11-12T12:12:08Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:uring-ation:r9322:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T12:44:46Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T12:44:46Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=155, l1_shift=211, max_delta=5, points=153"
+tick = "2026-11-12T12:44:46Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:cube-answer:r8294:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T13:32:23Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T13:32:23Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=157, l1_shift=220, max_delta=5, points=154"
+tick = "2026-11-12T13:32:23Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:fruits-prob:r10858:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T14:18:53Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T14:18:53Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=156, l1_shift=221, max_delta=5, points=155"
+tick = "2026-11-12T14:18:53Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:determ-passed:r9727:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T14:55:37Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T14:55:37Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=163, l1_shift=237, max_delta=5, points=156"
+tick = "2026-11-12T14:55:37Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:uper-ment:r11153:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T15:32:34Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T15:32:34Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=160, l1_shift=222, max_delta=4, points=157"
+tick = "2026-11-12T15:32:34Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:ines-managed:r11645:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T16:17:43Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T16:17:43Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=164, l1_shift=219, max_delta=5, points=158"
+tick = "2026-11-12T16:17:43Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:shore-valu:r8479:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T16:53:15Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T16:53:15Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=150, l1_shift=201, max_delta=5, points=159"
+tick = "2026-11-12T16:53:15Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:alarm-pect:r11576:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T17:39:45Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T17:39:45Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=155, l1_shift=221, max_delta=5, points=160"
+tick = "2026-11-12T17:39:45Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:using-ment:r133:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T18:25:52Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T18:25:52Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=155, l1_shift=205, max_delta=4, points=161"
+tick = "2026-11-12T18:25:52Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:question-create:r9217:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T19:12:03Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T19:12:03Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=143, l1_shift=198, max_delta=4, points=162"
+tick = "2026-11-12T19:12:03Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:number-base:r7612:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T19:51:30Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T19:51:30Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=141, l1_shift=188, max_delta=4, points=163"
+tick = "2026-11-12T19:51:30Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:value-ation:r9081:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T20:29:56Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T20:29:56Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=156, l1_shift=223, max_delta=5, points=164"
+tick = "2026-11-12T20:29:56Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:anyone-change:r9820:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T21:03:11Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T21:03:11Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=135, l1_shift=184, max_delta=4, points=165"
+tick = "2026-11-12T21:03:11Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:surf-ming:r9797:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T22:28:12Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T22:28:12Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=145, l1_shift=191, max_delta=4, points=166"
+tick = "2026-11-12T22:28:12Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:ment-four:r4639:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T23:09:30Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T23:09:30Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=138, l1_shift=181, max_delta=4, points=167"
+tick = "2026-11-12T23:09:30Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:display-using:r8135:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-12T23:51:54Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-12T23:51:54Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=153, l1_shift=206, max_delta=5, points=168"
+tick = "2026-11-12T23:51:54Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:case-pper:r11331:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T00:37:12Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T00:37:12Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=138, l1_shift=177, max_delta=4, points=169"
+tick = "2026-11-13T00:37:12Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:cats-ject:r1291:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T01:10:44Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T01:10:44Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=135, l1_shift=183, max_delta=4, points=170"
+tick = "2026-11-13T01:10:44Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:ball-ance:r1281:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T01:46:08Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T01:46:08Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=141, l1_shift=180, max_delta=4, points=171"
+tick = "2026-11-13T01:46:08Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.15023:H-LIT-2611.15023-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T02:27:00Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T02:27:00Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=118, l1_shift=132, max_delta=3, points=172"
+tick = "2026-11-13T02:27:00Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.15044:H-LIT-2611.15044-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T03:10:32Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T03:10:32Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=93, l1_shift=101, max_delta=2, points=173"
+tick = "2026-11-13T03:10:32Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.15569:H-LIT-2611.15569-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T03:55:41Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T03:55:41Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=97, l1_shift=116, max_delta=3, points=174"
+tick = "2026-11-13T03:55:41Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.15538:H-LIT-2611.15538-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T04:42:25Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T04:42:25Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=121, l1_shift=145, max_delta=3, points=175"
+tick = "2026-11-13T04:42:25Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:short-ation:r9475:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T05:28:09Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T05:28:09Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=89, l1_shift=99, max_delta=3, points=176"
+tick = "2026-11-13T05:28:09Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.16694:H-LIT-2611.16694-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T06:17:13Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T06:17:13Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=122, l1_shift=144, max_delta=3, points=177"
+tick = "2026-11-13T06:17:13Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.16672:H-LIT-2611.16672-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T07:02:12Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T07:02:12Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=138, l1_shift=175, max_delta=4, points=178"
+tick = "2026-11-13T07:02:12Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.17316:H-LIT-2611.17316-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T07:46:01Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T07:46:01Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=146, l1_shift=202, max_delta=4, points=179"
+tick = "2026-11-13T07:46:01Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.17323:H-LIT-2611.17323-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T08:18:37Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T08:18:37Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=160, l1_shift=233, max_delta=4, points=180"
+tick = "2026-11-13T08:18:37Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.17313:H-LIT-2611.17313-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T08:54:10Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T08:54:10Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=142, l1_shift=205, max_delta=5, points=181"
+tick = "2026-11-13T08:54:10Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.17309:H-LIT-2611.17309-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T09:30:33Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T09:30:33Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=160, l1_shift=250, max_delta=5, points=182"
+tick = "2026-11-13T09:30:33Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.17298:H-LIT-2611.17298-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T10:03:47Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T10:03:47Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=168, l1_shift=271, max_delta=6, points=183"
+tick = "2026-11-13T10:03:47Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:ines-determ:r8480:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T10:38:43Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T10:38:43Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=139, l1_shift=191, max_delta=4, points=184"
+tick = "2026-11-13T10:38:43Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:fruits-ation:r10177:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T11:18:55Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T11:18:55Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=132, l1_shift=166, max_delta=4, points=185"
+tick = "2026-11-13T11:18:55Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:gener-display:r5080:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T11:56:56Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T11:56:56Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=115, l1_shift=132, max_delta=3, points=186"
+tick = "2026-11-13T11:56:56Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:display-gener:r7608:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T12:47:26Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T12:47:26Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=101, l1_shift=112, max_delta=3, points=187"
+tick = "2026-11-13T12:47:26Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:inary-mole:r2590:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T13:29:38Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T13:29:38Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=63, l1_shift=66, max_delta=2, points=188"
+tick = "2026-11-13T13:29:38Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:joke-work:r8011:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T14:10:24Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T14:10:24Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=53, l1_shift=55, max_delta=2, points=189"
+tick = "2026-11-13T14:10:24Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:display-bird:r8747:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T14:50:51Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T14:50:51Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=58, l1_shift=58, max_delta=1, points=190"
+tick = "2026-11-13T14:50:51Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:daughter-children:r7650:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T15:40:05Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T15:40:05Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=49, l1_shift=50, max_delta=2, points=191"
+tick = "2026-11-13T15:40:05Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:create-search:r8152:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T16:18:37Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T16:18:37Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=62, l1_shift=64, max_delta=2, points=192"
+tick = "2026-11-13T16:18:37Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:carrot-color:r224:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T17:12:36Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T17:12:36Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=61, l1_shift=63, max_delta=2, points=193"
+tick = "2026-11-13T17:12:36Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:check-create:r8644:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T17:58:09Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T17:58:09Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=91, l1_shift=92, max_delta=2, points=194"
+tick = "2026-11-13T17:58:09Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:ness-stor:r2548:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T18:41:33Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T18:41:33Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=86, l1_shift=91, max_delta=2, points=195"
+tick = "2026-11-13T18:41:33Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:ines-size:r11147:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T19:33:03Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T19:33:03Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=94, l1_shift=102, max_delta=2, points=196"
+tick = "2026-11-13T19:33:03Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:word-write:r8921:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T20:26:11Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T20:26:11Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=83, l1_shift=87, max_delta=2, points=197"
+tick = "2026-11-13T20:26:11Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:falls-uring:r493:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T21:03:39Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T21:03:39Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=107, l1_shift=113, max_delta=2, points=198"
+tick = "2026-11-13T21:03:39Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:using-stay:r9847:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T21:41:39Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T21:41:39Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=99, l1_shift=105, max_delta=2, points=199"
+tick = "2026-11-13T21:41:39Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:strugg-message:r8580:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T22:34:28Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T22:34:28Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=102, l1_shift=115, max_delta=3, points=200"
+tick = "2026-11-13T22:34:28Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:learning-work:r8129:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-13T23:18:29Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-13T23:18:29Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=89, l1_shift=101, max_delta=3, points=201"
+tick = "2026-11-13T23:18:29Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:package-rever:r8542:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T00:01:24Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T00:01:24Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=110, l1_shift=125, max_delta=3, points=202"
+tick = "2026-11-14T00:01:24Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:message-most:r8144:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T00:43:45Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T00:43:45Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=97, l1_shift=111, max_delta=3, points=203"
+tick = "2026-11-14T00:43:45Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:path-ract:r9614:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T01:25:17Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T01:25:17Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=117, l1_shift=135, max_delta=3, points=204"
+tick = "2026-11-14T01:25:17Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:task-library:r11312:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T02:09:35Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T02:09:35Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=105, l1_shift=117, max_delta=3, points=205"
+tick = "2026-11-14T02:09:35Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:dreams-asking:r316:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T03:54:34Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T03:54:34Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=112, l1_shift=130, max_delta=3, points=206"
+tick = "2026-11-14T03:54:34Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:ating-dough:r4228:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T04:48:59Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T04:48:59Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=104, l1_shift=115, max_delta=3, points=207"
+tick = "2026-11-14T04:48:59Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:ject-create:r9254:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T05:35:45Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T05:35:45Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=122, l1_shift=142, max_delta=4, points=208"
+tick = "2026-11-14T05:35:45Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:create-follow:r11856:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T06:18:20Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T06:18:20Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=106, l1_shift=122, max_delta=3, points=209"
+tick = "2026-11-14T06:18:20Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:same-three:r10897:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T07:14:50Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T07:14:50Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=111, l1_shift=131, max_delta=3, points=210"
+tick = "2026-11-14T07:14:50Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:three-hands:r1692:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T07:55:58Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T07:55:58Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=105, l1_shift=120, max_delta=3, points=211"
+tick = "2026-11-14T07:55:58Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:factor-poin:r12040:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T08:36:45Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T08:36:45Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=119, l1_shift=138, max_delta=4, points=212"
+tick = "2026-11-14T08:36:45Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:poem-ence:r7860:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T09:20:11Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T09:20:11Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=100, l1_shift=115, max_delta=3, points=213"
+tick = "2026-11-14T09:20:11Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:movie-color:r107:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T10:01:41Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T10:01:41Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=114, l1_shift=133, max_delta=3, points=214"
+tick = "2026-11-14T10:01:41Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:using-ment:r131:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T10:45:04Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T10:45:04Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=105, l1_shift=118, max_delta=3, points=215"
+tick = "2026-11-14T10:45:04Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:ation-either:r2414:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T11:31:34Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T11:31:34Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=124, l1_shift=141, max_delta=3, points=216"
+tick = "2026-11-14T11:31:34Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:return-ions:r11025:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T12:23:50Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T12:23:50Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=92, l1_shift=105, max_delta=3, points=217"
+tick = "2026-11-14T12:23:50Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:cost-fere:r9149:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T13:05:12Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T13:05:12Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=110, l1_shift=126, max_delta=3, points=218"
+tick = "2026-11-14T13:05:12Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:ames-work:r2719:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T13:49:39Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T13:49:39Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=103, l1_shift=116, max_delta=3, points=219"
+tick = "2026-11-14T13:49:39Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:sour-ions:r4176:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T14:41:56Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T14:41:56Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=124, l1_shift=140, max_delta=3, points=220"
+tick = "2026-11-14T14:41:56Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:ention-poem:r4466:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T15:23:16Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T15:23:16Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=107, l1_shift=119, max_delta=3, points=221"
+tick = "2026-11-14T15:23:16Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:coins-four:r9428:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T16:06:58Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T16:06:58Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=109, l1_shift=121, max_delta=3, points=222"
+tick = "2026-11-14T16:06:58Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:using-start:r9016:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T17:06:21Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T17:06:21Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=99, l1_shift=110, max_delta=3, points=223"
+tick = "2026-11-14T17:06:21Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:names-using:r11038:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T18:05:55Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T18:05:55Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=115, l1_shift=127, max_delta=3, points=224"
+tick = "2026-11-14T18:05:55Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:display-hands:r9545:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T19:02:40Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T19:02:40Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=104, l1_shift=112, max_delta=3, points=225"
+tick = "2026-11-14T19:02:40Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:pine-ation:r10797:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T19:50:07Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T19:50:07Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=110, l1_shift=124, max_delta=2, points=226"
+tick = "2026-11-14T19:50:07Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:numbers-print:r8407:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T20:46:30Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T20:46:30Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=93, l1_shift=103, max_delta=3, points=227"
+tick = "2026-11-14T20:46:30Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:using-ctor:r8859:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T21:33:42Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T21:33:42Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=115, l1_shift=131, max_delta=3, points=228"
+tick = "2026-11-14T21:33:42Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:problem-four:r1525:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T22:30:03Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T22:30:03Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=100, l1_shift=111, max_delta=3, points=229"
+tick = "2026-11-14T22:30:03Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:ellig-ence:r1448:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-14T23:16:25Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-14T23:16:25Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=108, l1_shift=120, max_delta=2, points=230"
+tick = "2026-11-14T23:16:25Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:ance-print:r10665:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T00:13:42Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T00:13:42Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=92, l1_shift=102, max_delta=3, points=231"
+tick = "2026-11-15T00:13:42Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:number-stay:r12064:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T01:10:12Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T01:10:12Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=113, l1_shift=131, max_delta=3, points=232"
+tick = "2026-11-15T01:10:12Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:engine-ment:r5288:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T02:04:51Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T02:04:51Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=92, l1_shift=104, max_delta=3, points=233"
+tick = "2026-11-15T02:04:51Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:ence-shake:r2820:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T02:49:02Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T02:49:02Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=110, l1_shift=120, max_delta=2, points=234"
+tick = "2026-11-15T02:49:02Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:determ-write:r8247:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T03:32:03Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T03:32:03Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=95, l1_shift=106, max_delta=3, points=235"
+tick = "2026-11-15T03:32:03Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:gener-ject:r8926:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T04:14:04Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T04:14:04Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=118, l1_shift=135, max_delta=3, points=236"
+tick = "2026-11-15T04:14:04Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:ating-read:r1648:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T04:59:24Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T04:59:24Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=96, l1_shift=106, max_delta=3, points=237"
+tick = "2026-11-15T04:59:24Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:poin-numbers:r2977:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T05:45:33Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T05:45:33Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=111, l1_shift=122, max_delta=2, points=238"
+tick = "2026-11-15T05:45:33Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:unique-ation:r9153:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T06:28:04Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T06:28:04Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=102, l1_shift=112, max_delta=3, points=239"
+tick = "2026-11-15T06:28:04Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:rise-univer:r361:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T07:11:57Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T07:11:57Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=115, l1_shift=131, max_delta=3, points=240"
+tick = "2026-11-15T07:11:57Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:using-comp:r7833:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T07:56:53Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T07:56:53Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=106, l1_shift=115, max_delta=3, points=241"
+tick = "2026-11-15T07:56:53Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:higher-magnet:r8091:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T08:38:15Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T08:38:15Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=108, l1_shift=114, max_delta=2, points=242"
+tick = "2026-11-15T08:38:15Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:sort-order:r11269:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T21:51:32Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T21:51:32Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=94, l1_shift=100, max_delta=2, points=243"
+tick = "2026-11-15T21:51:32Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:tools-cient:r8045:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-15T23:00:17Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-15T23:00:17Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=111, l1_shift=125, max_delta=3, points=244"
+tick = "2026-11-15T23:00:17Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:large-expensive:r8132:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T00:10:26Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T00:10:26Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=93, l1_shift=102, max_delta=2, points=245"
+tick = "2026-11-16T00:10:26Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:create-ract:r9869:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T01:21:19Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T01:21:19Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=90, l1_shift=97, max_delta=2, points=246"
+tick = "2026-11-16T01:21:19Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.17899:H-LIT-2611.17899-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T02:33:16Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T02:33:16Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=47, l1_shift=47, max_delta=1, points=247"
+tick = "2026-11-16T02:33:16Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.18563:H-LIT-2611.18563-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T05:41:50Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T05:41:50Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=35, l1_shift=35, max_delta=1, points=248"
+tick = "2026-11-16T05:41:50Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.18553:H-LIT-2611.18553-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T07:06:53Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T07:06:53Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=64, l1_shift=64, max_delta=1, points=249"
+tick = "2026-11-16T07:06:53Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.18543:H-LIT-2611.18543-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T08:13:31Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T08:13:31Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=106, l1_shift=113, max_delta=2, points=250"
+tick = "2026-11-16T08:13:31Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.18542:H-LIT-2611.18542-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T09:22:07Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T09:22:07Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=106, l1_shift=118, max_delta=2, points=251"
+tick = "2026-11-16T09:22:07Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.18541:H-LIT-2611.18541-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T10:31:44Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T10:31:44Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=123, l1_shift=146, max_delta=3, points=252"
+tick = "2026-11-16T10:31:44Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:stor-ance:r5728:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T11:39:06Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T11:39:06Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=98, l1_shift=114, max_delta=3, points=253"
+tick = "2026-11-16T11:39:06Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:ctor-water:r10366:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T12:49:15Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T12:49:15Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=96, l1_shift=111, max_delta=3, points=254"
+tick = "2026-11-16T12:49:15Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:using-uring:r9841:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T13:57:57Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T13:57:57Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=84, l1_shift=89, max_delta=2, points=255"
+tick = "2026-11-16T13:57:57Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:ense-ountain:r9697:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-16T23:10:55Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-16T23:10:55Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=35, l1_shift=35, max_delta=1, points=256"
+tick = "2026-11-16T23:10:55Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:mole-ines:r10327:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T00:31:55Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T00:31:55Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=31, l1_shift=31, max_delta=1, points=257"
+tick = "2026-11-17T00:31:55Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:milk-color:r229:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T01:45:30Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T01:45:30Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=56, l1_shift=58, max_delta=2, points=258"
+tick = "2026-11-17T01:45:30Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.19215:H-LIT-2611.19215-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T02:58:54Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T02:58:54Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=88, l1_shift=90, max_delta=2, points=259"
+tick = "2026-11-17T02:58:54Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.20230:H-LIT-2611.20230-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T04:11:43Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T04:11:43Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=117, l1_shift=128, max_delta=2, points=260"
+tick = "2026-11-17T04:11:43Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.20223:H-LIT-2611.20223-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T05:22:42Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T05:22:42Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=93, l1_shift=103, max_delta=3, points=261"
+tick = "2026-11-17T05:22:42Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.20765:H-LIT-2611.20765-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T06:33:14Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T06:33:14Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=102, l1_shift=119, max_delta=3, points=262"
+tick = "2026-11-17T06:33:14Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.21608:H-LIT-2611.21608-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T09:27:52Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T09:27:52Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=126, l1_shift=148, max_delta=3, points=263"
+tick = "2026-11-17T09:27:52Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.21605:H-LIT-2611.21605-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T10:39:39Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T10:39:39Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=140, l1_shift=170, max_delta=4, points=264"
+tick = "2026-11-17T10:39:39Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.20218:H-LIT-2611.20218-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T11:55:24Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T11:55:24Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=154, l1_shift=196, max_delta=4, points=265"
+tick = "2026-11-17T11:55:24Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.20204:H-LIT-2611.20204-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T13:06:50Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T13:06:50Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=160, l1_shift=219, max_delta=4, points=266"
+tick = "2026-11-17T13:06:50Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.20195:H-LIT-2611.20195-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T14:11:35Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T14:11:35Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=166, l1_shift=242, max_delta=5, points=267"
+tick = "2026-11-17T14:11:35Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.21599:H-LIT-2611.21599-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T15:17:40Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T15:17:40Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=172, l1_shift=265, max_delta=5, points=268"
+tick = "2026-11-17T15:17:40Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.21598:H-LIT-2611.21598-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T16:33:13Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T16:33:13Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=160, l1_shift=246, max_delta=5, points=269"
+tick = "2026-11-17T16:33:13Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.21590:H-LIT-2611.21590-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T17:46:10Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T17:46:10Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=168, l1_shift=240, max_delta=5, points=270"
+tick = "2026-11-17T17:46:10Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:check-three:r8948:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T19:00:01Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T19:00:01Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=131, l1_shift=176, max_delta=4, points=271"
+tick = "2026-11-17T19:00:01Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:circle-inside:r9191:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T20:18:06Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T20:18:06Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=106, l1_shift=127, max_delta=3, points=272"
+tick = "2026-11-17T20:18:06Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:order-ance:r9253:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T21:33:30Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T21:33:30Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=106, l1_shift=115, max_delta=3, points=273"
+tick = "2026-11-17T21:33:30Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:ment-shoes:r10444:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-17T22:49:44Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-17T22:49:44Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=67, l1_shift=70, max_delta=2, points=274"
+tick = "2026-11-17T22:49:44Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:ination-host:r7925:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-18T00:06:23Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-18T00:06:23Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=47, l1_shift=48, max_delta=2, points=275"
+tick = "2026-11-18T00:06:23Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.23229:H-LIT-2611.23229-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-18T08:11:57Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-18T08:11:57Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=84, l1_shift=86, max_delta=2, points=276"
+tick = "2026-11-18T08:11:57Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.23225:H-LIT-2611.23225-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-18T09:25:59Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-18T09:25:59Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=115, l1_shift=125, max_delta=2, points=277"
+tick = "2026-11-18T09:25:59Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.23219:H-LIT-2611.23219-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-18T10:40:50Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-18T10:40:50Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=125, l1_shift=143, max_delta=3, points=278"
+tick = "2026-11-18T10:40:50Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.23216:H-LIT-2611.23216-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-18T11:49:53Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-18T11:49:53Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=165, l1_shift=194, max_delta=3, points=279"
+tick = "2026-11-18T11:49:53Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.23208:H-LIT-2611.23208-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-18T13:03:29Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-18T13:03:29Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=151, l1_shift=188, max_delta=4, points=280"
+tick = "2026-11-18T13:03:29Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:same-sitting:r10864:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-18T14:16:56Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-18T14:16:56Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=124, l1_shift=149, max_delta=3, points=281"
+tick = "2026-11-18T14:16:56Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:original-atter:r10520:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-18T15:31:48Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-18T15:31:48Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=88, l1_shift=96, max_delta=3, points=282"
+tick = "2026-11-18T15:31:48Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:dialogue-stem:base-ater:r7727:k=8"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-18T16:54:54Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-18T16:54:54Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=77, l1_shift=88, max_delta=5, points=283"
+tick = "2026-11-18T16:54:54Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:body-arian:r9786:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-18T18:14:55Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-18T18:14:55Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=44, l1_shift=49, max_delta=4, points=284"
+tick = "2026-11-18T18:14:55Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:root-ines:r9588:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-19T00:38:50Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-19T00:38:50Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=36, l1_shift=39, max_delta=3, points=285"
+tick = "2026-11-19T00:38:50Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:ination-size:r2639:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-19T02:02:34Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-19T02:02:34Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=38, l1_shift=42, max_delta=3, points=286"
+tick = "2026-11-19T02:02:34Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.23845:H-LIT-2611.23845-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-19T03:22:39Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-19T03:22:39Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=61, l1_shift=65, max_delta=2, points=287"
+tick = "2026-11-19T03:22:39Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.24932:H-LIT-2611.24932-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-19T04:37:22Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-19T04:37:22Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=90, l1_shift=95, max_delta=3, points=288"
+tick = "2026-11-19T04:37:22Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.24924:H-LIT-2611.24924-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-19T05:53:37Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-19T05:53:37Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=124, l1_shift=134, max_delta=3, points=289"
+tick = "2026-11-19T05:53:37Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.24927:H-LIT-2611.24927-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-19T07:10:14Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-19T07:10:14Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=140, l1_shift=160, max_delta=3, points=290"
+tick = "2026-11-19T07:10:14Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.24902:H-LIT-2611.24902-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-19T08:27:36Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-19T08:27:36Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=131, l1_shift=150, max_delta=3, points=291"
+tick = "2026-11-19T08:27:36Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.24899:H-LIT-2611.24899-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-22T03:33:51Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-22T03:33:51Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=148, l1_shift=179, max_delta=4, points=292"
+tick = "2026-11-22T03:33:51Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.26624:H-LIT-2611.26624-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-22T06:54:35Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-22T06:54:35Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=148, l1_shift=182, max_delta=4, points=293"
+tick = "2026-11-22T06:54:35Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.26617:H-LIT-2611.26617-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-22T15:25:32Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-22T15:25:32Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=169, l1_shift=212, max_delta=4, points=294"
+tick = "2026-11-22T15:25:32Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.26601:H-LIT-2611.26601-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-22T21:13:54Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-22T21:13:54Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=146, l1_shift=188, max_delta=4, points=295"
+tick = "2026-11-22T21:13:54Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.26598:H-LIT-2611.26598-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-23T01:51:40Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-23T01:51:40Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=152, l1_shift=198, max_delta=4, points=296"
+tick = "2026-11-23T01:51:40Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.26596:H-LIT-2611.26596-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-23T09:58:59Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-23T09:58:59Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=174, l1_shift=231, max_delta=4, points=297"
+tick = "2026-11-23T09:58:59Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.27983:H-LIT-2611.27983-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-23T18:01:24Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-23T18:01:24Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=167, l1_shift=235, max_delta=5, points=298"
+tick = "2026-11-23T18:01:24Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.27964:H-LIT-2611.27964-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-23T22:11:47Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-23T22:11:47Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=157, l1_shift=218, max_delta=5, points=299"
+tick = "2026-11-23T22:11:47Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.30895:H-LIT-2611.30895-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-24T06:12:11Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-24T06:12:11Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=174, l1_shift=248, max_delta=5, points=300"
+tick = "2026-11-24T06:12:11Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.27963:H-LIT-2611.27963-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-24T07:18:20Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-24T07:18:20Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=170, l1_shift=255, max_delta=5, points=301"
+tick = "2026-11-24T07:18:20Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.27962:H-LIT-2611.27962-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-24T08:23:05Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-24T08:23:05Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=158, l1_shift=231, max_delta=5, points=302"
+tick = "2026-11-24T08:23:05Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.27924:H-LIT-2611.27924-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-24T09:27:20Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-24T09:27:20Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=159, l1_shift=224, max_delta=5, points=303"
+tick = "2026-11-24T09:27:20Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.30916:H-LIT-2611.30916-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-24T17:32:46Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-24T17:32:46Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=157, l1_shift=223, max_delta=5, points=304"
+tick = "2026-11-24T17:32:46Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.30913:H-LIT-2611.30913-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-24T18:36:19Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-24T18:36:19Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=152, l1_shift=205, max_delta=5, points=305"
+tick = "2026-11-24T18:36:19Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.30909:H-LIT-2611.30909-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-24T19:38:12Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-24T19:38:12Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=162, l1_shift=228, max_delta=5, points=306"
+tick = "2026-11-24T19:38:12Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.30897:H-LIT-2611.30897-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-24T20:38:15Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-24T20:38:15Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=159, l1_shift=225, max_delta=5, points=307"
+tick = "2026-11-24T20:38:15Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.31228:H-LIT-2611.31228-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-24T21:54:06Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-24T21:54:06Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=156, l1_shift=222, max_delta=5, points=308"
+tick = "2026-11-24T21:54:06Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.31222:H-LIT-2611.31222-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-24T22:57:32Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-24T22:57:32Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=164, l1_shift=239, max_delta=5, points=309"
+tick = "2026-11-24T22:57:32Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.31218:H-LIT-2611.31218-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T00:11:32Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T00:11:32Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=170, l1_shift=245, max_delta=5, points=310"
+tick = "2026-11-25T00:11:32Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.31215:H-LIT-2611.31215-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T01:15:25Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T01:15:25Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=153, l1_shift=223, max_delta=5, points=311"
+tick = "2026-11-25T01:15:25Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.31208:H-LIT-2611.31208-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T02:13:54Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T02:13:54Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=156, l1_shift=224, max_delta=5, points=312"
+tick = "2026-11-25T02:13:54Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.32399:H-LIT-2611.32399-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T03:19:43Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T03:19:43Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=158, l1_shift=228, max_delta=5, points=313"
+tick = "2026-11-25T03:19:43Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.32954:H-LIT-2611.32954-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T04:31:59Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T04:31:59Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=162, l1_shift=230, max_delta=5, points=314"
+tick = "2026-11-25T04:31:59Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.33119:H-LIT-2611.33119-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T05:35:03Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T05:35:03Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=156, l1_shift=226, max_delta=5, points=315"
+tick = "2026-11-25T05:35:03Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.32415:H-LIT-2611.32415-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T06:48:12Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T06:48:12Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=153, l1_shift=226, max_delta=5, points=316"
+tick = "2026-11-25T06:48:12Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.32406:H-LIT-2611.32406-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T08:04:28Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T08:04:28Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=162, l1_shift=239, max_delta=5, points=317"
+tick = "2026-11-25T08:04:28Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.32405:H-LIT-2611.32405-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T09:04:05Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T09:04:05Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=170, l1_shift=245, max_delta=5, points=318"
+tick = "2026-11-25T09:04:05Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.32400:H-LIT-2611.32400-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T10:14:03Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T10:14:03Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=167, l1_shift=255, max_delta=5, points=319"
+tick = "2026-11-25T10:14:03Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.32964:H-LIT-2611.32964-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T11:18:49Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T11:18:49Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=167, l1_shift=253, max_delta=5, points=320"
+tick = "2026-11-25T11:18:49Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.32958:H-LIT-2611.32958-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T12:30:29Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T12:30:29Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=153, l1_shift=218, max_delta=5, points=321"
+tick = "2026-11-25T12:30:29Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.32957:H-LIT-2611.32957-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T13:33:42Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T13:33:42Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=166, l1_shift=243, max_delta=5, points=322"
+tick = "2026-11-25T13:33:42Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.32948:H-LIT-2611.32948-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T14:36:45Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T14:36:45Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=146, l1_shift=207, max_delta=5, points=323"
+tick = "2026-11-25T14:36:45Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.33158:H-LIT-2611.33158-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T15:41:28Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T15:41:28Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=163, l1_shift=240, max_delta=5, points=324"
+tick = "2026-11-25T15:41:28Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.33111:H-LIT-2611.33111-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T19:46:57Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T19:46:57Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=147, l1_shift=223, max_delta=5, points=325"
+tick = "2026-11-25T19:46:57Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.33106:H-LIT-2611.33106-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T20:49:02Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T20:49:02Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=159, l1_shift=248, max_delta=5, points=326"
+tick = "2026-11-25T20:49:02Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.33098:H-LIT-2611.33098-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T21:53:35Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T21:53:35Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=163, l1_shift=265, max_delta=6, points=327"
+tick = "2026-11-25T21:53:35Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:send-number:r8665:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-25T23:05:29Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-25T23:05:29Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=144, l1_shift=201, max_delta=4, points=328"
+tick = "2026-11-25T23:05:29Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:rever-four:r9745:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-26T00:09:08Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-26T00:09:08Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=136, l1_shift=180, max_delta=4, points=329"
+tick = "2026-11-26T00:09:08Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:open-basin:create-school:r9476:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-26T01:11:54Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-26T01:11:54Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=99, l1_shift=122, max_delta=3, points=330"
+tick = "2026-11-26T01:11:54Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.33741:H-LIT-2611.33741-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-26T02:16:38Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-26T02:16:38Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=252, l1_shift=11556, max_delta=241, points=331"
+tick = "2026-11-26T02:16:38Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.33749:H-LIT-2611.33749-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-26T19:09:24Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-26T19:09:24Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=253, l1_shift=8541, max_delta=222, points=332"
+tick = "2026-11-26T19:09:24Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.33748:H-LIT-2611.33748-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-26T20:19:30Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-26T20:19:30Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=253, l1_shift=6948, max_delta=119, points=333"
+tick = "2026-11-26T20:19:30Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.33745:H-LIT-2611.33745-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-26T21:30:19Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-26T21:30:19Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=251, l1_shift=9732, max_delta=177, points=334"
+tick = "2026-11-26T21:30:19Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.33735:H-LIT-2611.33735-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-26T22:41:37Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-26T22:41:37Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=247, l1_shift=3202, max_delta=67, points=335"
+tick = "2026-11-26T22:41:37Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34942:H-LIT-2611.34942-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-26T23:45:42Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-26T23:45:42Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=256, l1_shift=10799, max_delta=230, points=336"
+tick = "2026-11-26T23:45:42Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34934:H-LIT-2611.34934-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-27T00:51:50Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-27T00:51:50Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=250, l1_shift=3742, max_delta=78, points=337"
+tick = "2026-11-27T00:51:50Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34928:H-LIT-2611.34928-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-27T02:09:36Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-27T02:09:36Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=252, l1_shift=9238, max_delta=176, points=338"
+tick = "2026-11-27T02:09:36Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34920:H-LIT-2611.34920-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-27T03:14:36Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-27T03:14:36Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=244, l1_shift=3545, max_delta=70, points=339"
+tick = "2026-11-27T03:14:36Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34888:H-LIT-2611.34888-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-27T18:16:47Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-27T18:16:47Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=251, l1_shift=9466, max_delta=189, points=340"
+tick = "2026-11-27T18:16:47Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34616:H-LIT-2611.34616-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-27T19:24:29Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-27T19:24:29Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=244, l1_shift=3771, max_delta=79, points=341"
+tick = "2026-11-27T19:24:29Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34584:H-LIT-2611.34584-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-27T20:37:37Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-27T20:37:37Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=242, l1_shift=3272, max_delta=69, points=342"
+tick = "2026-11-27T20:37:37Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34535:H-LIT-2611.34535-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-27T21:51:43Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-27T21:51:43Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=241, l1_shift=2824, max_delta=59, points=343"
+tick = "2026-11-27T21:51:43Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34447:H-LIT-2611.34447-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-27T22:51:29Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-27T22:51:29Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=253, l1_shift=7463, max_delta=135, points=344"
+tick = "2026-11-27T22:51:29Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34419:H-LIT-2611.34419-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-27T23:55:43Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-27T23:55:43Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=245, l1_shift=3000, max_delta=66, points=345"
+tick = "2026-11-27T23:55:43Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34899:H-LIT-2611.34899-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T01:10:27Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T01:10:27Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=253, l1_shift=9480, max_delta=189, points=346"
+tick = "2026-11-28T01:10:27Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34921:H-LIT-2611.34921-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T02:23:16Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T02:23:16Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=252, l1_shift=9229, max_delta=169, points=347"
+tick = "2026-11-28T02:23:16Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34905:H-LIT-2611.34905-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T03:27:56Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T03:27:56Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=246, l1_shift=3597, max_delta=75, points=348"
+tick = "2026-11-28T03:27:56Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34866:H-LIT-2611.34866-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T04:23:44Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T04:23:44Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=244, l1_shift=3123, max_delta=65, points=349"
+tick = "2026-11-28T04:23:44Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34840:H-LIT-2611.34840-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T05:27:25Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T05:27:25Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=244, l1_shift=2715, max_delta=57, points=350"
+tick = "2026-11-28T05:27:25Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34835:H-LIT-2611.34835-01:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T06:30:03Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T06:30:03Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=254, l1_shift=8939, max_delta=187, points=351"
+tick = "2026-11-28T06:30:03Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34807:H-LIT-2611.34807-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T07:36:35Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T07:36:35Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=247, l1_shift=3155, max_delta=72, points=352"
+tick = "2026-11-28T07:36:35Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34761:H-LIT-2611.34761-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T08:37:28Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T08:37:28Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=244, l1_shift=2725, max_delta=62, points=353"
+tick = "2026-11-28T08:37:28Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34757:H-LIT-2611.34757-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T09:48:36Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T09:48:36Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=251, l1_shift=9130, max_delta=162, points=354"
+tick = "2026-11-28T09:48:36Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34734:H-LIT-2611.34734-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T10:49:57Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T10:49:57Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=255, l1_shift=9578, max_delta=193, points=355"
+tick = "2026-11-28T10:49:57Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34679:H-LIT-2611.34679-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T12:01:17Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T12:01:17Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=243, l1_shift=3409, max_delta=74, points=356"
+tick = "2026-11-28T12:01:17Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34597:H-LIT-2611.34597-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-28T13:05:48Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-28T13:05:48Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=242, l1_shift=2951, max_delta=64, points=357"
+tick = "2026-11-28T13:05:48Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34590:H-LIT-2611.34590-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-29T02:12:06Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-29T02:12:06Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=243, l1_shift=2564, max_delta=56, points=358"
+tick = "2026-11-29T02:12:06Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34550:H-LIT-2611.34550-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-29T10:34:42Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-29T10:34:42Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=255, l1_shift=12309, max_delta=230, points=359"
+tick = "2026-11-29T10:34:42Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34495:H-LIT-2611.34495-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-29T11:47:02Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-29T11:47:02Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=251, l1_shift=9445, max_delta=184, points=360"
+tick = "2026-11-29T11:47:02Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34494:H-LIT-2611.34494-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-29T12:59:42Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-29T12:59:42Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=246, l1_shift=3420, max_delta=71, points=361"
+tick = "2026-11-29T12:59:42Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34468:H-LIT-2611.34468-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-29T14:06:36Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-29T14:06:36Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=244, l1_shift=2957, max_delta=62, points=362"
+tick = "2026-11-29T14:06:36Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34460:H-LIT-2611.34460-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-29T15:13:43Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-29T15:13:43Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=255, l1_shift=11561, max_delta=228, points=363"
+tick = "2026-11-29T15:13:43Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34452:H-LIT-2611.34452-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-29T16:37:34Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-29T16:37:34Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=250, l1_shift=3717, max_delta=73, points=364"
+tick = "2026-11-29T16:37:34Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.37955:H-LIT-2611.37955-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-30T10:46:53Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-30T10:46:53Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=251, l1_shift=10366, max_delta=203, points=365"
+tick = "2026-11-30T10:46:53Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.34382:H-LIT-2611.34382-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-30T12:02:01Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-30T12:02:01Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=256, l1_shift=9442, max_delta=194, points=366"
+tick = "2026-11-30T12:02:01Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.37957:H-LIT-2611.37957-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-30T13:06:45Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-30T13:06:45Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=251, l1_shift=4353, max_delta=93, points=367"
+tick = "2026-11-30T13:06:45Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.37953:H-LIT-2611.37953-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-30T14:13:02Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-30T14:13:02Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=252, l1_shift=3785, max_delta=81, points=368"
+tick = "2026-11-30T14:13:02Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.37952:H-LIT-2611.37952-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-11-30T15:17:20Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-11-30T15:17:20Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=250, l1_shift=10364, max_delta=208, points=369"
+tick = "2026-11-30T15:17:20Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.41910:H-LIT-2611.41910-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-12-01T12:24:58Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-12-01T12:24:58Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=252, l1_shift=4414, max_delta=91, points=370"
+tick = "2026-12-01T12:24:58Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.41888:H-LIT-2611.41888-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-12-01T13:38:05Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-12-01T13:38:05Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=250, l1_shift=3883, max_delta=79, points=371"
+tick = "2026-12-01T13:38:05Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.37948:H-LIT-2611.37948-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-12-01T14:46:20Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-12-01T14:46:20Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=250, l1_shift=3368, max_delta=69, points=372"
+tick = "2026-12-01T14:46:20Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.41908:H-LIT-2611.41908-01:k=14"
+strategy = "corpus-induction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-12-01T15:53:21Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-12-01T15:53:21Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=253, l1_shift=9026, max_delta=178, points=373"
+tick = "2026-12-01T15:53:21Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.41906:H-LIT-2611.41906-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-12-01T17:02:25Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-12-01T17:02:25Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=253, l1_shift=10454, max_delta=219, points=374"
+tick = "2026-12-01T17:02:25Z"
+
+[[attempt]]
+kappa = "r4:v1:literature:2611.41901:H-LIT-2611.41901-01:k=7"
+strategy = "pointkey-resonance"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-12-02T11:09:46Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-12-02T11:09:46Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=252, l1_shift=4198, max_delta=90, points=375"
+tick = "2026-12-02T11:09:46Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:stem-reasoning:thank-ustr:r12074:k=8"
+strategy = "reply-4gram-deduction"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-12-02T12:26:03Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-12-02T12:26:03Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=249, l1_shift=3669, max_delta=79, points=376"
+tick = "2026-12-02T12:26:03Z"
+
+[[attempt]]
+kappa = "r4:v1:manifold:code-synthesis:prob-short:r2317:k=8"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-28bit-anchor"
+library = "r4-integer-stack@1"
+outcome = "proved"
+tick = "2026-12-02T13:33:31Z"
+
+[[attempt]]
+kappa = "r4:v1:weight:consolidation:tick=2026-12-02T13:33:31Z"
+strategy = "bvgk-writer-refinement"
+template = "uorlut-v8-coordinate-descent"
+library = "r4-integer-stack@1"
+outcome = "consolidated: updated=246, l1_shift=3226, max_delta=69, points=377"
+tick = "2026-12-02T13:33:31Z"
+
+[[tick]]
+id = "2026-11-30T12:02:01Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F367"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 256
+l1_shift = 9442
+max_delta = 194
+points_consolidated = 366
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-11-30T13:06:45Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F368"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 251
+l1_shift = 4353
+max_delta = 93
+points_consolidated = 367
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-11-30T14:13:02Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F369"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 252
+l1_shift = 3785
+max_delta = 81
+points_consolidated = 368
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-11-30T15:17:20Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F370"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 250
+l1_shift = 10364
+max_delta = 208
+points_consolidated = 369
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-12-01T12:24:58Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F371"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 252
+l1_shift = 4414
+max_delta = 91
+points_consolidated = 370
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-12-01T13:38:05Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F372"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 250
+l1_shift = 3883
+max_delta = 79
+points_consolidated = 371
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-12-01T14:46:20Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F373"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 250
+l1_shift = 3368
+max_delta = 69
+points_consolidated = 372
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-12-01T15:53:21Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F374"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 253
+l1_shift = 9026
+max_delta = 178
+points_consolidated = 373
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-12-01T17:02:25Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F375"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 253
+l1_shift = 10454
+max_delta = 219
+points_consolidated = 374
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-12-02T11:09:46Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F376"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 252
+l1_shift = 4198
+max_delta = 90
+points_consolidated = 375
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-12-02T12:26:03Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F377"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 249
+l1_shift = 3669
+max_delta = 79
+points_consolidated = 376
+tokens_updated = 1
+orphaned_point_rows = 0
+
+[[tick]]
+id = "2026-12-02T13:33:31Z"
+outcome = "advanced"
+discovered = 1
+pruned = 0
+proved = ["R4-F378"]
+minted = 16
+
+[tick.consolidation]
+weights_updated = 246
+l1_shift = 3226
+max_delta = 69
+points_consolidated = 377
+tokens_updated = 1
+orphaned_point_rows = 0

@@ -1,0 +1,166 @@
+{
+  "address": "lexlean-r4",
+  "applicationKappa": "blake3:c8b1d6ca108b120b1b7fddcd80147380e62c6ceed8508f6a5a92f76ee2e20443",
+  "archiveKappa": "blake3:6d48498eaf17c563d24f1b70c444b888e2a1193ea479d303cdae50ec0af3c4fa",
+  "capabilities": [
+    "holo_v13_pure_integer",
+    "opfs_kappastore_sync_access",
+    "native_q31_d85_train",
+    "hf_safetensors_range_stream",
+    "stitch_prism_identity",
+    "compile_holo_v4_archive",
+    "verify_holo_v4_archive",
+    "detect_repo",
+    "connect",
+    "branches",
+    "clone",
+    "read_blob",
+    "create_branch",
+    "commit_push",
+    "create_pr",
+    "pr_status",
+    "merge_pr",
+    "watch_deploy",
+    "stitch_2_of_3_recovery",
+    "prism_capabilities_network_gate",
+    "spiralcore_af_vsock_failback",
+    "observatory_surface"
+  ],
+  "claim": "R4-54: Stitch.PrismId canonical kappa identity chains and Hologram v4 .holo archives compile deterministically and verify against BLAKE3 footers and Core-Wasm acceptance vectors for UOR-Foundation/foundry selection.",
+  "custody": {
+    "coreWasmContract": "hologram:guest/core-wasm@1",
+    "holoFormat": "HOLO/v4",
+    "opfsStore": "OpfsKappaStore",
+    "parity": "2-of-3 XOR + SHA-256",
+    "scheme": "stitch/xor-2-of-3/1",
+    "weightsFormat": "UORR4V13"
+  },
+  "embed": {
+    "bridgeProtocol": "uor-workspace-bridge/1",
+    "compactMode": true,
+    "foundryQueryParam": "embed=foundry",
+    "metaTag": "prism/r4-workspace/1",
+    "observatoryProtocol": "uor-observatory/1",
+    "observatoryQueryParam": "surface=observatory",
+    "postMessage": {
+      "bridgeActions": [
+        "ping",
+        "status",
+        "open-repo",
+        "set-model",
+        "admit-capsule",
+        "record-fault",
+        "identity",
+        "bind-persona",
+        "compile-holo",
+        "app-descriptor",
+        "inprism-infer",
+        "foundry-descriptor",
+        "set-layout",
+        "sync-foundry-files",
+        "export-foundry-files"
+      ],
+      "extendedEvents": [
+        "prism:identity",
+        "prism:holo-compiled"
+      ],
+      "inbound": [
+        "prism:open-repo"
+      ],
+      "outbound": [
+        "prism:ready",
+        "prism:status"
+      ]
+    },
+    "queryParam": "embed=me",
+    "supported": true
+  },
+  "fingerprint": "630dd5f33694ed0a0164bc7c387cc46bde5347ebe667b08e52dc2c8c37a04655",
+  "foundry": {
+    "embedQueryParam": "embed=foundry",
+    "fork": "https://github.com/Casey-allard/foundry",
+    "holoViewer": "holo.html",
+    "inprismRequest": {
+      "boundary": "allow",
+      "engine": "match",
+      "mode": "inprism",
+      "outcome": "answer",
+      "route": "none",
+      "weights": "match"
+    },
+    "r4SpecSha256": "808b936a8f33c67c0563fbd3069753e221c644ca20fcc1a81a1c37b19644b254",
+    "repository": "https://github.com/UOR-Foundation/foundry"
+  },
+  "guestContentKappa": "blake3:432ef4380308a8212164bf5ec406050034fca4ca62675e073a750df6461a1ce3",
+  "holoAddress": "holo://lexlean-r4",
+  "holoByteLength": 13652167,
+  "holoFingerprintUrl": "https://casey-allard.github.io/lexlean-r4/holo/630dd5f33694ed0a0164bc7c387cc46bde5347ebe667b08e52dc2c8c37a04655.holo",
+  "holoUrl": "https://casey-allard.github.io/lexlean-r4/app.holo",
+  "icons": [
+    {
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    }
+  ],
+  "inputLabel": "Prompt or Workspace Command",
+  "live": "https://casey-allard.github.io/lexlean-r4/",
+  "modelContentKappa": "blake3:a9494484e4b71be0bb85130bfd9a002824d0d14ec82e7933323d132ce678af1f",
+  "models": [
+    "uor-r4.qwen3-0.6b-holo",
+    "uor-r4.qwen3-1.7b-holo",
+    "uor-r4.native-q31-d85",
+    "uor-r4.hf-repo-holo"
+  ],
+  "name": "LexLean-R4 Universal Workspace",
+  "offlineQ31WeightsKappa": "sha256:2d13022e5a2aec26f7e023bf7524277eb7f2bfa9b3eaad37fc35655cb1790176",
+  "outputLabel": "Workspace Output",
+  "placeholder": "Ask Holo v13, /q31-train, /hf Qwen/Qwen3-0.6B, /holo, or /prism-id...",
+  "prismIdentity": {
+    "addr": "uor-addr/sha256",
+    "extractable": false,
+    "keyCurve": "P-256",
+    "records": [
+      "prism/device/1",
+      "prism/genesis/1",
+      "prism/bind/1",
+      "prism/revoke/1",
+      "prism/action/1",
+      "prism/persona/1"
+    ],
+    "scheme": "stitch/prism-id/1"
+  },
+  "promise": {
+    "detail": "Pure-integer Holo v13 and Q31 D85 execution, OPFS SyncAccessHandle persistence, Stitch 2-of-3 XOR recovery, WebCrypto non-extractable P-256 PrismId logs, and zero-import hologram:guest/core-wasm@1 .holo v4 packaging run inside the isolated Worker.",
+    "headline": "Zero-float integer inference, Stitch PrismId non-extractable keys, and GitHub bearer credentials remain isolated in the Dedicated Worker."
+  },
+  "purpose": "Execute quantized Qwen3 Holo v13 and native Q31 SpiralCore/FBS models purely in WebAssembly with OPFS SyncAccessHandle persistence, Stitch Prism Identity (sha256 uor-addr), Hologram v4 .holo archival compilation, and sandboxed GitHub workflows integrated directly into UOR-Foundation/foundry (FA-87 inprism).",
+  "qwen3WeightsKappa": "sha256:617ea77fd9c3d15285e351bd4f094cc0845cf5bc038e042a3fb5aadf0e406bda",
+  "registry": "registry.uor.foundation",
+  "repository": "https://github.com/Casey-allard/lexlean-r4",
+  "schema": "prism/r4-workspace/1",
+  "shortName": "prism-r4",
+  "submitLabel": "Run",
+  "tagline": "Pure-Integer WebAssembly Holo v13 & Q31 D85 Studio with Stitch Prism Identity, .holo v4 Compiler & 2-of-3 Parity Custody",
+  "trusted": [
+    {
+      "name": "Browser WebAssembly Sandbox",
+      "value": "lexlean_r4_bg.wasm (simd128 pure-integer, 0 float ops, 0 dense matmuls)"
+    },
+    {
+      "name": "Stitch Prism Identity",
+      "value": "uor-addr sha256 kappa chain + non-extractable WebCrypto P-256 keys"
+    },
+    {
+      "name": "Hologram v4 Selectable Package",
+      "value": "HOLO v4 + zero-import hologram:guest/core-wasm@1 + HOLOVIEW v1"
+    },
+    {
+      "name": "Stitch Parity Custody",
+      "value": "stitch/xor-2-of-3/1 deterministic XOR pair recovery + SHA-256 verification"
+    }
+  ],
+  "version": "0.14.0",
+  "viewContentKappa": "blake3:193d276ab2feb4f1ab4b726f614f8c27c301ee533ecf70837a21a35f21422f91",
+  "wasmSha256": "aec6b4c7ac34ed057afeed3a67e8c14871b3b8c4889d695018dc0abb7f4adcb0"
+}

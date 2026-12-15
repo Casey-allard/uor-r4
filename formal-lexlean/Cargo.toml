@@ -1,0 +1,61 @@
+[workspace]
+resolver = "2"
+members = ["crates/*", "xtask"]
+
+[workspace.package]
+version = "0.14.0"
+edition = "2021"
+# Raise this when something here needs a newer compiler; nothing does yet.
+rust-version = "1.89"
+license = "MIT OR Apache-2.0"
+# Instantiated repositories set their own URLs here.
+repository = "https://github.com/casey-allard/lexlean-r4"
+homepage = "https://casey-allard.github.io/lexlean-r4/"
+authors = ["Casey Allard"]
+keywords = []
+categories = []
+
+[workspace.dependencies]
+repo-model = { version = "0.14.0", path = "crates/model" }
+# A `path` dependency with no `version` is a wildcard requirement, and
+# `cargo deny` refuses those (`wildcards = "deny"`). Every internal dependency
+# carries both.
+repo-conformance = { version = "0.14.0", path = "crates/conformance" }
+
+[workspace.lints.rust]
+missing_docs = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+missing_safety_doc = "deny"
+
+[profile.dev]
+opt-level = 0
+debug = false
+incremental = false
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev.package.lexlean-r4-wasm]
+opt-level = 2
+
+[profile.dev.package.xtask]
+opt-level = 2
+
+[profile.dev.package.repo-model]
+opt-level = 2
+
+[profile.dev.package.repo-conformance]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[profile.test]
+opt-level = 2
+debug = false
+incremental = false

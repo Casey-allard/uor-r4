@@ -1,0 +1,164 @@
+# Minted improvement hypotheses (`r4/hypotheses/1`).
+# Governed by `src/R4/AutonomousEngine.lex.tex` (`R4-28`).
+
+spec = "r4/hypotheses/1"
+
+[[hypothesis]]
+label = "H-EXCL-OPEN-BASIN-R4-F11"
+form = "exclusion"
+family = "open-basin"
+sources = ["R4-F11"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Exclude falsified configuration R4-F11 (r4:v1:stem:unanchored-pointkey-shift21:k=4) and enforce 28-bit PointKey anchor invariant."
+
+[[hypothesis]]
+label = "H-VERIFIED-CODE-SYNTHESIS-R4-F378"
+form = "obligation"
+family = "code-synthesis"
+sources = ["R4-F378"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F378 (r4:v1:manifold:code-synthesis:prob-short:r2317:k=8)"
+
+[[hypothesis]]
+label = "H-VERIFIED-STEM-REASONING-R4-F377"
+form = "obligation"
+family = "stem-reasoning"
+sources = ["R4-F377"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F377 (r4:v1:manifold:stem-reasoning:thank-ustr:r12074:k=8)"
+
+[[hypothesis]]
+label = "H-VERIFIED-DIALOGUE-STEM-R4-F376"
+form = "obligation"
+family = "dialogue-stem"
+sources = ["R4-F376"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F376 (r4:v1:literature:2611.41901:H-LIT-2611.41901-01:k=7)"
+
+[[hypothesis]]
+label = "H-VERIFIED-DIALOGUE-STEM-R4-F375"
+form = "obligation"
+family = "dialogue-stem"
+sources = ["R4-F375"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F375 (r4:v1:literature:2611.41906:H-LIT-2611.41906-01:k=7)"
+
+[[hypothesis]]
+label = "H-VERIFIED-OPEN-BASIN-R4-F374"
+form = "obligation"
+family = "open-basin"
+sources = ["R4-F374"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F374 (r4:v1:literature:2611.41908:H-LIT-2611.41908-01:k=14)"
+
+[[hypothesis]]
+label = "H-VERIFIED-OPEN-BASIN-R4-F373"
+form = "obligation"
+family = "open-basin"
+sources = ["R4-F373"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F373 (r4:v1:literature:2611.37948:H-LIT-2611.37948-01:k=14)"
+
+[[hypothesis]]
+label = "H-VERIFIED-DIALOGUE-STEM-R4-F372"
+form = "obligation"
+family = "dialogue-stem"
+sources = ["R4-F372"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F372 (r4:v1:literature:2611.41888:H-LIT-2611.41888-01:k=7)"
+
+[[hypothesis]]
+label = "H-VERIFIED-DIALOGUE-STEM-R4-F371"
+form = "obligation"
+family = "dialogue-stem"
+sources = ["R4-F371"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F371 (r4:v1:literature:2611.41910:H-LIT-2611.41910-01:k=7)"
+
+[[hypothesis]]
+label = "H-VERIFIED-DIALOGUE-STEM-R4-F370"
+form = "obligation"
+family = "dialogue-stem"
+sources = ["R4-F370"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F370 (r4:v1:literature:2611.37952:H-LIT-2611.37952-01:k=7)"
+
+[[hypothesis]]
+label = "H-VERIFIED-OPEN-BASIN-R4-F369"
+form = "obligation"
+family = "open-basin"
+sources = ["R4-F369"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F369 (r4:v1:literature:2611.37953:H-LIT-2611.37953-01:k=14)"
+
+[[hypothesis]]
+label = "H-VERIFIED-DIALOGUE-STEM-R4-F368"
+form = "obligation"
+family = "dialogue-stem"
+sources = ["R4-F368"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F368 (r4:v1:literature:2611.37957:H-LIT-2611.37957-01:k=7)"
+
+[[hypothesis]]
+label = "H-VERIFIED-OPEN-BASIN-R4-F367"
+form = "obligation"
+family = "open-basin"
+sources = ["R4-F367"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F367 (r4:v1:literature:2611.34382:H-LIT-2611.34382-01:k=14)"
+
+[[hypothesis]]
+label = "H-VERIFIED-DIALOGUE-STEM-R4-F366"
+form = "obligation"
+family = "dialogue-stem"
+sources = ["R4-F366"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F366 (r4:v1:literature:2611.37955:H-LIT-2611.37955-01:k=7)"
+
+[[hypothesis]]
+label = "H-VERIFIED-OPEN-BASIN-R4-F365"
+form = "obligation"
+family = "open-basin"
+sources = ["R4-F365"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F365 (r4:v1:literature:2611.34452:H-LIT-2611.34452-01:k=14)"
+
+[[hypothesis]]
+label = "H-VERIFIED-OPEN-BASIN-R4-F364"
+form = "obligation"
+family = "open-basin"
+sources = ["R4-F364"]
+weight = 16
+tick = "2026-12-02T13:33:31Z"
+status = "minted"
+statement = "Maintain verified 28-bit PointKey and 4-gram continuation invariant for R4-F364 (r4:v1:literature:2611.34460:H-LIT-2611.34460-01:k=14)"

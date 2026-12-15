@@ -1,0 +1,16 @@
+* text eol=lf
+*.uorlut binary
+*.wasm binary
+*.holo binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.tar.gz binary
+*.gz binary
+*.uorgllm binary
+*.uorr4 binary
+*.bin binary
+gpu/weights/v9/*.part* binary
+*.part* binary
+*.xz binary
+*.elf binary

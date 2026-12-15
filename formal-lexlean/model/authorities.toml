@@ -1,0 +1,434 @@
+# model/authorities.toml --- what this repository cites rather than proves.
+#
+# A `some-true` claim is reproduced from an authority and is not established
+# here. This file is where the authority is named well enough for a third party
+# to find it, with a checksum over the committed artifact when there is one and
+# a stated reason when there is not.
+#
+# `realized_by` lists the conformance IDs that are *evidence* this repository
+# realizes the cited fact. Evidence is not proof, and the meta-gate fails the
+# build if any document blurs the two registers.
+#
+
+spec = "template/1"
+
+[[authority]]
+id = "UOR-R4-HOPF-ZETA-CONTEXT"
+name = "UOR-r4 16-orthant signed quaternionic Hopf fibration (#0321), Riemann Zeta spectral projection (#0313), H4/E8 Icosian codebook (#0395), and C1/S5 byte-bounded whole-context counts (#4128..4134)"
+citation = "https://github.com/UOR-Foundation/UOR-r4/commit/8e5f5bf68b (research records #0321 16-orthant signed Hopf fibration, #0313 Riemann Zeta spectral phase projection, #0395 E8/H4 120-vertex Icosian codebook, and #4128..4134 byte-bounded C1/S5 distance-split whole-context count memory); companion src/R4/{HopfZetaRecompilerV14,HopfZetaPoincareArchitecture}.lex.tex"
+checksum = "none"
+checksum_reason = "Upstream UOR-Foundation/UOR-r4 (8e5f5bf68b) research corpus resides in an external repository rather than vendored verbatim; local LexLean proofs, xtask dual-tier recompiler, and Wasm simd128 engine live under src/R4/{HopfZetaRecompilerV14,HopfZetaPoincareArchitecture}.lex.tex, xtask/src/recompiler_v14.rs, and crates/wasm/src/hopf_zeta_engine.rs."
+statement = "Four-dimensional 16-orthant signed Hopf fibration preserving the S1 storage fiber angle, Golden-Ratio Poincare 4-ball indexing, Riemann Zeta ordinate phase projection, 120-vertex H4 Icosian snap, and byte-bounded C1/S5 distance-split whole-context count memory are imported from UOR-Foundation/UOR-r4 (8e5f5bf68b); external citations supply no client browser throughput measurements."
+realized_by = ["R4-72", "R4-73"]
+
+[[authority]]
+id = "FOUNDRY-QUANTUM-PC-INTAB"
+name = "UOR-Foundation/foundry Hologram Quantum PC runtime, FK-01..09 InTabProver proof-gated lifecycle, FR-05 sealed MlsChannel, and float-forbidding canonical JSON kappa"
+citation = "https://github.com/UOR-Foundation/foundry/commit/ebdd937945 (app/src/{ForgeKernel,InTabProver,InTabElaborator}.lex.tex FK-01..09, studio/core/src/holo/canonical.rs float-forbidding unique-key canonical JSON BLAKE3 kappa, studio/shell/q/pkg/holospaces_web.js LinuxVm/StreamingVm/DevcontainerImage/MlsChannel/ObjectStore); companion src/R4/FoundryQuantumStudio.lex.tex"
+checksum = "none"
+checksum_reason = "Upstream UOR-Foundation/foundry (ebdd937945) resides in an external repository rather than vendored verbatim; local LexLean proofs and Rust/Wasm Quantum PC & InTabProver modules live under src/R4/FoundryQuantumStudio.lex.tex and crates/wasm/src/foundry_quantum_pc.rs."
+statement = "Proof-gated workspace lifecycle transitions (Drafting -> Checked -> Proved -> PublishedHolo), edit-triggered proof invalidation, propext/Quot.sound-only axiom soundness, explicit capability grant/denial gating, sealed MLS cross-device framing, and float-forbidding unique-key canonical JSON BLAKE3 kappa addressing are imported from UOR-Foundation/foundry (ebdd937945); external citations supply no remote peer relay guarantees."
+realized_by = ["R4-71"]
+
+[[authority]]
+id = "VTENSOR-VERDANT-TENSOR-3D"
+name = "vTensor certified WebGUI storage addressing (VT-09..16) and verdant-tensor semiring contractions with 16x16 tile-binned UORC LOD0..LOD4 3D PBR rasterization"
+citation = "https://github.com/afflom/vTensor/commit/9f897e18e7 (codex/vtensor-implementation VT-09..16 aligned linear arena, empty-node no-op, DUP/CONT/CPY, 4-axis REPEAT) and https://github.com/afflom/verdant-engine/commit/8f560d975e (crates/verdant-tensor Laurent/tropical/Q15 exact wide-accumulate semiring contractions, 16x16 tile-binned RGBA8+depth PBR rasterizer, uorc_decompress LOD0..LOD4); companion src/R4/VtensorSemiring3d.lex.tex"
+checksum = "none"
+checksum_reason = "Upstream afflom/vTensor (9f897e18e7) and afflom/verdant-engine (8f560d975e crates/verdant-tensor) reside in external repositories rather than vendored verbatim; local zero-float LexLean proofs and Rust/Wasm 3D PBR kernels live under src/R4/VtensorSemiring3d.lex.tex and crates/wasm/src/vtensor_semiring_3d.rs."
+statement = "Aligned linear buffer allocation, transfer-range admission, empty-node short-circuiting, 4-axis REPEAT modular addressing, single-rounding semiring contractions, and 16x16 tile-binned progressive LOD0..LOD4 3D PBR rendering are imported from afflom/vTensor and afflom/verdant-engine with strict local specialization to zero-float integer arithmetic; external citations supply no browser GPU benchmark claims."
+realized_by = ["R4-70"]
+
+[[authority]]
+id = "VERDANT-ENGINE-RATCHET"
+name = "Verdant Engine M15 v2.7.0 in-engine ratchet-cycle orchestrator, VE-55 live source-tree SHA-256 binding, and 7-category lifted lifecycle"
+citation = "https://github.com/afflom/verdant-engine/commit/8f560d975e (M15 v2.7.0 crates/verdant-core/src/{ratchet_sync.rs,lifecycle.rs,observer_refine.rs,operator.rs}, app/src/Engine.lex.tex) and https://github.com/afflom/verdant-resonance/commit/533131e2cd (prism/handwritten-ratchet.json VR-73..83); companion src/R4/VerdantRatchetCycle.lex.tex"
+checksum = "none"
+checksum_reason = "Upstream afflom/verdant-engine (8f560d975e) and afflom/verdant-resonance (533131e2cd) reside in external repositories rather than vendored verbatim; local LexLean proofs and xtask ratchet-cycle enforcement live under src/R4/VerdantRatchetCycle.lex.tex and xtask/src/ratchet.rs."
+statement = "VE-55 deterministic rust_tree_sha256 live register binding, bidirectional watermark auto-tightening (floors clicking up and ceilings clicking down), observer_refine debt ranking, and 7-category lifted lifecycle gating are imported from afflom/verdant-engine M15 v2.7.0 and afflom/verdant-resonance VR-73..83; external citations supply no remote upstream CI execution."
+realized_by = ["R4-69"]
+
+[[authority]]
+id = "VERDANT-ONTOLOGICAL-TELOS"
+name = "Verdant-Resonance VR-70..83 Ontological Telos loss decomposition, 5W+H certificate completeness, and parametric coordinate descent"
+citation = "https://github.com/afflom/verdant-resonance/commit/533131e2cd (VR-70..83 Foundation/Ontology/V1/Model.lex.tex, Foundation/Host/V1/Model.lex.tex, prism/handwritten-ratchet.json, src/game/teleologyEngine.ts, src/selfhost/browserSelfHostEngine.ts, scripts/uorMechanizerModel.ts); companion src/R4/OntologicalTelos.lex.tex"
+checksum = "none"
+checksum_reason = "Upstream afflom/verdant-resonance ontological telos and 5W+H verification specifications reside in an external repository rather than vendored verbatim; local pure-integer conformance controls live under src/R4/OntologicalTelos.lex.tex and tests/lexlean/OntologicalTelosControls.lex.tex."
+statement = "Ontological Telos four-term loss decomposition, 5W+H completeness criteria, non-coercive parametric coordinate stepping, and browser self-host co-evolution semantics are imported from afflom/verdant-resonance (VR-70..83 @ 533131e2cd); external citations supply no remote CI execution or live WebGPU hardware benchmarks."
+realized_by = ["R4-55", "R4-69"]
+
+[[authority]]
+id = "PRISM-HOLO-IDENTITY"
+name = "Stitch PrismId identity chain, Hologram v4 .holo archive format, and UOR-Foundation/foundry inprism app contract"
+citation = "https://github.com/UOR-Foundation/foundry/commit/ebdd937945 (FA-87 studio/shell/r4/spec.json inprism route, studio/core/src/holo/{archive.rs,canonical.rs,validate.rs,model_document.rs}, app/src/{ForgeKernel,InTabProver,InTabElaborator}.lex.tex, studio/shell/q/pkg/holospaces_web.js), https://github.com/afflom/stitch (docs/prism-id.md, src/prism-id.js, src/layer1-uor/pointer.js), and https://github.com/afflom/me (site/app.json, frame/frame.mjs); companion src/R4/PrismHoloIdentity.lex.tex"
+checksum = "none"
+checksum_reason = "Upstream UOR-Foundation/foundry, afflom/stitch, and afflom/me format references reside in external repositories rather than vendored verbatim; local formal parity and conformance tests live under src/R4/PrismHoloIdentity.lex.tex and crates/wasm/src/prism_holo_compiler.rs."
+statement = "Stitch.PrismId sha256 canonical-JSON kappa records, Hologram v4 .holo 8-section binary layout with zero-import Core-Wasm guests and HOLOVIEW v1 portable view bundles, and UOR-Foundation/foundry ebdd937945 inprism/Quantum-PC contracts are cited from UOR-Foundation/foundry, afflom/stitch, and afflom/me specifications; source citations supply no external registry availability or OIDC token issuance."
+realized_by = ["R4-54"]
+
+[[authority]]
+id = "UORUST-PRISM-DEVREL"
+name = "UORust certified translator & total route table and Prism-DevRel DR-01/DR-02 catalog coverage, ISO 15939 measures & W3C PROV-O source registry"
+citation = "https://github.com/UOR-Foundation/UORust/commit/cc476db1c9 (crates/certified/manifest.toml, model/routes.toml uorust/routes/1 total classification routing) and https://github.com/afflom/prism-devrel/commit/ace153e37c (app/src/Catalog.lex.tex DR-01/DR-02 Foundation.DevRel.V1, model/measures.toml prism/measures/1, and W3C PROV-O primary-source ledger); companion src/R4/UorustPrismDevrel.lex.tex"
+checksum = "none"
+checksum_reason = "Upstream UORust (cc476db1c9) and prism-devrel (ace153e37c) repositories are cited for route, DR-01/DR-02 catalog coverage, measurement, and W3C PROV-O source-attribution contracts rather than vendored verbatim; local formal parity and conformance tests live under src/R4/UorustPrismDevrel.lex.tex, src/R4/VerdantRatchetCycle.lex.tex, and model/{routes,measures}.toml."
+statement = "Route table totality across arch/features/behavior/design/sec/qual/release facets, Prism-DevRel DR-01/DR-02 subject-to-resource coverage, ISO/IEC/IEEE 15939 measurement thresholds, and W3C PROV-O source attribution rules are cited from UORust (cc476db1c9) and prism-devrel (ace153e37c) specifications; source citations do not entail remote upstream build status."
+realized_by = ["R4-53", "R4-69"]
+
+[[authority]]
+id = "NATIVE-Q31-TRAIN"
+name = "uor-r4 D80-D85 pure-from-scratch Q31 SpiralCore/FBS, G2 Hamilton gate, SWAR Hamming, and D19 associative memory"
+citation = "Sibling workspace /Users/casey.allard/uor-r4 (PLAN.md D80-D85, uor-r4-integer/stack, uor-r4-float-train/spiralcore_fbs); companion src/R4/NativeQ31Train.lex.tex"
+checksum = "none"
+checksum_reason = "Sibling uor-r4 research corpus is cited for pure Q31 SpiralCore Cl(0,6)/E8/G2/D19 lane design; local codec and CUDA/Wasm integer replay parity are enforced in src/R4/NativeQ31Train.lex.tex and gpu/train_native_q31_r4.rs."
+statement = "Pure Q31 fixed-point SpiralCore Cl(0,6) 64-state actions on E8 roots, G2 Hamilton quaternion gates, SWAR 64-bit Hamming reads, and D19 content-addressed memory updates are cited from uor-r4 D80-D85; source citations do not claim hardware CUDA throughput without committed GPU receipts."
+realized_by = ["R4-52"]
+
+[[authority]]
+id = "HOLO-GEOMETRIC-RUNTIME"
+name = "Qwen3 architecture specification, uor-r4 D80/D81 hardware integer arithmetic, RHT-32 Cholesky-GPTQ, and Web Worker RPC boundary"
+citation = "https://huggingface.co/Qwen/Qwen3-0.6B (config.json, tokenizer_config.json) and /Users/casey.allard/uor-r4 (D80/D81 hardware integer mul/div + CLZ Newton isqrt); companion src/R4/HoloGeometricRuntime.lex.tex"
+checksum = "none"
+checksum_reason = "External Qwen3 architecture configuration and sibling uor-r4 integer specifications are cited by URI/path rather than vendored verbatim; local pure-integer kernel parity, tensor shapes, and Worker routing contracts are enforced in src/R4/HoloGeometricRuntime.lex.tex."
+statement = "Qwen3 grouped-query attention dimensions, pre-RoPE q_norm/k_norm ordering, Block-32 Hadamard Cholesky-GPTQ integer decoding, Wasm simd128 execution, and Worker-only RPC isolation are cited from Qwen3 specs and uor-r4 D80/D81; source citations do not establish remote CDN liveness."
+realized_by = ["R4-51"]
+
+[[authority]]
+id = "HOLO-KAPPA-STORE"
+name = "Hologram Desktop OPFS KappaStore, HOLD-64KiB verified byte streaming, and HTTP 206 Range safetensors loader"
+citation = "https://github.com/afflom/hologram-live (apps/model-hub/web/public/spaces/runtime/holo-opfs-kappastore.mjs and deploy/verified-bytes.mjs) and https://github.com/afflom/stitch (2-of-3 XOR parity recovery); companion src/R4/HoloKappaStore.lex.tex"
+checksum = "none"
+checksum_reason = "Upstream hologram-live and stitch repositories are cited for content-addressed OPFS layout, 64 KiB HOLD-tail cryptographic gate, and range recovery contracts; local implementation and negative tests live under src/R4/HoloKappaStore.lex.tex and crates/wasm/js/worker_host_bridge.js."
+statement = "Content-addressed OPFS storage (sha256/<hh>/<hh>/<hex>), 64 KiB HOLD-buffered SHA-256 verification prior to byte release, HTTP 206 Range streaming, and Stitch parity recovery are cited from hologram-live and stitch; source citations do not guarantee external CDN availability or browser storage quotas."
+realized_by = ["R4-50"]
+
+[[authority]]
+id = "VERDANT-UORC-PLUMBING"
+name = "Verdant-Resonance OPFS .uorc organism watchdog and Studio workspace bridge"
+citation = "https://github.com/afflom/verdant-resonance (src/selfhost/browserSelfHostEngine.ts OPFS UORC\\x01 generation capsule admission and 3-strike watchdog rollback) and https://github.com/afflom/me (uor-workspace-bridge/1 host bridge contract); companion src/R4/HonestPlumbing.lex.tex"
+checksum = "none"
+checksum_reason = "Upstream external browser self-host and workspace-bridge repositories are cited for protocol and admission design provenance rather than vendored verbatim locally; local module parity is checked under src/R4/HonestPlumbing.lex.tex."
+statement = "Browser UORC\\x01 generation capsule bounds, 3-strike watchdog rollback behavior, Worker pool concurrency sizing, and explicit mode-routing contracts are cited from upstream Studio and browser self-host specifications; source citations do not entail remote browser availability or persistent host storage."
+realized_by = ["R4-46"]
+
+[[authority]]
+id = "VERDANT-UORUST-SYNTHESIS"
+name = "Verdant-Resonance AST mechanizer, UORust function-kappa ratchet, and prism-devrel multi-axis fidelity"
+citation = "https://github.com/afflom/verdant-resonance, https://github.com/afflom/UORust, and https://github.com/afflom/prism-devrel (topological LexLean AST mechanizer, uorust/register/1 SHA-256 function kappa ratchet, W3C PROV-O / ISO 29148 / ISO 15939 fidelity axes, 4-facet holon KPIs, and [1..16] Hebbian Pareto/Lyapunov engine); companion src/R4/VerdantSynthesis.lex.tex"
+checksum = "none"
+checksum_reason = "Upstream TypeScript, Python, and Rust reference repositories are cited as external architectural provenance rather than vendored verbatim locally; the pure-Rust implementation resides in xtask/src/ and src/R4/VerdantSynthesis.lex.tex."
+statement = "Topologically ordered LexLean AST mechanization, function-level SHA-256 kappa monotonicity, multi-axis fidelity scoring, and Pareto/Lyapunov synthesis portfolio rules are reproduced from the named upstream specifications; source citations supply no local theorem verification without repository checks."
+realized_by = ["R4-45"]
+
+[[authority]]
+id = "UOR-R4-DIRECT-RECOMPILATION"
+name = "Direct teacher-to-R4 geometric vector recompilation and multiplier-free integer LUT architecture"
+citation = "https://github.com/Casey-allard/uor-r4 and https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct (30 layers, 9 query heads, 3 KV heads, head_dim=64, d_model=576, intermediate_size=1536, vocab_size=49152, tied embeddings, RoPE theta=100000); companion src/R4/GeometricRecompiler.lex.tex"
+checksum = "none"
+checksum_reason = "External upstream teacher checkpoint and uor-r4 design references reside outside this git tree; recompiled integer runtime dimensions and zero-float invariants are modeled locally in src/R4/GeometricRecompiler.lex.tex."
+statement = "External teacher architecture dimensions and direct teacher-to-R4 integer LUT transformation semantics are cited from the upstream uor-r4 and SmolLM2-135M specifications; imported parameter counts are not benchmark fluency claims or local weight verification."
+realized_by = ["R4-44"]
+
+[[authority]]
+id = "UOR-R4-REACT-AGENT"
+name = "UOR-R4 fuel-bounded ReAct self-correcting agent controller and verified patch admission gate"
+citation = "https://arxiv.org/abs/2210.03629 — Yao et al. (2023) ReAct: Synergizing Reasoning and Acting in Language Models; companion crates/wasm/src/assistant.rs, src/R4/ReactAgent.lex.tex, and tests/lexlean/ReactAgentControls.lex.tex"
+checksum = "sha256:43baddcc1193367a9f9c2d84160d9d4b69d91c2caf7f6ee5d76ab0ac6ec4aee8"
+statement = "Pinned UOR-R4 ReAct agent specification defines fuel- and iteration-bounded phase transitions, compiler and test-runner diagnostic self-correction retry routing with exact error-line targeting, and verified patch commit admission requiring SecOps chain verification and passing test suites."
+realized_by = ["R4-35"]
+
+[[authority]]
+id = "UOR-R4-PHRASE-DAG"
+name = "UOR-R4 compositional multi-basin PhraseDag planner and topological clause bridge verifier"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4195ce2bf83d703b1acd3eb868c888d1da053479/crates/uor-r4-integer/src/stack/point_key.rs; companion crates/wasm/src/lut_stack_exec.rs, src/R4/PhraseDag.lex.tex, and tests/lexlean/PhraseDagControls.lex.tex"
+checksum = "sha256:7ff068b4519a81f3e425fd14e63b017faa6a0c92061ef2c9efee2b2ff4ed6c3c"
+statement = "Pinned UOR-R4 compositional PhraseDag specification defines bounded acyclic node admission over ServedPointKey rows, multi-basin Icosian and Hamming edge composition, and cycle-free topological synthesis with stem coverage and zero unresolved De Bruijn slot references."
+realized_by = ["R4-34"]
+
+[[authority]]
+id = "UOR-R4-RULE30-EVOLUTION"
+name = "UOR-R4 Rule 30 chaotic frontier discovery and non-vacuous monotonic weight evolution controller"
+citation = "https://doi.org/10.1103/RevModPhys.55.601 — S. Wolfram (1983) Statistical mechanics of cellular automata (Rule 30); companion xtask/src/engine.rs, src/R4/Rule30Evolution.lex.tex, and tests/lexlean/Rule30EvolutionControls.lex.tex"
+checksum = "sha256:dad44c68d46548c3ff470bc2dca0e6924ce0c5e7fa158897064c52bcc655a847"
+statement = "Pinned UOR-R4 Rule 30 evolution specification defines 64-cell periodic Rule 30 cellular automaton stepping over cross-shard manifold basins and non-vacuous monotonic L1 weight consolidation with zero orphaned PointKey rows and benchmark non-regression."
+realized_by = ["R4-33"]
+
+[[authority]]
+id = "UOR-R4-WASM-AST-EVAL"
+name = "UOR-R4 in-Wasm Rust AST parser, typechecker, fuel-bounded interpreter, and live #[test] runner"
+citation = "https://doc.rust-lang.org/reference/ — The Rust Reference (expressions, statements, and test attributes); companion crates/wasm/src/lib.rs, src/R4/WasmAstEval.lex.tex, and tests/lexlean/WasmAstEvalControls.lex.tex"
+checksum = "sha256:26925ed50e4b53be961ab612ec8a9dd8f88ef6c3b3583da56c5f3b4bd65704a2"
+statement = "Pinned UOR-R4 in-Wasm AST evaluation specification defines module admission with exact line-and-column unbalanced-delimiter, syntax, and type diagnostics, fuel-bounded deterministic expression and statement evaluation, and live #[test] assertion verification with exact line and operand reporting."
+realized_by = ["R4-32"]
+
+[[authority]]
+id = "UOR-R4-SLOT-BINDING"
+name = "UOR-R4 compositional De Bruijn variable slot-binding, live kernel execution, and /7 token-stream substitution"
+citation = "https://doi.org/10.1016/1385-7258(72)90034-0 — N. G. de Bruijn (1972) Lambda calculus notation with nameless dummies; companion crates/wasm/src/lut_stack_exec.rs, src/R4/SlotBinding.lex.tex, and tests/lexlean/SlotBindingControls.lex.tex"
+checksum = "sha256:6190563219caaa384e2f90433e205fc7b1f447cc28f3f30a8277bd13deb9c939"
+statement = "Pinned UOR-R4 compositional slot-binding specification defines VSA register slot binding ($0..$7) across integer, algebraic expression, identifier, and file-path entities, live execution of exact R4-27 arithmetic, R4-24 Icosian, and AST kernels on bound register slots, and /7 token-stream substitution."
+realized_by = ["R4-31"]
+
+[[authority]]
+id = "UOR-R4-SECOPS-AUDIT"
+name = "FIPS 180-4 SHA-256 Merkle SecOps audit ledger (uor.secops.audit/1), MCP policy gate, and container workspace sandbox"
+citation = "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf — FIPS PUB 180-4 Secure Hash Standard (SHA-256); companion src/R4/SecopsAudit.lex.tex and tests/lexlean/SecopsAuditControls.lex.tex"
+checksum = "sha256:349b28ceb38379a217846bcb6fdbe73dadc5e62ff83e73397867aa1b2df486c2"
+statement = "Pinned SecOps audit and sandbox specification defines FIPS 180-4 SHA-256 Merkle hash chaining under uor.secops.audit/1 with monotonic sequence numbers, previous-event hash link verification, MCP tool policy enforcement across safe/confirm/deny modes, and bounded in-memory container workspace file admission with path-traversal refusal and state-receipt binding."
+realized_by = ["R4-30"]
+
+[[authority]]
+id = "UOR-R4-RADIX-OTEL"
+name = "UOR-R4 two-level hierarchical Radix /8 geometric directory (17,408 buckets) and 5-tier OTel u16 span deduplication (uor.gllm.trace/1)"
+citation = "https://w3c.github.io/trace-context/ — W3C Trace Context and OpenTelemetry OTLP/1.0 specification; companion crates/wasm/src/otel.rs, crates/wasm/src/lut_stack_exec.rs, and src/R4/RadixOtel.lex.tex"
+checksum = "sha256:7dc86cca75e591f2fdfb3b8888391ee11ee04e98d0e004da3bd8bfd377010155"
+statement = "Pinned UOR-R4 Radix /8 and OTel specification defines the two-level geometric bucket mapping (16 E8 cells * 64 Clifford actions * 17 Icosian roots = 17,408 buckets, 17,409 directory offsets) and 5-tier gllm inference telemetry with u16 canonical hash interning and sub-span deduplication."
+realized_by = ["R4-29"]
+
+[[authority]]
+id = "UOR-R4-AUTONOMOUS-ENGINE"
+name = "UOR Rule 30 / R4 autonomous homeostasis engine, Hebbian strategy plasticity, and hypothesis minting"
+citation = "https://github.com/afflom/rule30/blob/main/src/Rule30/Engine.lex.tex; companion Discovery.lex.tex, Hypotheses.lex.tex, tools/r30/engine.py, and .github/workflows/engine.yml"
+checksum = "sha256:10803c03888623e48e68a60d6b9843864487e7ee405b9b00d95729e6d81165f6"
+statement = "Pinned upstream UOR autonomous engine specification defines bounded Hebbian strategy plasticity in [1, 16], priority strategy scheduling by learned family weight, off-hour 30-minute homeostasis workflow invariants and stage budgets, and non-redundant exclusion/obligation hypothesis minting. Source provenance is distinct from local formal verification and repository-specific deduction."
+realized_by = ["R4-28"]
+
+[[authority]]
+id = "UOR-R4-EXACT-ARITHMETIC"
+name = "UOR-R4 M6 multi-digit geometric arithmetic, ablation, PRLL lawful likelihood, and uor-naf/1-draft.6"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4195ce2bf83d703b1acd3eb868c888d1da053479/crates/uor-r4-integer/src/m6_exact_arithmetic.rs; companion m6_ablation.rs, lawful_likelihood.rs, and crates/uor-r4-naf/src/lib.rs"
+checksum = "sha256:4739a4b8b0ad017278bc81c2b77ae004fdb08c22941bbe0a01b49ee2340a043f"
+statement = "Pinned upstream uor-r4-integer and uor-r4-naf source defines M6 radix-B orbit-digit place addition and carry propagation, 5 causal ablation arms, PRLL_MASS_QUANTUM=1_000_000 integer likelihood mass conservation and micro-bit scoring, and uor-naf/1-draft.6 minimal uvar and 6-state taxonomy admission. Source provenance is distinct from local formal verification."
+realized_by = ["R4-27"]
+
+[[authority]]
+id = "UOR-R4-DURABLE-MEMORY"
+name = "UOR-R4 M3 scoped durable turn memory, PrimeAddress GCD sieve, and +3-sigma manifold sketch"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4195ce2bf83d703b1acd3eb868c888d1da053479/crates/uor-r4-object-store/src/durable_consumer.rs; companion address_read.rs, manifold_sketch.rs, and crates/uor-r4-integer/src/session_codec.rs"
+checksum = "sha256:855fac3adaa94700bb92f2c6c05272f00b5626b9019ddf366a905db8fb7aaef8"
+statement = "Pinned upstream uor-r4-object-store and uor-r4-integer source defines UORMEM01 v1/v2 scoped turn-memory persistence, UR4SESS1 v1/v2 session snapshots with explicit turn-memory opt-in, sorted-merge PrimeAddress GCD shared-prime intersection, and the 4096-bit +3-sigma (96 excess over 2048, threshold 2144) manifold sketch admission gate."
+realized_by = ["R4-26"]
+
+[[authority]]
+id = "UOR-R4-DISCRETE-TRUNK"
+name = "UOR-R4 19-table M1 discrete trunk, orbit-root causal successor, and Level-3 joint pointer read"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4195ce2bf83d703b1acd3eb868c888d1da053479/crates/uor-r4-integer/src/discrete_d11.rs; companion crates/uor-r4-discrete/src/trunk.rs"
+checksum = "sha256:de788ce61a2f6c3ada2deff2bdd58d3864bf22de3b56d90f1b5b457eddfb6561"
+statement = "Pinned upstream uor-r4-integer and uor-r4-discrete source defines the 19-table M1 trunk layout (12,288 bits per token across levels 0..5), base-17 4-block root packing, causal prefix orbit-root successor lookup, and Level-3 joint pointer L1 + 2*min-Hamming scoring with smallest-token tie-breaking."
+realized_by = ["R4-25"]
+
+[[authority]]
+id = "UOR-R4-SPIRALCORE-FBS"
+name = "UOR-R4 17-root Icosian Z[phi] snap kernels, UORLUT01 /1../8 format, and model-source admission"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4195ce2bf83d703b1acd3eb868c888d1da053479/crates/uor-r4-integer/src/stack/kernels.rs; companion format.rs and crates/uor-r4-model-source/src/lib.rs"
+checksum = "sha256:613cbee55ab9fb1214797504d8f51e7911da721deda05595570451d9da86b2bf"
+statement = "Pinned upstream uor-r4-integer and uor-r4-model-source source defines the exact 5*a^2 < d Icosian inequality, 17-root Z[phi] GoldenQ12 table, snap compatibility scoring and tie-breaking, quaternion Hamilton products, UORLUT01 /1../8 binary headers, and model-source family/scale admission."
+realized_by = ["R4-24"]
+
+[[authority]]
+id = "UOR-R4-INTEGER-STACK"
+name = "UOR-R4 integer LUT serving stack (/6 Hamming, /7 turn memory, /8 point key, nearest readout)"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4195ce2bf83d703b1acd3eb868c888d1da053479/crates/uor-r4-integer/src/stack/mod.rs; companion hamming.rs, memory.rs, point_key.rs, kernels.rs, session.rs and chat.rs"
+checksum = "sha256:58144609d5b1b492f332e0f9edc3af4bad9de2424db439fdb7776049d135c103"
+statement = "Pinned upstream uor-r4-integer stack source defines induction-keyed Hamming matching (/6), exact opening and reply-continuation memory tables with session-snapshot guards (/7), continuous Q12 point-key L1 plurality fallback (/8), geometric retention Q31 lambdas, whole-table nearest L1 readout, and greedy prose continuation. Source provenance is distinct from local formal verification and browser execution."
+realized_by = ["R4-23"]
+
+[[authority]]
+id = "UOR-CODEBOOK-WORDS"
+name = "Exact codebook integer and byte boundaries"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/prime_zeta.rs; companion address_cells.rs and training.rs; docs/specs/codebook-integer-api.md defines explicit checked port domains and exact arithmetic identities"
+checksum = "sha256:2f1ab07fe6094be6c3887c3b700868f89f8a63fcf311652c16ed4227be8b4e54"
+statement = "Pinned source specifies wrapping word operations, signed-i32 little-endian serialization and checked scalar-domain obligations for codebook precursors. Generic 128-bit arithmetic and explicit Nat admission errors are separately named port boundaries; source provenance does not establish local construction or production lowering."
+realized_by = ["R4-21"]
+
+[[authority]]
+id = "UOR-SNAPSHOT-STORAGE"
+name = "UOR-R4 Snapshot fields and distinct serialization domains"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/snapshot.rs — Snapshot fields, snapshot_hash_domains, stored_snapshot_hash_domains and literal typed encoding golden"
+checksum = "sha256:c03dcb7bc0e0e966951285a52cf76bf672ee74bf136c42403b40d1a4b5da1170"
+statement = "Pinned Snapshot storage defines fifteen fields, exact default omission and distinct compact encodings of original Value and typed Snapshot. Runtime validation and compiled identities remain separate from storage decoding."
+realized_by = ["R4-22"]
+
+[[authority]]
+id = "SERDE-SNAPSHOT-VALUE"
+name = "Pinned Serde Value deserialization and serialization profile"
+citation = "serde_json 1.0.150 src/value/de.rs with serde/serde_derive 1.0.228 and exact companion source pins in docs/specs/snapshot-json-codec-api.md; default BTreeMap and numeric profile"
+checksum = "sha256:ceda1bf415aafde89caa83bf275811b70d393717d4e1038e0c61822d2da02993"
+statement = "Pinned Value and derived visitors define sorted surviving-map traversal, accepted positional and enum representations, exact integer admission and complete typed decoding. Strict raw duplicate rejection is an explicitly local profile, not original Value behavior."
+realized_by = ["R4-22"]
+
+[[authority]]
+id = "SERDE-JSON-TOKENIZER"
+name = "Complete standalone JSON admission and UOR tokenizer extraction"
+citation = "https://docs.rs/serde_json/1.0.150/src/serde_json/de.rs.html; docs/specs/tokenizer-json-api.md pins SliceRead, Value, map and UOR tokenizer sources and the exact feature closure"
+checksum = "sha256:4998d7e252eb513be85b298e287048b4fb283882e9ba7df905f572f07200f3f3"
+statement = "The pinned parser and tokenizer sources define complete syntax admission before semantic extraction, decoded-key replacement and ordered errors. Local bounded postorder representation and validation are explicit port obligations; source authority supplies no local runtime acceptance."
+realized_by = ["R4-20"]
+
+[[authority]]
+id = "SERDE-JSON-NUMBER"
+name = "Standalone serde_json 1.0.150 number admission"
+citation = "https://docs.rs/serde_json/1.0.150/src/serde_json/de.rs.html; docs/specs/tokenizer-number-admission.md binds the selected std-only profile and exact arithmetic derivation"
+checksum = "sha256:4998d7e252eb513be85b298e287048b4fb283882e9ba7df905f572f07200f3f3"
+statement = "Source integer, fraction, long-number and exponent branches define tokenizer-specific numeric observations and finite admission. Different unified parser features require a separately bound contract."
+realized_by = ["R4-18"]
+
+[[authority]]
+id = "UOR-MECHANISM-EVIDENCE"
+name = "Complete UOR mechanism board and evidence distinctions"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/docs/labs/repo-renormalization-2026-10-19/audit/mechanisms/board.json; companion docs/mechanisms/README.md and CHARTER.md section 4; docs/specs/evidence-design.md pins all three identities"
+checksum = "sha256:357cdfc926a220239193b19c6d2fd86beea4e6c0d843926066e6c185e1fdc5d2"
+statement = "The complete 27-entry catalog, 21 lineage edges, metadata and imported statuses are attributed to the pinned source. Charter evidence distinctions constrain descriptions; no imported label or caller-supplied receipt is local execution evidence or authority."
+realized_by = ["R4-17"]
+
+[[authority]]
+id = "UOR-TOKENIZER-KERNEL"
+name = "UOR byte-BPE semantic configuration and execution"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-tokenizer/src/lib.rs; docs/TOKENIZER.md freezes full kernel behavior and independent literal controls"
+checksum = "sha256:52949ae97d4043547d8a3897d04298e0bed64fc5538c835c077feaa0537cff35"
+statement = "Pinned source defines vocabulary and merge admission, added-token matching, source-compatible preprocessing, BPE and decoding. Raw JSON parser profiles and actual BLAKE3 identity are separate required components."
+realized_by = ["R4-16"]
+
+[[authority]]
+id = "UNICODE17-TOKENIZER-TEXT"
+name = "Unicode 17 properties and Rust 1.97.1 compressed literals"
+citation = "https://www.unicode.org/Public/17.0.0/ucd/DerivedCoreProperties.txt; https://www.unicode.org/Public/17.0.0/ucd/UnicodeData.txt; https://www.unicode.org/Public/17.0.0/ucd/PropList.txt; docs/TOKENIZER.md records complete downloaded-file and Rust source identities"
+checksum = "sha256:e5d09aaa3d8edd50b0fedd1ea887f779fc319787a9c5f9e74b108f4c6a251b7d"
+statement = "The checksum identifies the complete reviewed unicode-inventory.json, not one UCD file. Independent static decomposition of the pinned Rust literals equals the complete UCD Alphabetic, Numeric and White_Space intervals. Imported table facts are distinct from local lookup and UTF-8 conformance."
+realized_by = ["R4-14"]
+
+[[authority]]
+id = "UOR-TOKENIZER-TEXT"
+name = "UOR tokenizer text and byte alphabet contract"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-tokenizer/src/lib.rs; docs/TOKENIZER.md pins Rust 1.97.1 UTF-8 and Unicode 17 source dependencies"
+checksum = "sha256:52949ae97d4043547d8a3897d04298e0bed64fc5538c835c077feaa0537cff35"
+statement = "Pinned source defines the byte alphabet and Rust text operations used by tokenization. Full Unicode literals and UTF-8 source dependencies are independently inventoried; imported classification data is not a locally proved Unicode standard."
+realized_by = ["R4-14"]
+
+[[authority]]
+id = "UOR-DISCRETE-ENGINE"
+name = "UOR-R4 integrated discrete engine"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/device.rs — initialization, carry, row_plans, admission, forward, propose and apply; companion discrete.cu defines integer kernels"
+checksum = "sha256:47acbd7398ac95e87d9e6b58594012e14d91016941adb90fa72563e41afdd6ae"
+statement = "Pinned source defines engine composition, private carried-batch custody, conditional counterfactual computation and guarded model updates. Explicit semantic consistency checks refine public-record admission without claiming generated runtime custody or permission to train."
+realized_by = ["R4-12"]
+
+[[authority]]
+id = "UOR-DISCRETE-FLOCK"
+name = "UOR-R4 Flock and Relation integer read"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/discrete.cu — snap, frame_block, gate_value and flock_vector"
+checksum = "sha256:8cc15ccb605364e8ae4239a1852fc71a08fcfb747c515269b8cca7eecdbf190e"
+statement = "Pinned source defines per-block transported node payloads, causal retained neighbors, exact residual snapping, five-edge cumulative Relation sweeps and trace layouts. Full artifact admission and explicit signed checks refine the raw kernel interface."
+realized_by = ["R4-10"]
+
+[[authority]]
+id = "UOR-OBJECT-HASH"
+name = "UOR exact BLAKE2b-96 node hashing"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-object-store/src/hash.rs; RFC 7693"
+checksum = "sha256:f82cc1b4d4ef9ed2f0f0b933a9c8009611fe774de3666299a5f977fc0ed94b5f"
+statement = "Pinned source defines configured twelve-byte BLAKE2b node hashing; output-length configuration, actual counters and exact byte order are imported semantics."
+realized_by = ["R4-11"]
+
+[[authority]]
+id = "NIST-SHA256-VECTORS"
+name = "SHA-256 specification and independent NIST byte vectors"
+citation = "https://www.rfc-editor.org/rfc/rfc6234.html; https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Algorithm-Validation-Program/documents/shs/shabytetestvectors.zip"
+checksum = "sha256:929ef80b7b3418aca026643f6f248815913b60e01741a44bba9e118067f4c9b8"
+statement = "RFC 6234 defines SHA-256; the checksum identifies the independent NIST byte-vector archive used for literal digest expectations, not the RFC HTML or an injectivity guarantee."
+realized_by = ["R4-11"]
+
+[[authority]]
+id = "UOR-DISCRETE-SPEC"
+name = "UOR-R4 discrete engine configuration"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/lib.rs — Spec::validate"
+checksum = "sha256:ffa7d22a9471071a18aa33ff67376ee7f1fafefa4e774ddcd50210b7d54c2ad9"
+statement = "The pinned discrete-engine source defines the configuration bounds reproduced by the LexLean predicate. This citation establishes source provenance, not scientific capability or port parity."
+realized_by = ["R4-01"]
+
+[[authority]]
+id = "UOR-FINITE-GEOMETRY"
+name = "UOR-R4 exact Cl(0,6) finite geometry construction"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/build.rs — geometry_source; companion crates/uor-r4-core/src/spiralcore_operator.rs"
+checksum = "sha256:5353d7dda155244147f77dbcf7ae06b3ac67a98007b6f40a7815894870b13427"
+statement = "The source defines the ordered signed-axis action group, anchor-first sixteen-root orbit, generator-order FIFO transport and ternary branch ports. Its semantics are imported; this port does not establish empirical geometric language capability."
+realized_by = ["R4-02"]
+
+[[authority]]
+id = "UOR-DISCRETE-OBJECTIVE"
+name = "UOR-R4 checked discrete objective arithmetic"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/discrete.cu — checked_scaled_add and writer"
+checksum = "sha256:8cc15ccb605364e8ae4239a1852fc71a08fcfb747c515269b8cca7eecdbf190e"
+statement = "The pinned CUDA source defines scalar hinge, rank and checked weighted objective arithmetic; natural hinge reasoning assumes the validated geometric domain where UInt32 addition cannot overflow."
+realized_by = ["R4-03"]
+
+[[authority]]
+id = "UOR-DISCRETE-BINDER"
+name = "UOR-R4 ordered ternary binder metadata"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/metadata.rs — BinderPlan::new, validate and node_words"
+checksum = "sha256:27e53e4feecb391adb4a4db3462712a8d9375aed09c0e57086581134cb6e1e32"
+statement = "The source defines canonical ternary construction and the distinct general-forest validator, ordered failure classes and four-word node serialization. These are imported metadata semantics, not empirical capability."
+realized_by = ["R4-04"]
+
+[[authority]]
+id = "UOR-DISCRETE-WRITER"
+name = "UOR-R4 discrete writer and virtual admission"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/discrete.cu — table_block, writer, discrete_counterfactual and discrete_evaluate"
+checksum = "sha256:8cc15ccb605364e8ae4239a1852fc71a08fcfb747c515269b8cca7eecdbf190e"
+statement = "The pinned writer defines exact current/virtual endpoint cell membership, occupied-cell admission, global identity prediction, rival accounting, both weighted objectives, telemetry, and baseline-fixed supervised eligibility. Arbitrary integer inputs require an explicit source-safe arithmetic refinement."
+realized_by = ["R4-05"]
+
+[[authority]]
+id = "UOR-DISCRETE-CONFIGURATION"
+name = "UOR-R4 read configuration and gate inventory"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/lib.rs — Spec, ReadSpec, ReadInitialization and gate_count"
+checksum = "sha256:ffa7d22a9471071a18aa33ff67376ee7f1fafefa4e774ddcd50210b7d54c2ad9"
+statement = "The pinned Rust schema defines read-mode validation, kernel words, independent initialization policy and checked UInt32 gate counts. Local natural-number admission explicitly preserves the source word domain."
+realized_by = ["R4-06"]
+
+[[authority]]
+id = "UOR-OBJECT-HASH-WORDS"
+name = "UOR object-store cryptographic word requirements"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-object-store/src/hash.rs — BLAKE2b96 compression"
+checksum = "sha256:f82cc1b4d4ef9ed2f0f0b933a9c8009611fe774de3666299a5f977fc0ed94b5f"
+statement = "Pinned BLAKE2b96 node construction requires modulo-2^64 addition, XOR, right rotations 32/24/16/63 and little-endian words. SHA-256 word support is a generic dependency, not an implemented hash claim."
+realized_by = ["R4-09"]
+
+[[authority]]
+id = "UOR-DISCRETE-ROUTE"
+name = "UOR-R4 framed Route traversal"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/discrete.cu — route_vector, input_block and move_action"
+checksum = "sha256:8cc15ccb605364e8ae4239a1852fc71a08fcfb747c515269b8cca7eecdbf190e"
+statement = "The pinned Route kernel defines frontier-ordinal and ternary root ports, L1/Hamming/port order, per-stage frames, left-composed path transport, early leaf return and virtual changes. Full row/frame admission is a stronger explicit port interface than visited-only kernel checks."
+realized_by = ["R4-07"]
+
+[[authority]]
+id = "UOR-DISCRETE-LEARNING"
+name = "UOR-R4 finite proposal selection and guarded application"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/discrete.cu — discrete_counterfactual, discrete_choose and discrete_apply; companion device.rs Binding, parameter and apply"
+checksum = "sha256:8cc15ccb605364e8ae4239a1852fc71a08fcfb747c515269b8cca7eecdbf190e"
+statement = "The pinned kernels define baseline-fixed candidate losses, active candidate inventories, deterministic selection and guarded geometric updates; device.rs supplies instance/source/geometry and dual-epoch admission. Explicit model loss inputs do not authenticate a device proposal or release training."
+realized_by = ["R4-08"]
+
+[[authority]]
+id = "UOR-CONTENT-OBJECTS"
+name = "UOR exact content-addressed ternary objects"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-object-store/src/lib.rs; companion record.rs, manifest.rs and store.rs define UOROBJ01 codecs, closure and range semantics"
+checksum = "sha256:e82939bd3fe505a6a972d3107958aaa02157552683e69d67a6fe4cb351242114"
+statement = "Pinned source defines ordered ternary content identities, exact byte ranges, immutable inventory admission and the distinction between range authenticity, whole-object digest and closure. Local explicit budgets and strengthened admission are documented refinements; hashes are not assumed injective."
+realized_by = ["R4-13"]
+
+[[authority]]
+id = "BLAKE3-UNKEYED-VECTORS"
+name = "BLAKE3 1.5.0 complete unkeyed construction and published vectors"
+citation = "https://github.com/BLAKE3-team/BLAKE3/blob/5aa53f07f7188a569cadfc5daf1522972d9a9630/test_vectors/test_vectors.json; companion reference_impl/reference_impl.rs; docs/specs/blake3-design.md pins the specification and UOR package identity"
+checksum = "sha256:dcb91ea8accc77e6d6e632af7cdc1a99a9f3ae78cf648da595c7d064db32f624"
+statement = "The checksum binds the complete official vector file; its 35 ordinary unkeyed outputs supply independent 32-byte known answers. The pinned construction defines exact compression, tree, counter and ROOT behavior. These facts are imported, not a collision-resistance proof or a tokenizer identity result."
+realized_by = ["R4-15"]
+
+[[authority]]
+id = "UOR-TARGET-FREE-WRITER"
+name = "UOR writer target-independent prediction projection"
+citation = "https://github.com/UOR-Foundation/uor-r4/blob/4611538bb4843947363ccb9cce5f388e32c46883/crates/uor-r4-discrete/src/discrete.cu; docs/specs/target-free-writer-api.md binds writer lines 307-345 and the sufficient arithmetic domain"
+checksum = "sha256:8cc15ccb605364e8ae4239a1852fc71a08fcfb747c515269b8cca7eecdbf190e"
+statement = "Source admission and best-token updates are independent of supervised target and loss policy; the target-free API and general checked refinement must be constructed locally. Imported source structure is not a runtime serving acceptance."
+realized_by = ["R4-19"]

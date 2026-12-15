@@ -1,0 +1,325 @@
+# model/ledger.toml --- the honesty ledger for claims that are not conformance
+# IDs (R2).
+#
+# The conformance IDs and their levels live in `model/ids.toml`, which is the
+# register; duplicating them here would give a claim two sources, which is
+# exactly what R1 forbids. What remains is the two kinds of claim that have no
+# ID: the facts this repository *reproduces* from an authority, and the
+# quantities it *measures* and never asserts.
+#
+# The meta-gate proves the suite never asserts an `open` claim as established,
+# and `CM-03` proves every `some-true` row cites an authority that exists.
+#
+
+spec = "template/1"
+
+[[claim]]
+id = "AUTH-UOR-R4-HOPF-ZETA-CONTEXT"
+level = "some-true"
+authority = "UOR-R4-HOPF-ZETA-CONTEXT"
+statement = "UOR-Foundation/UOR-r4 (8e5f5bf68b) #0321 16-orthant signed Hopf fibration, #0313 Riemann Zeta harmonic phase projection, #0395 120-vertex H4 Icosian snap, and #4128..4134 byte-bounded C1/S5 distance-split whole-context count memory are imported from UOR-Foundation/UOR-r4. Local compilation and Wasm execution enforce float_ops = 0, dense_matmul_ops = 0, and softmax_ops = 0."
+
+[[claim]]
+id = "OPEN-V14-BROWSER-10K-THROUGHPUT-QUALITY"
+level = "open"
+statement = "Empirical UORR4V14 resonant wave throughput (tok/s) across diverse end-user browser CPUs/GPUs and open-ended conversational quality parity against full-precision frontier teachers are measured runtime quantities rather than formal theorems."
+
+[[claim]]
+id = "AUTH-FOUNDRY-QUANTUM-PC-INTAB"
+level = "some-true"
+authority = "FOUNDRY-QUANTUM-PC-INTAB"
+statement = "UOR-Foundation/foundry (ebdd937945) FK-01..09 InTabProver proof-gated Studio lifecycle, FR-05 sealed MLS framing, Hologram Quantum PC LinuxVm/ObjectStore contracts, and float-forbidding unique-key canonical JSON BLAKE3 kappa addressing are imported from UOR-Foundation/foundry. Local Wasm execution enforces propext/Quot.sound-only kernel axioms and float_ops = 0."
+
+[[claim]]
+id = "AUTH-VTENSOR-VERDANT-TENSOR-3D"
+level = "some-true"
+authority = "VTENSOR-VERDANT-TENSOR-3D"
+statement = "vTensor (9f897e18e7) VT-09..16 certified buffer placement and 4-axis REPEAT addressing together with verdant-engine (8f560d975e) crates/verdant-tensor wide-accumulator Laurent/tropical/Q15 semiring contractions and 16x16 tile-binned UORC LOD0..LOD4 3D PBR rendering are imported from afflom/vTensor and afflom/verdant-engine. Local implementation enforces float_ops = 0 across all serving and raster paths."
+
+[[claim]]
+id = "AUTH-VERDANT-ENGINE-RATCHET"
+level = "some-true"
+authority = "VERDANT-ENGINE-RATCHET"
+statement = "Verdant Engine M15 v2.7.0 (8f560d975e) VE-55 live source-tree SHA-256 register binding, bidirectional floor-up and ceiling-down watermark auto-tightening, observer_refine debt selection, and 7-category lifted lifecycle orchestration are imported from afflom/verdant-engine and afflom/verdant-resonance. Formal LexLean controls do not entail upstream repository build status."
+
+[[claim]]
+id = "AUTH-VERDANT-ONTOLOGICAL-TELOS"
+level = "some-true"
+authority = "VERDANT-ONTOLOGICAL-TELOS"
+statement = "Verdant-Resonance VR-70..83 Ontological Telos loss decomposition (epistemic opacity debt, sensory legibility gap, observer dissonance, host ceiling excess), 5W+H certificate verification, and non-coercive parametric coordinate stepping are imported from afflom/verdant-resonance. Formal LexLean controls do not replace local integer verification or browser host benchmarks."
+
+[[claim]]
+id = "AUTH-PRISM-HOLO-IDENTITY"
+level = "some-true"
+authority = "PRISM-HOLO-IDENTITY"
+statement = "Stitch.PrismId content-addressed identity records (prism/device/1 through prism/persona/1), Hologram v4 .holo 8-section binary framing with HOLOVIEW v1 and Core-Wasm guest contracts, and UOR-Foundation/foundry FA-87 inprism selectable app descriptors are imported from UOR-Foundation/foundry, afflom/stitch, and afflom/me. Formal LexLean controls do not entail external registry.uor.foundation availability or hardware secure-enclave attestation."
+
+[[claim]]
+id = "AUTH-UORUST-PRISM-DEVREL"
+level = "some-true"
+authority = "UORUST-PRISM-DEVREL"
+statement = "UORust route-table totality (uorust/routes/1), Prism-DevRel ISO 15939 measurement criteria (prism/measures/1), and W3C PROV-O primary source derivation rules (source-attribution registry) are imported from afflom/UORust and afflom/prism-devrel. Formal LexLean controls do not entail upstream repository state or external runtime environments."
+
+[[claim]]
+id = "AUTH-NATIVE-Q31-TRAIN"
+level = "some-true"
+authority = "NATIVE-Q31-TRAIN"
+statement = "Pure Q31 SpiralCore Cl(0,6)/E8 orbital dynamics, Hamilton G2 quaternion gating, SWAR Hamming population reads, and D19 content-addressed associative memory specifications are imported from sibling R4 architecture tracks (uor-r4 D80-D85). Formal LexLean controls do not prove hardware GPU training throughput or corpus loss convergence outside committed receipts."
+
+[[claim]]
+id = "AUTH-HOLO-GEOMETRIC-RUNTIME"
+level = "some-true"
+authority = "HOLO-GEOMETRIC-RUNTIME"
+statement = "Qwen3 grouped-query attention with pre-RoPE per-head RMS normalization, Block-32 Randomized Hadamard Transform Hessian Cholesky-GPTQ quantization bounds, hardware integer arithmetic under uor-r4 D80/D81, and Web Worker isolated Wasm execution contracts are imported from upstream Qwen3 architecture specs and uor-r4 D80-D87. Formal LexLean controls do not replace empirical GPU/Wasm parity measurements."
+
+[[claim]]
+id = "AUTH-HOLO-KAPPA-STORE"
+level = "some-true"
+authority = "HOLO-KAPPA-STORE"
+statement = "Hologram Desktop OPFS KappaStore layout (sha256/<hh>/<hh>/<hex>), 64 KiB HOLD-buffered SHA-256 byte release, HTTP 206 Range safetensors streaming, and Stitch XOR parity healing are imported from afflom/hologram-live and afflom/stitch. Formal LexLean controls do not guarantee remote CDN liveness or browser storage quota grants."
+
+[[claim]]
+id = "AUTH-VERDANT-UORC-PLUMBING"
+level = "some-true"
+authority = "VERDANT-UORC-PLUMBING"
+statement = "Browser UORC\\x01 generation capsule bounds, 3-strike watchdog rollback semantics, Worker concurrency sizing, and workspace bridge framing are imported from the upstream Verdant-Resonance and me specifications. Formal LexLean controls do not entail remote browser persistence or live external host availability."
+
+[[claim]]
+id = "AUTH-VERDANT-UORUST-SYNTHESIS"
+level = "some-true"
+authority = "VERDANT-UORUST-SYNTHESIS"
+statement = "Topological AST mechanization, function-level SHA-256 kappa monotonicity under uorust/function-kappa/1, multi-axis fidelity scoring, and Pareto/Lyapunov Hebbian synthesis scheduling are imported from the upstream verdant-resonance, UORust, and prism-devrel specifications. Formal LexLean controls do not replace local Rust build or ratchet verification."
+
+[[claim]]
+id = "AUTH-R4-DIRECT-RECOMPILATION"
+level = "some-true"
+authority = "UOR-R4-DIRECT-RECOMPILATION"
+statement = "SmolLM2-135M architectural dimensions and multiplier-free integer nibble-pair LUT recompilation structure are imported from the upstream uor-r4 and model config specifications. Formal LexLean controls supply container and dimension admission only and make no benchmark fluency or HuggingFace availability claims."
+
+[[claim]]
+id = "AUTH-UOR-R4-REACT-AGENT"
+level = "some-true"
+authority = "UOR-R4-REACT-AGENT"
+statement = "Fuel- and iteration-bounded ReAct phase transitions, compiler and test-runner diagnostic self-correction retry routing, and verified patch commit admission are imported from the pinned UOR-R4 ReAct agent specification. Formal LexLean controls do not establish open-world autonomous synthesis completeness."
+
+[[claim]]
+id = "AUTH-UOR-R4-PHRASE-DAG"
+level = "some-true"
+authority = "UOR-R4-PHRASE-DAG"
+statement = "Bounded acyclic PhraseDag node admission over ServedPointKey rows, multi-basin Icosian and Hamming edge composition, and cycle-free topological clause synthesis are imported from the pinned UOR-R4 compositional PhraseDag specification. Formal LexLean controls do not establish open-ended natural-language discourse completeness."
+
+[[claim]]
+id = "AUTH-UOR-R4-RULE30-EVOLUTION"
+level = "some-true"
+authority = "UOR-R4-RULE30-EVOLUTION"
+statement = "64-cell periodic Rule 30 cellular automaton chaotic frontier stepping and non-vacuous monotonic L1 weight consolidation are imported from the pinned UOR-R4 Rule 30 evolution specification. Formal LexLean controls do not establish unbounded empirical benchmark convergence."
+
+[[claim]]
+id = "AUTH-UOR-R4-WASM-AST-EVAL"
+level = "some-true"
+authority = "UOR-R4-WASM-AST-EVAL"
+statement = "In-Wasm Rust AST parsing, static typechecking, fuel-bounded deterministic evaluation, and live #[test] assertion runner invariants are imported from the pinned UOR-R4 in-Wasm AST evaluation specification. Formal LexLean controls do not establish full rustc borrow-checker parity or unbounded termination."
+
+[[claim]]
+id = "AUTH-UOR-R4-SLOT-BINDING"
+level = "some-true"
+authority = "UOR-R4-SLOT-BINDING"
+statement = "De Bruijn variable slot-binding across integer, algebraic, identifier, and file-path entities, live execution of exact R4-27 arithmetic, R4-24 Icosian, and AST kernels over bound VSA registers, and /7 token-stream substitution are imported from the pinned UOR-R4 compositional decoder specification. Formal LexLean controls do not establish open-domain semantic completeness."
+
+[[claim]]
+id = "AUTH-UOR-R4-SECOPS-AUDIT"
+level = "some-true"
+authority = "UOR-R4-SECOPS-AUDIT"
+statement = "FIPS 180-4 SHA-256 Merkle audit chaining (uor.secops.audit/1), MCP tool policy enforcement (safe, confirm, deny), and bounded container workspace admission are imported from the pinned SecOps audit and NIST FIPS 180-4 specifications. Formal LexLean controls do not establish host OS sandboxing or cryptographic collision resistance."
+
+[[claim]]
+id = "AUTH-UOR-R4-RADIX-OTEL"
+level = "some-true"
+authority = "UOR-R4-RADIX-OTEL"
+statement = "The two-level hierarchical Radix /8 geometric bucket mapping (16 * 64 * 17 = 17,408 buckets, 17,409 directory offsets) and 5-tier W3C/OpenTelemetry u16 canonical interning and span deduplication (uor.gllm.trace/1) are imported from the pinned UOR-R4 Radix/OTel specification. Formal LexLean controls do not establish external OTLP network ingestion."
+
+[[claim]]
+id = "AUTH-UOR-R4-AUTONOMOUS-ENGINE"
+level = "some-true"
+authority = "UOR-R4-AUTONOMOUS-ENGINE"
+statement = "Autonomous homeostasis engine invariants, bounded Hebbian strategy plasticity in [1, 16], priority strategy scheduling, and non-redundant hypothesis minting are imported from the UOR Rule 30 engine specification. Formal LexLean controls do not establish external GitHub Actions runner availability or unbounded open-domain convergence."
+
+[[claim]]
+id = "AUTH-UOR-R4-EXACT-ARITHMETIC"
+level = "some-true"
+authority = "UOR-R4-EXACT-ARITHMETIC"
+statement = "M6 multi-digit radix-B geometric arithmetic, 5 causal ablation arms, integer PRLL lawful likelihood (PRLL_MASS_QUANTUM=1_000_000), and uor-naf/1-draft.6 admission are imported from pinned UOR-R4 revision 4195ce2bf83d703b1acd3eb868c888d1da053479. Formal LexLean controls do not establish benchmark corpus scores or floating-point parity."
+
+[[claim]]
+id = "AUTH-UOR-R4-DURABLE-MEMORY"
+level = "some-true"
+authority = "UOR-R4-DURABLE-MEMORY"
+statement = "M3 scoped durable turn-memory codecs (UORMEM01 and UR4SESS1), sorted-merge PrimeAddress GCD shared-prime intersection, and the +3-sigma (threshold 2144/4096) manifold sketch gate are imported from pinned UOR-R4 revision 4195ce2bf83d703b1acd3eb868c888d1da053479. Formal LexLean controls do not establish persistent browser storage or network synchronization."
+
+[[claim]]
+id = "AUTH-UOR-R4-DISCRETE-TRUNK"
+level = "some-true"
+authority = "UOR-R4-DISCRETE-TRUNK"
+statement = "The 19-table M1 discrete trunk specification (12,288 bits per token across levels 0..5), base-17 4-block root packing, causal orbit-root successor lookup, and Level-3 joint pointer read are imported from pinned UOR-R4 revision 4195ce2bf83d703b1acd3eb868c888d1da053479. Formal LexLean controls do not establish CUDA execution parity or learned trunk capability."
+
+[[claim]]
+id = "AUTH-UOR-R4-SPIRALCORE-FBS"
+level = "some-true"
+authority = "UOR-R4-SPIRALCORE-FBS"
+statement = "The 17-root Icosian Z[phi] snap kernels (5*a^2 < d, GoldenQ12 root table, compatibility scoring, quaternion Hamilton product), UORLUT01 /1../8 binary container headers, and model-source admission are imported from pinned UOR-R4 revision 4195ce2bf83d703b1acd3eb868c888d1da053479. Formal LexLean controls do not establish floating-point checkpoint equivalence."
+
+[[claim]]
+id = "AUTH-UOR-R4-INTEGER-STACK"
+level = "some-true"
+authority = "UOR-R4-INTEGER-STACK"
+statement = "Integer stack mechanics for /6 Hamming reads, /7 turn memory, /8 point-key L1 plurality fallback, Q31 retention lambdas, and whole-table nearest readout are imported from the pinned UOR-R4 revision 4195ce2bf83d703b1acd3eb868c888d1da053479. Formal LexLean controls do not establish full-checkpoint parity or open-domain generation."
+
+[[claim]]
+id = "AUTH-CODEBOOK-WORDS"
+level = "some-true"
+authority = "UOR-CODEBOOK-WORDS"
+statement = "Source integer operations and exact signed-word bytes are imported authority facts. Local arithmetic formal conformance remains distinct from prime capacity, reference floating semantics, complete codebook construction and generated serving."
+
+[[claim]]
+id = "AUTH-SNAPSHOT-STORAGE"
+level = "some-true"
+authority = "UOR-SNAPSHOT-STORAGE"
+statement = "Snapshot fields and distinct storage/typed encoding domains are imported from the pinned Rust storage source. No source/hash string authenticates an artifact, constructs a Device or establishes runtime acceptance."
+
+[[claim]]
+id = "AUTH-SERDE-SNAPSHOT-VALUE"
+level = "some-true"
+authority = "SERDE-SNAPSHOT-VALUE"
+statement = "The bounded compatibility surface follows the pinned Serde source profile. Effective production feature binding and generated runtime acceptance remain separate; the stricter raw duplicate policy is locally specified and must be modeled explicitly."
+
+[[claim]]
+id = "AUTH-TOKENIZER-JSON"
+level = "some-true"
+authority = "SERDE-JSON-TOKENIZER"
+statement = "Raw syntax and extraction semantics are imported from the named parser profile and pinned UOR tokenizer. Formal local conformance, complete cryptographic identity and generated product execution remain separate obligations."
+
+[[claim]]
+id = "AUTH-JSON-NUMBER"
+level = "some-true"
+authority = "SERDE-JSON-NUMBER"
+statement = "Pinned serde_json default parser behavior supplies imported compatibility facts; exact integer formal admission neither executes model floating-point operations nor resolves bounded production lowering."
+
+[[claim]]
+id = "AUTH-MECHANISM-EVIDENCE"
+level = "some-true"
+authority = "UOR-MECHANISM-EVIDENCE"
+statement = "Mechanism identities, lineage, status caveats and evidence distinctions are imported from the pinned board and charter. Formal classification does not establish a local scientific result, trusted receipt or authorization."
+
+[[claim]]
+id = "AUTH-TOKENIZER-KERNEL"
+level = "some-true"
+authority = "UOR-TOKENIZER-KERNEL"
+statement = "Byte-BPE execution and typed configuration acceptance are imported from the pinned tokenizer source; local semantic controls do not authenticate raw tokenizer bytes or establish complete application tokenization."
+
+[[claim]]
+id = "AUTH-UNICODE17-TEXT"
+level = "some-true"
+authority = "UNICODE17-TOKENIZER-TEXT"
+statement = "Complete Unicode 17 classification facts and pinned Rust compressed literal inventories are imported and independently compared as data. Local text algorithms require their separate formal controls."
+
+[[claim]]
+id = "AUTH-TOKENIZER-TEXT"
+level = "some-true"
+authority = "UOR-TOKENIZER-TEXT"
+statement = "Tokenizer text and alphabet semantics are imported from pinned UOR and Rust sources. Formal text controls establish neither complete tokenization nor trusted raw-byte tokenizer identity."
+
+[[claim]]
+id = "AUTH-DISCRETE-ENGINE"
+level = "some-true"
+authority = "UOR-DISCRETE-ENGINE"
+statement = "Engine composition and initialization semantics are imported from pinned host and CUDA sources. Formal controls establish neither research qualification nor permission to bypass the source training hold."
+
+[[claim]]
+id = "AUTH-DISCRETE-FLOCK"
+level = "some-true"
+authority = "UOR-DISCRETE-FLOCK"
+statement = "Flock and Relation contracts are imported from pinned integer CUDA source, including cumulative synchronous scores and occurrence-aware causality. Formal controls establish no execution parity or learned capability."
+
+[[claim]]
+id = "AUTH-OBJECT-HASH"
+level = "some-true"
+authority = "UOR-OBJECT-HASH"
+statement = "The exact BLAKE2b node identity convention is imported from pinned source; local controls do not prove collision freedom or durable storage."
+
+[[claim]]
+id = "AUTH-SHA256-VECTORS"
+level = "some-true"
+authority = "NIST-SHA256-VECTORS"
+statement = "SHA-256 semantics and literal digest expectations are imported from the named specification and independently pinned NIST vector archive."
+
+[[claim]]
+id = "AUTH-DISCRETE-SPEC"
+level = "some-true"
+authority = "UOR-DISCRETE-SPEC"
+statement = "The source configuration contract is imported from UOR-R4 Spec::validate at the cited revision. Its scientific adequacy is not established by this port."
+
+[[claim]]
+id = "AUTH-FINITE-GEOMETRY"
+level = "some-true"
+authority = "UOR-FINITE-GEOMETRY"
+statement = "The exact finite-geometry convention is imported from the pinned UOR signed-axis and metadata builders, including action-discovery order and root-transport order. Scientific utility is not established here."
+
+[[claim]]
+id = "AUTH-DISCRETE-OBJECTIVE"
+level = "some-true"
+authority = "UOR-DISCRETE-OBJECTIVE"
+statement = "The scalar objective contract is imported from the pinned discrete writer. Full writer eligibility, rank-computation policy, GPU parity and scientific value remain separate obligations."
+
+[[claim]]
+id = "AUTH-DISCRETE-BINDER"
+level = "some-true"
+authority = "UOR-DISCRETE-BINDER"
+statement = "Canonical construction and general forest validation are imported from the pinned ordered ternary binder metadata contract; no model or scientific capability is established."
+
+[[claim]]
+id = "AUTH-DISCRETE-WRITER"
+level = "some-true"
+authority = "UOR-DISCRETE-WRITER"
+statement = "Writer semantics are imported from the pinned CUDA source; formal source checks do not establish GPU parity, model capability, or production acceptance."
+
+[[claim]]
+id = "AUTH-DISCRETE-CONFIGURATION"
+level = "some-true"
+authority = "UOR-DISCRETE-CONFIGURATION"
+statement = "Read configuration, initialization and gate inventory are imported from the pinned Rust schema; out-of-word naturals are rejected by a distinct local representation-admission result."
+
+[[claim]]
+id = "AUTH-OBJECT-HASH-WORDS"
+level = "some-true"
+authority = "UOR-OBJECT-HASH-WORDS"
+statement = "Cryptographic word requirements are imported from the pinned object-store hash implementation. Fixed-word formal controls do not establish a complete hash, protocol or accepted runtime."
+
+[[claim]]
+id = "AUTH-DISCRETE-ROUTE"
+level = "some-true"
+authority = "UOR-DISCRETE-ROUTE"
+statement = "Route traversal semantics are imported from the pinned CUDA kernel. Explicit row-root formal controls do not establish carried-batch encoding or binding, GPU execution or language capability."
+
+[[claim]]
+id = "AUTH-DISCRETE-LEARNING"
+level = "some-true"
+authority = "UOR-DISCRETE-LEARNING"
+statement = "Finite selection, update and batch eligibility contracts are imported from pinned CUDA and host binding source. Their formal model establishes neither GPU parity, private proposal authenticity nor an owner training release."
+
+[[claim]]
+id = "AUTH-CONTENT-OBJECTS"
+level = "some-true"
+authority = "UOR-CONTENT-OBJECTS"
+statement = "Object layout and traversal contracts are imported from pinned UOR source; formal source controls do not establish durable storage, distributed transactions or cryptographic collision freedom."
+
+[[claim]]
+id = "AUTH-BLAKE3-UNKEYED"
+level = "some-true"
+authority = "BLAKE3-UNKEYED-VECTORS"
+statement = "BLAKE3 construction and complete published unkeyed known answers are imported from exact upstream source bytes. Local formal checks establish only their modeled implementation, not cryptographic security or trusted tokenizer identity."
+
+[[claim]]
+id = "AUTH-TARGET-FREE-WRITER"
+level = "some-true"
+authority = "UOR-TARGET-FREE-WRITER"
+statement = "The pinned supervised writer supplies the source projection contract. General local refinement, generated serving and provenance custody remain distinct obligations."

@@ -1,0 +1,10 @@
+{
+  "schema": "prismpm/browser-provenance/1",
+  "model_id": "8a0e88c03975a5c7f8f6dd468080f5ec89a19c59502283a0058b88d8b9f4be67",
+  "view_manifest_sha256": "6b245cf2a02b6be350dc10915ffce6ff039a896d88f62f85b62b694a50d24f0c",
+  "view_model_id": "c1387d7bbf11b6973e4a905a4ecb819f61b0c0cf94e9f90647c40d65b058a9df",
+  "generated_core_sha256": "87cfa4ad468f877d7ab4ee8dc00185c9d36e19984cc36adc8657acb47c77b1a1",
+  "adapter_wasm_sha256": "aec6b4c7ac34ed057afeed3a67e8c14871b3b8c4889d695018dc0abb7f4adcb0",
+  "binding_javascript_sha256": "3219db005ae53bde20618dd03a2ab63361cc27d73165eb33ca47e800b2015b40",
+  "adapter_lock_sha256": "cc7f587156de58f505b13aa3f5f545e6736ff4c5f1acaa2c03248c64fd61a967"
+}

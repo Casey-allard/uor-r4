@@ -1,0 +1,456 @@
+# model/routes.toml --- Total UORust-aligned route table for LexLean-R4 (`uorust/routes/1`).
+#
+# Maps repository facts (Rust crates, LexLean semantic modules, Holo OPFS pieces,
+# Wasm simd128 kernels, Q31 SpiralCore/FBS lanes, browser Worker RPC routes, UORust
+# function-kappa ratchets, and PrismPM release packs) onto Foundation.* Prism records
+# and facets (arch, features, behavior, design, sec, qual, release).
+
+spec = "uorust/routes/1"
+max_request_bytes = 330
+
+[[route]]
+id = "R4-UR01"
+rust_fact = "crate-bin-target"
+prism_record = "Foundation.Arch::Component"
+facet = "arch"
+note = "Binary target mapped as an executable release component."
+
+[[route]]
+id = "R4-UR02"
+rust_fact = "crate-lib-target"
+prism_record = "Foundation.Arch::Component"
+facet = "arch"
+note = "Library target mapped as a reusable workspace crate."
+
+[[route]]
+id = "R4-UR03"
+rust_fact = "lexlean-semantic-module"
+prism_record = "Foundation.Behavior::Invariant"
+facet = "behavior"
+note = "Verified LexLean semantic module under src/R4/*.lex.tex."
+
+[[route]]
+id = "R4-UR04"
+rust_fact = "holo-kappa-piece"
+prism_record = "Foundation.Sec::IntegrityObject"
+facet = "sec"
+note = "Content-addressed 1 MiB OPFS piece verified by SHA-256 kappa."
+
+[[route]]
+id = "R4-UR05"
+rust_fact = "simd128-integer-kernel"
+prism_record = "Foundation.Qual::PerformanceKernel"
+facet = "qual"
+note = "Pure-integer Wasm simd128 inference kernel (zero floats, zero dense matmuls)."
+
+[[route]]
+id = "R4-UR06"
+rust_fact = "native-q31-orbital"
+prism_record = "Foundation.Feature::Capability"
+facet = "features"
+note = "D85 pure-from-scratch Q31 SpiralCore/FBS Cl(0,6) E8 orbital lane."
+
+[[route]]
+id = "R4-UR07"
+rust_fact = "browser-worker-rpc"
+prism_record = "Foundation.Design::InteractionSurface"
+facet = "design"
+note = "Dedicated Web Worker RPC boundary keeping UI main thread panic-free."
+
+[[route]]
+id = "R4-UR08"
+rust_fact = "uorust-kappa-ratchet"
+prism_record = "Foundation.Qual::MonotonicityGate"
+facet = "qual"
+note = "UORust function-kappa SHA-256 lift register ratchet."
+
+[[route]]
+id = "R4-UR09"
+rust_fact = "prism-release-pack"
+prism_record = "Foundation.Release::SealedBundle"
+facet = "release"
+note = "Immutable signed PrismPM bundle provenance and release tag closure."
+
+[[route]]
+id = "R4-UR10"
+rust_fact = "prism-holo-identity"
+prism_record = "Foundation.Release::HoloIdentityBundle"
+facet = "release"
+note = "Stitch PrismId sha256 kappa chain and Hologram v4 .holo selectable app archive for UOR-Foundation/foundry."
+
+[[route]]
+id = "R4-UR11"
+rust_fact = "studio-frame-live-hud"
+prism_record = "Foundation.Design::ResponsiveStudioFrame"
+facet = "design"
+note = "Responsive Studio Frame, Agent/Plan composer policy, off-origin hydration consent, and live token HUD."
+
+[[route]]
+id = "R4-UR12"
+rust_fact = "webgpu-geodesic-slab"
+prism_record = "Foundation.Qual::WebGpuGeodesicSlab"
+facet = "qual"
+note = "Pure-integer WebGPU WGSL zero-LSB compute pipelines, 256-bit geodesic SwiGLU shortlisting, and HOLOSLAB2 single-slab OPFS custody."
+
+[[route]]
+id = "R4-UR13"
+rust_fact = "compact-studio-auto-hydration"
+prism_record = "Foundation.Design::CompactStudioAutoHydration"
+facet = "design"
+note = "Compact Cursor-grade Studio UI, 2-model Qwen3 catalog auto-hydration, CONCURRENCY=3 parity recovery, and non-blocking Dropdown Neural HUD."
+
+[[route]]
+id = "R4-UR14"
+rust_fact = "mvm-linux-spiralcore-container"
+prism_record = "Foundation.Arch::MvmLinuxSpiralCoreContainer"
+facet = "arch"
+note = "Single-source MVM /workspace CoW VFS, compressed POSIX/dev userland, multi-TU #include mvm_cc, unprompted CORS-preempting SpiralCore net, and interactive staged Run/Auto-run."
+
+[[route]]
+id = "R4-UR15"
+rust_fact = "webgpu-resident-speculative-lora"
+prism_record = "Foundation.Qual::WebGpuResidentSpeculativeLora"
+facet = "qual"
+note = "True resident <=128 MiB per-layer WebGPU integer serving, 0-LSB HoloTok13 speculative decoding, and fine-tuned UORR4V13 Studio LoRA <=40-token lockstep."
+
+[[route]]
+id = "R4-UR16"
+rust_fact = "live-webgpu-coi-adaptive-drafter"
+prism_record = "Foundation.Qual::LiveWebGpuTurnBridge"
+facet = "qual"
+note = "Bound GPUBindGroup live WebGPU turn shortlist stepping, COEP credentialless Service Worker multi-worker unlock, and 2-tier adaptive speculative draft throttling."
+
+[[route]]
+id = "R4-UR17"
+rust_fact = "fast-pack-single-truth-hydration"
+prism_record = "Foundation.Qual::FastPackHydration"
+facet = "qual"
+note = "<= 48 MiB streaming pack hydration, immediate HTTP 404/403 mirror pruning, queue-not-downgrade Turn 1 hydration, and single-truth model/hydration badge."
+
+[[route]]
+id = "R4-UR18"
+rust_fact = "mvm-polyglot-cargo-npm-c99"
+prism_record = "Foundation.Feature::MvmPolyglotToolchain"
+facet = "features"
+note = "In-MVM cargo/rustc AST execution, npm test/start/build/ls/uninstall subcommands, and C99 <stdlib.h>/<stdbool.h> RV64 ELF64 toolchain."
+
+[[route]]
+id = "R4-UR19"
+rust_fact = "chunked-prefill-single-pass-ci-gate"
+prism_record = "Foundation.Qual::ChunkedPrefillCiGate"
+facet = "qual"
+note = "Chunked <= 24-token async prompt prefill slices, live-HUD speculative draft admission, precomputed BPE token flags, and single-pass deduplicated CI gate."
+
+[[route]]
+id = "R4-UR20"
+rust_fact = "verdant-m15-ratchet-cycle"
+prism_record = "Foundation.Qual::VerdantRatchetCycle"
+facet = "qual"
+note = "Verdant M15 v2.7.0 bidirectional floor-up/ceiling-down ratchet-cycle, live rust_tree_sha256/js_tree_sha256 binding, 7-category lifecycle, and DR-01/DR-02 coverage."
+
+[[route]]
+id = "R4-UR21"
+rust_fact = "vtensor-semiring-tile-pbr-3d"
+prism_record = "Foundation.Design::VtensorSemiring3d"
+facet = "design"
+note = "Zero-float vTensor VT-09..16 storage planner, Laurent/tropical/Q15 semiring contractions, and 16x16 tile-binned UORC LOD0..LOD4 3D PBR Observatory & Studio preview."
+
+[[route]]
+id = "R4-UR22"
+rust_fact = "foundry-quantum-pc-intab-prover"
+prism_record = "Foundation.Sec::FoundryQuantumStudio"
+facet = "sec"
+note = "Foundry Hologram Quantum PC LinuxVm/MlsChannel/ObjectStore, FK-01..09 InTabProver proof-gated .holo lifecycle, and float-forbidding unique-key canonical JSON BLAKE3 kappa."
+
+[[route]]
+id = "R4-UR23"
+rust_fact = "uorr4-v14-hopf-zeta-recompiler"
+prism_record = "Foundation.Arch::HopfZetaRecompilerV14"
+facet = "arch"
+note = "Dual-tier Qwen3-0.6B and Qwen3-1.7B teacher recompiler emitting UORR4V14 4D signed Hopf + Golden-Ratio Poincare + C1/S5 <= 1 MiB atlases."
+
+[[route]]
+id = "R4-UR24"
+rust_fact = "hopf-poincare-zeta-10k-engine"
+prism_record = "Foundation.Behavior::HopfZetaPoincareArchitecture"
+facet = "behavior"
+note = "10,000+ tok/s UORR4V14 resonant wave engine over 64-ordinate C2 Zeta ring, 6-layer Cl(0,6) SpiralCore, 8-head Starling Flock, 576-bit XOR+popcnt, and 120-vertex Icosian snap."
+
+[[route]]
+id = "R4-UR25"
+rust_fact = "agent-workspace-tool-awareness"
+prism_record = "Foundation.Behavior::AgentWorkspaceToolAwareness"
+facet = "behavior"
+note = "Unified agent /workspace VFS and RV64 MVM terminal <tool_call> awareness, multi-hop ChatML tool continuation, and zero-HTTP OPFS HOLOSLAB2 warm mount & KV prefix reuse."
+
+[[route]]
+id = "R4-UR26"
+rust_fact = "resident-gpu-hybrid-v14-drafter"
+prism_record = "Foundation.Qual::ResidentGpuHybridDrafter"
+facet = "qual"
+note = "Digest-stamped ?v=v12r4-<sha12> cache-busting, honest Resident 0-byte-download turn UX, real 28-layer WebGPU Int4 RHT-32 slab streaming, and 0-LSB UORR4V14 -> HoloV13 speculative wave drafting."
+
+[[route]]
+id = "R4-UR27"
+rust_fact = "studio-agent-lora-v14-distill"
+prism_record = "Foundation.Arch::StudioAgentLoraDistill"
+facet = "arch"
+note = "Multi-hop Studio Agent coding/MVM/<prism-write>/.lex.tex trajectory corpus and byte-bounded UORR4V14 C1/S5 atlas compiler in lockstep with STUDIO_AGENT_TOOL_SCHEMA."
+
+[[route]]
+id = "R4-UR28"
+rust_fact = "foundry-prove-vtensor-agent-tools"
+prism_record = "Foundation.Sec::FoundryAgentToolSurface"
+facet = "sec"
+note = "Policy-checked foundry_prove (FK-01..09 InTabProver), foundry_publish_holo (proof-gated blake3: kappa), and vtensor_render_3d (zero-float LOD0..LOD4 3D PBR) agent <tool_call> tools."
+
+[[route]]
+id = "R4-UR29"
+rust_fact = "modular-decomposition-residue-ratchet"
+prism_record = "Foundation.Qual::ModularDecompositionRatchet"
+facet = "qual"
+note = "Verdant M15 modular Rust/JS decomposition (<= 11400 Rust lines, <= 12800 JS lines), <= 200 residue functions, and byte-synced 6-file public/ closure."
+
+[[route]]
+id = "R4-UR30"
+rust_fact = "content-addressed-lexlean-ci-cache"
+prism_record = "Foundation.Sec::ContentAddressedCiCache"
+facet = "sec"
+note = "Commit-pinned content-addressed .lexlean artifact cache in project-owned pages.yml preserving immutable bootstrap.yml and prismpm.lock trust roots."
+
+[[route]]
+id = "R4-UR31"
+rust_fact = "qwen3-sparse-basin-v15-10k-engine"
+prism_record = "Foundation.Qual::Qwen3SparseBasinV15"
+facet = "qual"
+note = "Qwen3-distilled 64-basin UORR4V15 sparse geometric wave engine (< 150 ms instant boot, <= 512 KiB active basin, 8-token resonant waves >= 10000 tok/s, multi-hop <tool_call> awareness)."
+
+[[route]]
+id = "R4-UR32"
+rust_fact = "zero-copy-fast-hydration-zero-redundancy-slice"
+prism_record = "Foundation.Qual::ZeroCopyFastHydration"
+facet = "qual"
+note = "32 MiB coalesced OPFS warm streaming (<= 16 calls), deferred GPU upload, zero-clamp MessageChannel HoloV13 slice scheduling, and explicit /v15 geometric wave benchmark."
+
+[[route]]
+id = "R4-UR33"
+rust_fact = "real-qwen3-lossless-streaming-no-canned-prose"
+prism_record = "Foundation.Qual::RealQwen3LosslessStreaming"
+facet = "qual"
+note = "100% real Qwen3-0.6B/1.7B HoloV13Model neural generation with zero preplanned passage interception, deferred idle prefix prewarm, lazy gate_row_sigs_256, instant Token-1 TTFT flush, and monotonic Ready badge."
+
+[[route]]
+id = "R4-UR34"
+rust_fact = "observer-refinement-agenda-6-organs"
+prism_record = "Foundation.Qual::ObserverRefinementAgenda"
+facet = "qual"
+note = "Second-order Observer Refinement Agenda inspecting all 6 LexLean-R4 organs, lift_register residue blockers, and Wasm byte headroom to emit prioritized SHA-256-sealed self-refinement proposals."
+
+[[route]]
+id = "R4-UR35"
+rust_fact = "dual-surface-ratchet-proof-and-app-lift"
+prism_record = "Foundation.Qual::DualSurfaceRatchetEvolution"
+facet = "qual"
+note = "Closed-loop dual-surface Ratchet synthesizing CAP0005 falsifier-checked LexLean proofs, compiling Rust predicates, lifting crates/wasm residue functions, rebuilding public/ Wasm with SDK wasm-bindgen 0.2.122, and exposing Studio /ratchet R4SPORE1 spores."
+
+[[route]]
+id = "R4-UR36"
+rust_fact = "autonomous-github-ratchet-loop-direct-main"
+prism_record = "Foundation.Sec::AutonomousGithubRatchetLoop"
+facet = "sec"
+note = "Continuous GitHub r4-engine pipeline (./bin/r4 ratchet) with .lexlean cache, r4-engine push-recursion guard, dual-surface proof + app co-evolution, full just vv gate, direct-to-main push, and automatic pages.yml deployment."
+
+[[vector]]
+case = "route R4-UR01"
+request_hex = "63726174652d62696e2d746172676574"
+response = "route R4-UR01\nfact crate-bin-target\nrecord Foundation.Arch::Component\nfacet arch"
+
+[[vector]]
+case = "route R4-UR02"
+request_hex = "63726174652d6c69622d746172676574"
+response = "route R4-UR02\nfact crate-lib-target\nrecord Foundation.Arch::Component\nfacet arch"
+
+[[vector]]
+case = "route R4-UR03"
+request_hex = "6c65786c65616e2d73656d616e7469632d6d6f64756c65"
+response = "route R4-UR03\nfact lexlean-semantic-module\nrecord Foundation.Behavior::Invariant\nfacet behavior"
+
+[[vector]]
+case = "route R4-UR04"
+request_hex = "686f6c6f2d6b617070612d7069656365"
+response = "route R4-UR04\nfact holo-kappa-piece\nrecord Foundation.Sec::IntegrityObject\nfacet sec"
+
+[[vector]]
+case = "route R4-UR05"
+request_hex = "73696d643132382d696e74656765722d6b65726e656c"
+response = "route R4-UR05\nfact simd128-integer-kernel\nrecord Foundation.Qual::PerformanceKernel\nfacet qual"
+
+[[vector]]
+case = "route R4-UR06"
+request_hex = "6e61746976652d7133312d6f72626974616c"
+response = "route R4-UR06\nfact native-q31-orbital\nrecord Foundation.Feature::Capability\nfacet features"
+
+[[vector]]
+case = "route R4-UR07"
+request_hex = "62726f777365722d776f726b65722d727063"
+response = "route R4-UR07\nfact browser-worker-rpc\nrecord Foundation.Design::InteractionSurface\nfacet design"
+
+[[vector]]
+case = "route R4-UR08"
+request_hex = "756f727573742d6b617070612d72617463686574"
+response = "route R4-UR08\nfact uorust-kappa-ratchet\nrecord Foundation.Qual::MonotonicityGate\nfacet qual"
+
+[[vector]]
+case = "route R4-UR09"
+request_hex = "707269736d2d72656c656173652d7061636b"
+response = "route R4-UR09\nfact prism-release-pack\nrecord Foundation.Release::SealedBundle\nfacet release"
+
+[[vector]]
+case = "route R4-UR10"
+request_hex = "707269736d2d686f6c6f2d6964656e74697479"
+response = "route R4-UR10\nfact prism-holo-identity\nrecord Foundation.Release::HoloIdentityBundle\nfacet release"
+
+[[vector]]
+case = "route R4-UR11"
+request_hex = "73747564696f2d6672616d652d6c6976652d687564"
+response = "route R4-UR11\nfact studio-frame-live-hud\nrecord Foundation.Design::ResponsiveStudioFrame\nfacet design"
+
+[[vector]]
+case = "route R4-UR12"
+request_hex = "7765626770752d67656f64657369632d736c6162"
+response = "route R4-UR12\nfact webgpu-geodesic-slab\nrecord Foundation.Qual::WebGpuGeodesicSlab\nfacet qual"
+
+[[vector]]
+case = "route R4-UR13"
+request_hex = "636f6d706163742d73747564696f2d6175746f2d687964726174696f6e"
+response = "route R4-UR13\nfact compact-studio-auto-hydration\nrecord Foundation.Design::CompactStudioAutoHydration\nfacet design"
+
+[[vector]]
+case = "route R4-UR14"
+request_hex = "6d766d2d6c696e75782d73706972616c636f72652d636f6e7461696e6572"
+response = "route R4-UR14\nfact mvm-linux-spiralcore-container\nrecord Foundation.Arch::MvmLinuxSpiralCoreContainer\nfacet arch"
+
+[[vector]]
+case = "route R4-UR15"
+request_hex = "7765626770752d7265736964656e742d73706563756c61746976652d6c6f7261"
+response = "route R4-UR15\nfact webgpu-resident-speculative-lora\nrecord Foundation.Qual::WebGpuResidentSpeculativeLora\nfacet qual"
+
+[[vector]]
+case = "route R4-UR16"
+request_hex = "6c6976652d7765626770752d636f692d61646170746976652d64726166746572"
+response = "route R4-UR16\nfact live-webgpu-coi-adaptive-drafter\nrecord Foundation.Qual::LiveWebGpuTurnBridge\nfacet qual"
+
+[[vector]]
+case = "route R4-UR17"
+request_hex = "666173742d7061636b2d73696e676c652d74727574682d687964726174696f6e"
+response = "route R4-UR17\nfact fast-pack-single-truth-hydration\nrecord Foundation.Qual::FastPackHydration\nfacet qual"
+
+[[vector]]
+case = "route R4-UR18"
+request_hex = "6d766d2d706f6c79676c6f742d636172676f2d6e706d2d633939"
+response = "route R4-UR18\nfact mvm-polyglot-cargo-npm-c99\nrecord Foundation.Feature::MvmPolyglotToolchain\nfacet features"
+
+[[vector]]
+case = "route R4-UR19"
+request_hex = "6368756e6b65642d70726566696c6c2d73696e676c652d706173732d63692d67617465"
+response = "route R4-UR19\nfact chunked-prefill-single-pass-ci-gate\nrecord Foundation.Qual::ChunkedPrefillCiGate\nfacet qual"
+
+[[vector]]
+case = "route R4-UR20"
+request_hex = "76657264616e742d6d31352d726174636865742d6379636c65"
+response = "route R4-UR20\nfact verdant-m15-ratchet-cycle\nrecord Foundation.Qual::VerdantRatchetCycle\nfacet qual"
+
+[[vector]]
+case = "route R4-UR21"
+request_hex = "7674656e736f722d73656d6972696e672d74696c652d7062722d3364"
+response = "route R4-UR21\nfact vtensor-semiring-tile-pbr-3d\nrecord Foundation.Design::VtensorSemiring3d\nfacet design"
+
+[[vector]]
+case = "route R4-UR22"
+request_hex = "666f756e6472792d7175616e74756d2d70632d696e7461622d70726f766572"
+response = "route R4-UR22\nfact foundry-quantum-pc-intab-prover\nrecord Foundation.Sec::FoundryQuantumStudio\nfacet sec"
+
+[[vector]]
+case = "route R4-UR23"
+request_hex = "756f7272342d7631342d686f70662d7a6574612d7265636f6d70696c6572"
+response = "route R4-UR23\nfact uorr4-v14-hopf-zeta-recompiler\nrecord Foundation.Arch::HopfZetaRecompilerV14\nfacet arch"
+
+[[vector]]
+case = "route R4-UR24"
+request_hex = "686f70662d706f696e636172652d7a6574612d31306b2d656e67696e65"
+response = "route R4-UR24\nfact hopf-poincare-zeta-10k-engine\nrecord Foundation.Behavior::HopfZetaPoincareArchitecture\nfacet behavior"
+
+[[vector]]
+case = "route R4-UR25"
+request_hex = "6167656e742d776f726b73706163652d746f6f6c2d61776172656e657373"
+response = "route R4-UR25\nfact agent-workspace-tool-awareness\nrecord Foundation.Behavior::AgentWorkspaceToolAwareness\nfacet behavior"
+
+[[vector]]
+case = "route R4-UR26"
+request_hex = "7265736964656e742d6770752d6879627269642d7631342d64726166746572"
+response = "route R4-UR26\nfact resident-gpu-hybrid-v14-drafter\nrecord Foundation.Qual::ResidentGpuHybridDrafter\nfacet qual"
+
+[[vector]]
+case = "route R4-UR27"
+request_hex = "73747564696f2d6167656e742d6c6f72612d7631342d64697374696c6c"
+response = "route R4-UR27\nfact studio-agent-lora-v14-distill\nrecord Foundation.Arch::StudioAgentLoraDistill\nfacet arch"
+
+[[vector]]
+case = "route R4-UR28"
+request_hex = "666f756e6472792d70726f76652d7674656e736f722d6167656e742d746f6f6c73"
+response = "route R4-UR28\nfact foundry-prove-vtensor-agent-tools\nrecord Foundation.Sec::FoundryAgentToolSurface\nfacet sec"
+
+[[vector]]
+case = "route R4-UR29"
+request_hex = "6d6f64756c61722d6465636f6d706f736974696f6e2d726573696475652d72617463686574"
+response = "route R4-UR29\nfact modular-decomposition-residue-ratchet\nrecord Foundation.Qual::ModularDecompositionRatchet\nfacet qual"
+
+[[vector]]
+case = "route R4-UR30"
+request_hex = "636f6e74656e742d6164647265737365642d6c65786c65616e2d63692d6361636865"
+response = "route R4-UR30\nfact content-addressed-lexlean-ci-cache\nrecord Foundation.Sec::ContentAddressedCiCache\nfacet sec"
+
+[[vector]]
+case = "route R4-UR31"
+request_hex = "7177656e332d7370617273652d626173696e2d7631352d31306b2d656e67696e65"
+response = "route R4-UR31\nfact qwen3-sparse-basin-v15-10k-engine\nrecord Foundation.Qual::Qwen3SparseBasinV15\nfacet qual"
+
+[[vector]]
+case = "route R4-UR32"
+request_hex = "7a65726f2d636f70792d666173742d687964726174696f6e2d7a65726f2d726564756e64616e63792d736c696365"
+response = "route R4-UR32\nfact zero-copy-fast-hydration-zero-redundancy-slice\nrecord Foundation.Qual::ZeroCopyFastHydration\nfacet qual"
+
+[[vector]]
+case = "route R4-UR33"
+request_hex = "7265616c2d7177656e332d6c6f73736c6573732d73747265616d696e672d6e6f2d63616e6e65642d70726f7365"
+response = "route R4-UR33\nfact real-qwen3-lossless-streaming-no-canned-prose\nrecord Foundation.Qual::RealQwen3LosslessStreaming\nfacet qual"
+
+[[vector]]
+case = "route R4-UR34"
+request_hex = "6f627365727665722d726566696e656d656e742d6167656e64612d362d6f7267616e73"
+response = "route R4-UR34\nfact observer-refinement-agenda-6-organs\nrecord Foundation.Qual::ObserverRefinementAgenda\nfacet qual"
+
+[[vector]]
+case = "route R4-UR35"
+request_hex = "6475616c2d737572666163652d726174636865742d70726f6f662d616e642d6170702d6c696674"
+response = "route R4-UR35\nfact dual-surface-ratchet-proof-and-app-lift\nrecord Foundation.Qual::DualSurfaceRatchetEvolution\nfacet qual"
+
+[[vector]]
+case = "route R4-UR36"
+request_hex = "6175746f6e6f6d6f75732d6769746875622d726174636865742d6c6f6f702d6469726563742d6d61696e"
+response = "route R4-UR36\nfact autonomous-github-ratchet-loop-direct-main\nrecord Foundation.Sec::AutonomousGithubRatchetLoop\nfacet sec"
+
+[[vector]]
+case = "error empty"
+request_hex = ""
+response = "error empty"
+
+[[vector]]
+case = "refused unknown fact"
+request_hex = "756e6b6e6f776e2d66616374"
+response = "refused unknown-fact\nfact unknown-fact"
+
+[[vector]]
+case = "refused ambiguous two routes"
+request_hex = "63726174652d62696e2d7461726765740a686f6c6f2d6b617070612d7069656365"
+response = "refused ambiguous\nfact crate-bin-target\nfact holo-kappa-piece"

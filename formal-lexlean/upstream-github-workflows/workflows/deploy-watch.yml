@@ -1,0 +1,186 @@
+# Keeps the live page on main's newest commit, or reports loudly when it is blocked.
+#
+# After every pages run, every 20 minutes, and on demand, inspects main's head
+# and the pages workflow run for it:
+#   - no deploy started (e.g. a push from a workflow token): dispatch pages + bootstrap;
+#   - deploy job failed on first attempt (transient Pages edge failure): rerun failed jobs once;
+#   - a gate refused it: open or update one `deploy-blocked` issue pointing to the commit, job, step, and run;
+#   - live: close any open `deploy-blocked` issue.
+name: deploy watch
+
+on:
+  workflow_run:
+    workflows: [pages]
+    types: [completed]
+  schedule:
+    - cron: '7,27,47 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: deploy-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: the live page follows main
+    if: github.repository != 'UOR-Foundation/template'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Compare main's head with what is deployed, and act
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          SERVER: ${{ github.server_url }}
+          R4_ENGINE: ${{ vars.R4_ENGINE }}
+        run: |
+          set -euo pipefail
+          label=deploy-blocked
+          title='The live page is behind main: its deploy is blocked'
+          head=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          committed=$(gh api "repos/$REPO/commits/$head" --jq .commit.committer.date)
+          age=$(( $(date +%s) - $(date -d "$committed" +%s) ))
+          run=$(gh api "repos/$REPO/actions/workflows/pages.yml/runs?branch=main&head_sha=$head&per_page=20" \
+            --jq '[.workflow_runs[] | select(.event == "push" or .event == "workflow_dispatch")] | sort_by(.created_at) | last // empty')
+          issue=$(gh api "repos/$REPO/issues?state=open&labels=$label&per_page=1" --jq '.[0].number // empty')
+          say() { printf '%s\n' "$*" | tee -a "$GITHUB_STEP_SUMMARY"; }
+          dispatch_with_retry() {
+            local attempt
+            for attempt in 1 2 3; do
+              if "$@"; then
+                return 0
+              fi
+              if [ "$attempt" -lt 3 ]; then
+                sleep $((attempt * 10))
+              fi
+            done
+            return 1
+          }
+
+          if [[ -z $run ]]; then
+            if (( age < 300 )); then
+              say "main is at $head, committed ${age}s ago; its deploy has not started yet"
+              exit 0
+            fi
+            say "main is at $head and nothing deployed it: starting pages and bootstrap on main"
+            dispatch_with_retry gh api -X POST "repos/$REPO/actions/workflows/pages.yml/dispatches" -f ref=main -f "inputs[commit_note]=deploy-watch @ ${head:0:8}"
+            if [[ -z $(gh api "repos/$REPO/actions/workflows/bootstrap.yml/runs?branch=main&head_sha=$head&per_page=1" --jq '.workflow_runs[0].id // empty') ]]; then
+              dispatch_with_retry gh api -X POST "repos/$REPO/actions/workflows/bootstrap.yml/dispatches" -f ref=main
+            fi
+            exit 0
+          fi
+
+          id=$(jq -r .id <<<"$run")
+          status=$(jq -r .status <<<"$run")
+          conclusion=$(jq -r '.conclusion // ""' <<<"$run")
+          attempt=$(jq -r .run_attempt <<<"$run")
+          url=$(jq -r .html_url <<<"$run")
+
+          if [[ $status != completed ]]; then
+            say "main is at $head; its deploy is $status: $url"
+            exit 0
+          fi
+
+          if [[ $conclusion == success ]]; then
+            say "main is live at $head: $url"
+            if [[ -n $issue ]]; then
+              gh api -X POST "repos/$REPO/issues/$issue/comments" -f body="Live again at $head: $url" >/dev/null
+              gh api -X PATCH "repos/$REPO/issues/$issue" -f state=closed -f state_reason=completed >/dev/null
+            fi
+            if [[ $REPO == 'Casey-allard/lexlean-r4' ]]; then
+              engine_label=engine-blocked
+              engine_issue=$(gh api "repos/$REPO/issues?state=open&labels=$engine_label&per_page=1" --jq '.[0].number // empty')
+              settled_hit=$(gh api "repos/$REPO/actions/caches?key=r4-settled-$head&per_page=1" --jq '.actions_caches | length')
+              active_engine=$(gh api "repos/$REPO/actions/workflows/engine.yml/runs?per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+              failed_on_tip=$(gh api "repos/$REPO/actions/workflows/engine.yml/runs?branch=main&head_sha=$head&per_page=10" --jq '[.workflow_runs[] | select(.status == "completed" and (.conclusion == "failure" or .conclusion == "timed_out"))] | length')
+              if [[ -n $engine_issue && ( ${settled_hit:-0} -gt 0 || ${failed_on_tip:-0} == 0 || ${R4_ENGINE:-} == 'off' ) ]]; then
+                gh api -X POST "repos/$REPO/issues/$engine_issue/comments" -f body="Autonomous Engine recovered or settled at \`$head\`." >/dev/null
+                gh api -X PATCH "repos/$REPO/issues/$engine_issue" -f state=closed -f state_reason=completed >/dev/null
+              fi
+              if [[ ${R4_ENGINE:-} != 'off' && ${settled_hit:-0} == 0 && ${active_engine:-0} == 0 ]]; then
+                if [[ ${failed_on_tip:-0} -lt 3 ]]; then
+                  say "main is live and unsettled at $head with no active Engine run: starting engine on main"
+                  dispatch_with_retry gh api -X POST "repos/$REPO/actions/workflows/engine.yml/dispatches" -f ref=main -f "inputs[reason]=deploy-watch @ ${head:0:8}"
+                else
+                  last_engine_url=$(gh api "repos/$REPO/actions/workflows/engine.yml/runs?branch=main&head_sha=$head&per_page=5" --jq '[.workflow_runs[] | select(.status == "completed" and (.conclusion == "failure" or .conclusion == "timed_out"))] | first | .html_url // ""')
+                  ebody="Autonomous Engine hit its bounded retry ceiling (\`$failed_on_tip\` failed attempts) on \`$head\`. Latest failed run: $last_engine_url"
+                  say "$ebody"
+                  gh label create "$engine_label" --repo "$REPO" --color e99695 --description 'Autonomous Engine circuit breaker tripped' --force >/dev/null
+                  if [[ -n $engine_issue ]]; then
+                    elast=$(gh api "repos/$REPO/issues/$engine_issue/comments?per_page=100" --jq 'last | .body // ""')
+                    [[ $elast == "$ebody" ]] || gh api -X POST "repos/$REPO/issues/$engine_issue/comments" -f body="$ebody" >/dev/null
+                  else
+                    gh api -X POST "repos/$REPO/issues" -f title="Autonomous Engine paused after 3 failed attempts on ${head:0:8}" -f body="$ebody" -f "labels[]=$engine_label" -f "assignees[]=$OWNER" >/dev/null
+                  fi
+                fi
+              fi
+            fi
+            exit 0
+          fi
+
+          failed=$(gh api "repos/$REPO/actions/runs/$id/attempts/$attempt/jobs" \
+            --jq '[.jobs[] | select(.conclusion == "failure" or .conclusion == "cancelled" or .conclusion == "timed_out")] | first // empty')
+          job=$(jq -r '.name // "unknown job"' <<<"${failed:-{\}}")
+          step=$(jq -r '[.steps[]? | select(.conclusion == "failure" or .conclusion == "cancelled")] | first | .name // "unknown step"' <<<"${failed:-{\}}")
+          job_url=$(jq -r ".html_url // \"$url\"" <<<"${failed:-{\}}")
+
+          if [[ $job == 'deploy to GitHub Pages' && $attempt -lt 2 ]]; then
+            say "main's deploy failed at \"$step\" on attempt $attempt; running the failed jobs once more: $url"
+            gh api -X POST "repos/$REPO/actions/runs/$id/rerun-failed-jobs"
+            exit 0
+          fi
+
+          job_id=$(jq -r '.id // empty' <<<"${failed:-{\}}")
+          tests=""
+          if [[ -n $job_id ]]; then
+            tests=$(gh api "repos/$REPO/actions/jobs/$job_id/logs" 2>/dev/null \
+              | sed -nE 's/^[0-9TZ:.-]+ +not ok [0-9]+ - (.*)$/- \1/p' | sort -u | head -n 10 || true)
+          fi
+          prs=$(gh api "repos/$REPO/commits/$head/pulls" --jq '[.[] | select(.merged_at != null) | .number] | join(" ")' 2>/dev/null || true)
+
+          live=$(gh api "repos/$REPO/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=1" \
+            --jq '.workflow_runs[0] | "\(.head_sha) (\(.updated_at))"' 2>/dev/null || echo unknown)
+          body=$(printf '%s\n' \
+            "main's deploy is blocked, so the live page is not main." \
+            "" \
+            "| | |" \
+            "| --- | --- |" \
+            "| main | \`$head\` |" \
+            "| refused by | **$job** / **$step** |" \
+            "| run | $job_url |" \
+            "| live page is | \`$live\` |" \
+            "| merged by | ${prs:+#${prs// / #}} |" \
+            "" \
+            "${tests:+Checks that refused:}" \
+            "${tests}" \
+            "" \
+            "Every gate that refused here also runs on pull requests, so the fix lands as a pull request; this issue closes itself when main is live again.")
+          say "$body"
+          gh label create "$label" --repo "$REPO" --color d93f0b --description 'The live page is behind main' --force >/dev/null
+          if [[ -n $issue ]]; then
+            last=$(gh api "repos/$REPO/issues/$issue/comments?per_page=100" --jq 'last | .body // ""')
+            [[ $last == "$body" ]] || gh api -X POST "repos/$REPO/issues/$issue/comments" -f body="$body" >/dev/null
+          else
+            gh api -X POST "repos/$REPO/issues" -f title="$title" -f body="$body" -f "labels[]=$label" -f "assignees[]=$OWNER" >/dev/null
+          fi
+          for pr in $prs; do
+            seen=$(gh api "repos/$REPO/issues/$pr/comments?per_page=100" --jq "[.[] | select(.body | contains(\"$head\"))] | length")
+            [[ $seen == 0 ]] || continue
+            gh api -X POST "repos/$REPO/issues/$pr/comments" -f body="$(printf '%s\n' \
+              "Merging this pull request made main \`$head\`, and main's deploy refused it, so the live page is not this change." \
+              "" \
+              "Refused by **$job** / **$step**: $job_url" \
+              "${tests:+}" \
+              "${tests}" \
+              "" \
+              "These are the same gates this pull request passed. If its checks ran on the same merge result, the refusal comes from a check that does not decide the same way every run: make that check deterministic in a new pull request.")" >/dev/null
+          done

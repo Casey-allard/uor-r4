@@ -1,0 +1,14 @@
+{
+  "wasm_float_audit": {
+    "wasm_sha256": "855213514627bf885a38b0e1799d68a3d1f3b971366358700f67b2621e710ded",
+    "wat_method": "wasm-tools print",
+    "holo_inference_functions_scanned": 50,
+    "compute_float_ops": 0,
+    "float_ops": 0,
+    "js_abi_bridge_casts": 1,
+    "float_hits": [],
+    "holo_src_sha256": "6b84de0364efe6dd80fe8146c9bf1cc08631e3069e13bb6414c358a0c00907ae",
+    "holo_runtime_src_noncomment_float_lines": 0,
+    "passed": true
+  }
+}

@@ -1,0 +1,1135 @@
+# Authoritative Sovereign Dual-Surface Ratchet generation ledger (`r4/sovereign-generations/1`).
+# Governed by `src/R4/DualSurfaceRatchetEvolution.lex.tex` (`R4-84`).
+
+spec = "r4/sovereign-generations/1"
+
+[[generation]]
+id = "gen-1"
+index = 1
+lex_module = "R4.RatchetGen1"
+lifted_function = "crates/wasm/src/api.rs::capitalize_role"
+falsifiers_verified = 1
+prev_lifted = 2462
+next_lifted = 2465
+prev_residue = 130
+next_residue = 129
+telos_loss = 90
+spore_kappa_sha256 = "fe2da7af6e5cb2b801f5e064537b762c4b5dee6982b135e3ada4ba34088bed96"
+
+[[generation]]
+id = "gen-2"
+index = 2
+lex_module = "R4.RatchetGen2"
+lifted_function = "crates/wasm/src/api.rs::AnthropicContent::to_plain_text"
+falsifiers_verified = 2
+prev_lifted = 2478
+next_lifted = 2482
+prev_residue = 128
+next_residue = 127
+telos_loss = 88
+spore_kappa_sha256 = "3df3b5bb18deadcf5c2da5ab309583946156b6995e8834e6c6db9147a2208c06"
+
+[[generation]]
+id = "gen-3"
+index = 3
+lex_module = "R4.RatchetGen3"
+lifted_function = "crates/wasm/src/api.rs::AnthropicSystemPrompt::to_plain_text"
+falsifiers_verified = 2
+prev_lifted = 2482
+next_lifted = 2486
+prev_residue = 127
+next_residue = 126
+telos_loss = 86
+spore_kappa_sha256 = "f968959ece59052bd0681b9e4be08f9a85d6c51827f7840f9f0c8b3019633734"
+
+[[generation]]
+id = "gen-4"
+index = 4
+lex_module = "R4.RatchetGen4"
+lifted_function = "crates/wasm/src/api.rs::LazyDefaultBackend::infer_turn"
+falsifiers_verified = 2
+prev_lifted = 2486
+next_lifted = 2490
+prev_residue = 126
+next_residue = 125
+telos_loss = 84
+spore_kappa_sha256 = "6985f311a26b07b4ca1caeb98623bbdae33ef336f8046911d709bf06776a0ff9"
+
+[[generation]]
+id = "gen-5"
+index = 5
+lex_module = "R4.RatchetGen5"
+lifted_function = "crates/wasm/src/api.rs::default_model"
+falsifiers_verified = 2
+prev_lifted = 2490
+next_lifted = 2494
+prev_residue = 125
+next_residue = 124
+telos_loss = 82
+spore_kappa_sha256 = "0aa59aa977135521e5bf1ddf6c8ed66c2045488b199c92a67e3ba9ab0008ffa6"
+
+[[generation]]
+id = "gen-6"
+index = 6
+lex_module = "R4.RatchetGen6"
+lifted_function = "crates/wasm/src/api.rs::default_model_backend"
+falsifiers_verified = 2
+prev_lifted = 2494
+next_lifted = 2498
+prev_residue = 124
+next_residue = 123
+telos_loss = 80
+spore_kappa_sha256 = "382cf15ac0de7a4b47c235686faeebf6553472e0f7dbb37bbc91ee257c8a6a13"
+
+[[generation]]
+id = "gen-7"
+index = 7
+lex_module = "R4.RatchetGen7"
+lifted_function = "crates/wasm/src/api.rs::format_anthropic_messages"
+falsifiers_verified = 2
+prev_lifted = 2498
+next_lifted = 2502
+prev_residue = 123
+next_residue = 122
+telos_loss = 78
+spore_kappa_sha256 = "0dea23089854ec1f80f2918487ec6fb758dd726edc599b7e406cfb6b6fba1471"
+
+[[generation]]
+id = "gen-8"
+index = 8
+lex_module = "R4.RatchetGen8"
+lifted_function = "crates/wasm/src/api.rs::format_openai_messages"
+falsifiers_verified = 2
+prev_lifted = 2502
+next_lifted = 2506
+prev_residue = 122
+next_residue = 121
+telos_loss = 76
+spore_kappa_sha256 = "9b7f6f118b14ede703704c526d3edad014c49458157eee0bf8b3bfee0ad3ff0a"
+
+[[generation]]
+id = "gen-9"
+index = 9
+lex_module = "R4.RatchetGen9"
+lifted_function = "crates/wasm/src/api.rs::infer_turn_with_model"
+falsifiers_verified = 2
+prev_lifted = 2506
+next_lifted = 2510
+prev_residue = 121
+next_residue = 120
+telos_loss = 74
+spore_kappa_sha256 = "daba2494ee328b504895d640305f1e8ad05573ef0d9091987a2499cbfb231b67"
+
+[[generation]]
+id = "gen-10"
+index = 10
+lex_module = "R4.RatchetGen10"
+lifted_function = "crates/wasm/src/gllm_v9.rs::GllmV9KvCache::push_token"
+falsifiers_verified = 2
+prev_lifted = 2510
+next_lifted = 2514
+prev_residue = 120
+next_residue = 119
+telos_loss = 72
+spore_kappa_sha256 = "501dc62de203654c168873883c32ec0f464c3a3ff5779b94900dd60b66ae7ac3"
+
+[[generation]]
+id = "gen-11"
+index = 11
+lex_module = "R4.RatchetGen11"
+lifted_function = "crates/wasm/src/gllm_v9.rs::GllmV9KvCache::push_token_v11"
+falsifiers_verified = 2
+prev_lifted = 2514
+next_lifted = 2518
+prev_residue = 119
+next_residue = 118
+telos_loss = 70
+spore_kappa_sha256 = "2d18254139290318ae86933936ad0a48b1cfa411d7f0d13652886b3b15a818e4"
+
+[[generation]]
+id = "gen-12"
+index = 12
+lex_module = "R4.RatchetGen12"
+lifted_function = "crates/wasm/src/gllm_v9.rs::GllmV9Model::container_sha256"
+falsifiers_verified = 2
+prev_lifted = 2518
+next_lifted = 2522
+prev_residue = 118
+next_residue = 117
+telos_loss = 68
+spore_kappa_sha256 = "de57c73d6fef0096d17cf96e864819320b9f50171c07d46e662bbb9600649e95"
+
+[[generation]]
+id = "gen-13"
+index = 13
+lex_module = "R4.RatchetGen13"
+lifted_function = "crates/wasm/src/gllm_v9.rs::GllmV9Model::encode_prompt_pulses"
+falsifiers_verified = 2
+prev_lifted = 2522
+next_lifted = 2526
+prev_residue = 117
+next_residue = 116
+telos_loss = 66
+spore_kappa_sha256 = "024105befbf18af83a594596500abb3a23706494388e64b2d21bbc270281535f"
+
+[[generation]]
+id = "gen-14"
+index = 14
+lex_module = "R4.RatchetGen14"
+lifted_function = "crates/wasm/src/gllm_v9.rs::GllmV9Model::generate_compositional_v10"
+falsifiers_verified = 2
+prev_lifted = 2526
+next_lifted = 2530
+prev_residue = 116
+next_residue = 115
+telos_loss = 64
+spore_kappa_sha256 = "353a945500fa8f3f0de1bc56427fde1a3742cef6c64a9dd5f222f9b652f65c67"
+
+[[generation]]
+id = "gen-15"
+index = 15
+lex_module = "R4.RatchetGen15"
+lifted_function = "crates/wasm/src/gllm_v9.rs::GllmV9Model::header"
+falsifiers_verified = 2
+prev_lifted = 2530
+next_lifted = 2534
+prev_residue = 115
+next_residue = 114
+telos_loss = 62
+spore_kappa_sha256 = "67ec6afa4235010d23cd4df8c7d13f19aa87c5eb984e44860c7720a4692de9d7"
+
+[[generation]]
+id = "gen-16"
+index = 16
+lex_module = "R4.RatchetGen16"
+lifted_function = "crates/wasm/src/gllm_v9.rs::GllmV9Model::source_label"
+falsifiers_verified = 2
+prev_lifted = 2534
+next_lifted = 2538
+prev_residue = 114
+next_residue = 113
+telos_loss = 60
+spore_kappa_sha256 = "d8e76721321e5e32dc4858654e06d05605ba44b84e258d74eebf27bf97e3bbbb"
+
+[[generation]]
+id = "gen-17"
+index = 17
+lex_module = "R4.RatchetGen17"
+lifted_function = "crates/wasm/src/gllm_v9.rs::GllmV9Model::to_container_bytes"
+falsifiers_verified = 2
+prev_lifted = 2538
+next_lifted = 2542
+prev_residue = 113
+next_residue = 112
+telos_loss = 58
+spore_kappa_sha256 = "ddf1ccab4c9c9ac19320557d2c90a7043b7b751cf8d4fe17c90e7500b2445403"
+
+[[generation]]
+id = "gen-18"
+index = 18
+lex_module = "R4.RatchetGen18"
+lifted_function = "crates/wasm/src/gllm_v9.rs::apply_rope_q12_pos_heads_inplace"
+falsifiers_verified = 2
+prev_lifted = 2542
+next_lifted = 2546
+prev_residue = 112
+next_residue = 111
+telos_loss = 56
+spore_kappa_sha256 = "463ad194b832cea8d018674c78744d684ef142a55c15c50182bd68a254810050"
+
+[[generation]]
+id = "gen-19"
+index = 19
+lex_module = "R4.RatchetGen19"
+lifted_function = "crates/wasm/src/glm_weights.rs::GlmRetentionState::step_token"
+falsifiers_verified = 2
+prev_lifted = 2546
+next_lifted = 2550
+prev_residue = 111
+next_residue = 110
+telos_loss = 54
+spore_kappa_sha256 = "d54c87c39ac47e6be39661009bf367149aed7866dc2afd487d00e0b330149136"
+
+[[generation]]
+id = "gen-20"
+index = 20
+lex_module = "R4.RatchetGen20"
+lifted_function = "crates/wasm/src/glm_weights.rs::canonical_glm_stem"
+falsifiers_verified = 2
+prev_lifted = 2550
+next_lifted = 2554
+prev_residue = 110
+next_residue = 109
+telos_loss = 52
+spore_kappa_sha256 = "efdefd52904c4803f83a2bf187474138e8703d69dacb1cc749cc0a088a34d710"
+
+[[generation]]
+id = "gen-21"
+index = 21
+lex_module = "R4.RatchetGen21"
+lifted_function = "crates/wasm/src/glm_weights.rs::classify_discourse_act"
+falsifiers_verified = 2
+prev_lifted = 2554
+next_lifted = 2558
+prev_residue = 109
+next_residue = 108
+telos_loss = 50
+spore_kappa_sha256 = "f501cd5c06aa6134ef0c2fa5f92cc8748a730e7b62f3820955e401d9d41a2f5e"
+
+[[generation]]
+id = "gen-22"
+index = 22
+lex_module = "R4.RatchetGen22"
+lifted_function = "crates/wasm/src/glm_weights.rs::dedup_prose_paragraphs"
+falsifiers_verified = 2
+prev_lifted = 2558
+next_lifted = 2562
+prev_residue = 108
+next_residue = 107
+telos_loss = 48
+spore_kappa_sha256 = "7353e9ac5b26cc0181367f4ea09a66395ca1755d4e68d24203dfbd6c8fd46e03"
+
+[[generation]]
+id = "gen-23"
+index = 23
+lex_module = "R4.RatchetGen23"
+lifted_function = "crates/wasm/src/glm_weights.rs::deliberate_multi_clause_concepts"
+falsifiers_verified = 2
+prev_lifted = 2562
+next_lifted = 2566
+prev_residue = 107
+next_residue = 106
+telos_loss = 46
+spore_kappa_sha256 = "0f5a5a2b77933cd08974c4010d3f06cc8440c4c0c58668ea193a5430a22ec50b"
+
+[[generation]]
+id = "gen-24"
+index = 24
+lex_module = "R4.RatchetGen24"
+lifted_function = "crates/wasm/src/glm_weights.rs::evaluate_held_out_routing_benchmark"
+falsifiers_verified = 2
+prev_lifted = 2566
+next_lifted = 2570
+prev_residue = 106
+next_residue = 105
+telos_loss = 44
+spore_kappa_sha256 = "8ea20bbd99eca3508459ae9f7b1fd1e486b46067dcebfed93ae31c4a42814061"
+
+[[generation]]
+id = "gen-25"
+index = 25
+lex_module = "R4.RatchetGen25"
+lifted_function = "crates/wasm/src/glm_weights.rs::expand_anaphoric_aspect_words"
+falsifiers_verified = 2
+prev_lifted = 2570
+next_lifted = 2574
+prev_residue = 105
+next_residue = 104
+telos_loss = 42
+spore_kappa_sha256 = "d7c0ec472a0b92b70a5bf893ce0dc3c69d065d33de447dd5f82b1c9fd4566ba0"
+
+[[generation]]
+id = "gen-26"
+index = 26
+lex_module = "R4.RatchetGen26"
+lifted_function = "crates/wasm/src/glm_weights.rs::extract_clean_topic"
+falsifiers_verified = 2
+prev_lifted = 2574
+next_lifted = 2578
+prev_residue = 104
+next_residue = 103
+telos_loss = 40
+spore_kappa_sha256 = "39c29d2ac502e248a7959c29eacd9b7176a0443ad1d15542b43f070c88951513"
+
+[[generation]]
+id = "gen-27"
+index = 27
+lex_module = "R4.RatchetGen27"
+lifted_function = "crates/wasm/src/glm_weights.rs::extract_comparison_subjects"
+falsifiers_verified = 2
+prev_lifted = 2578
+next_lifted = 2582
+prev_residue = 103
+next_residue = 102
+telos_loss = 38
+spore_kappa_sha256 = "05d35de4d62d66c08a59bc3685fde4cd2ecd549c3a9e50ef3af2784f441901bc"
+
+[[generation]]
+id = "gen-28"
+index = 28
+lex_module = "R4.RatchetGen28"
+lifted_function = "crates/wasm/src/glm_weights.rs::extract_prompt_numbers"
+falsifiers_verified = 2
+prev_lifted = 2582
+next_lifted = 2586
+prev_residue = 102
+next_residue = 101
+telos_loss = 36
+spore_kappa_sha256 = "f286dce2fbfd6c51e65c940bbce6fc6b93ccc0426b9a49782826539efd704788"
+
+[[generation]]
+id = "gen-29"
+index = 29
+lex_module = "R4.RatchetGen29"
+lifted_function = "crates/wasm/src/glm_weights.rs::extract_turn_concept"
+falsifiers_verified = 2
+prev_lifted = 2586
+next_lifted = 2590
+prev_residue = 101
+next_residue = 100
+telos_loss = 34
+spore_kappa_sha256 = "09e45f3205bfdb061fa8564ed0e44e3584f0d548c22d8e22277b309f550da5f9"
+
+[[generation]]
+id = "gen-30"
+index = 30
+lex_module = "R4.RatchetGen30"
+lifted_function = "crates/wasm/src/glm_weights.rs::format_emitted_tokens_into_paragraphs"
+falsifiers_verified = 2
+prev_lifted = 2590
+next_lifted = 2594
+prev_residue = 100
+next_residue = 99
+telos_loss = 32
+spore_kappa_sha256 = "a4185d4536443ada0327934be388b77b3ffd8a50cdda29317e655b3e821c0248"
+
+[[generation]]
+id = "gen-31"
+index = 31
+lex_module = "R4.RatchetGen31"
+lifted_function = "crates/wasm/src/glm_weights.rs::gcd_u64_local"
+falsifiers_verified = 2
+prev_lifted = 2594
+next_lifted = 2598
+prev_residue = 99
+next_residue = 98
+telos_loss = 30
+spore_kappa_sha256 = "b84df0b20f410041b6eec80c03fea393043bb5ee7f4765fab90ef1739db2885d"
+
+[[generation]]
+id = "gen-32"
+index = 32
+lex_module = "R4.RatchetGen32"
+lifted_function = "crates/wasm/src/glm_weights.rs::generate_token_level_geometric_prose"
+falsifiers_verified = 2
+prev_lifted = 2598
+next_lifted = 2602
+prev_residue = 98
+next_residue = 97
+telos_loss = 28
+spore_kappa_sha256 = "ee325f87ac692ea53503015dc5694cd37dc536ad6c42169148641fc49b19f618"
+
+[[generation]]
+id = "gen-33"
+index = 33
+lex_module = "R4.RatchetGen33"
+lifted_function = "crates/wasm/src/glm_weights.rs::is_balanced_markdown_slice"
+falsifiers_verified = 2
+prev_lifted = 2602
+next_lifted = 2606
+prev_residue = 97
+next_residue = 96
+telos_loss = 26
+spore_kappa_sha256 = "3e0933bf200dfa48d3da95c41f4a89f8dc2e7e2e9b64d025035c15211ae75592"
+
+[[generation]]
+id = "gen-34"
+index = 34
+lex_module = "R4.RatchetGen34"
+lifted_function = "crates/wasm/src/glm_weights.rs::is_grammatical_pivot_token"
+falsifiers_verified = 2
+prev_lifted = 2606
+next_lifted = 2610
+prev_residue = 96
+next_residue = 95
+telos_loss = 24
+spore_kappa_sha256 = "d3ea8e166f351d5dbdda18eb902bdae387f60d0f31908ad97574a9cce8d3423a"
+
+[[generation]]
+id = "gen-35"
+index = 35
+lex_module = "R4.RatchetGen35"
+lifted_function = "crates/wasm/src/glm_weights.rs::lookup_trained_vocab"
+falsifiers_verified = 2
+prev_lifted = 2614
+next_lifted = 2618
+prev_residue = 95
+next_residue = 94
+telos_loss = 22
+spore_kappa_sha256 = "d8002679a2ae7d988c54146f0bacac07e93b6b9aad11fdf723cc95ac9c951a8e"
+
+[[generation]]
+id = "gen-36"
+index = 36
+lex_module = "R4.RatchetGen36"
+lifted_function = "crates/wasm/src/glm_weights.rs::match_conversational_qa"
+falsifiers_verified = 2
+prev_lifted = 2618
+next_lifted = 2622
+prev_residue = 94
+next_residue = 93
+telos_loss = 20
+spore_kappa_sha256 = "da6ec543d33890d64e64241f68e2ccfbbf0adf27ed73a26f9aa40c9f2f88900c"
+
+[[generation]]
+id = "gen-37"
+index = 37
+lex_module = "R4.RatchetGen37"
+lifted_function = "crates/wasm/src/glm_weights.rs::match_everyday_chat_and_meta"
+falsifiers_verified = 2
+prev_lifted = 2622
+next_lifted = 2626
+prev_residue = 93
+next_residue = 92
+telos_loss = 18
+spore_kappa_sha256 = "e984df9f82204c8472d402023d5e856c7900875649f5a918cca26fd4a16e8cf6"
+
+[[generation]]
+id = "gen-38"
+index = 38
+lex_module = "R4.RatchetGen38"
+lifted_function = "crates/wasm/src/glm_weights.rs::normalize_sentence_key"
+falsifiers_verified = 2
+prev_lifted = 2626
+next_lifted = 2630
+prev_residue = 92
+next_residue = 91
+telos_loss = 16
+spore_kappa_sha256 = "c32063553d012cd97fc1525947831ad438b4bfb9d9369fc2a57c37b82a3f6dc1"
+
+[[generation]]
+id = "gen-39"
+index = 39
+lex_module = "R4.RatchetGen39"
+lifted_function = "crates/wasm/src/glm_weights.rs::normalize_token_lower"
+falsifiers_verified = 2
+prev_lifted = 2630
+next_lifted = 2634
+prev_residue = 91
+next_residue = 90
+telos_loss = 16
+spore_kappa_sha256 = "83395151e0f5c6e9ed9fc3b77bf7c1d456e311d2376528a6092adb13d7e1f713"
+
+[[generation]]
+id = "gen-40"
+index = 40
+lex_module = "R4.RatchetGen40"
+lifted_function = "crates/wasm/src/glm_weights.rs::predict_next_tokens_from_prompt"
+falsifiers_verified = 2
+prev_lifted = 2634
+next_lifted = 2638
+prev_residue = 90
+next_residue = 89
+telos_loss = 16
+spore_kappa_sha256 = "03fabf8fb6b91a27d7e277f12763a9eceb44a03a948eb68c82a0abf25d867e17"
+
+[[generation]]
+id = "gen-41"
+index = 41
+lex_module = "R4.RatchetGen41"
+lifted_function = "crates/wasm/src/glm_weights.rs::render_multi_concept_synthesis"
+falsifiers_verified = 2
+prev_lifted = 2638
+next_lifted = 2642
+prev_residue = 89
+next_residue = 88
+telos_loss = 16
+spore_kappa_sha256 = "344a9ec9703f47f901678d1d3bfbda41656ea22007bfaaa6a71720c15f621043"
+
+[[generation]]
+id = "gen-42"
+index = 42
+lex_module = "R4.RatchetGen42"
+lifted_function = "crates/wasm/src/glm_weights.rs::render_single_concept_response"
+falsifiers_verified = 2
+prev_lifted = 2643
+next_lifted = 2647
+prev_residue = 88
+next_residue = 87
+telos_loss = 16
+spore_kappa_sha256 = "cca66703e48ad857ae7151a1e3cf0d4727715e3f19da7aa4e5abaff6cbcdb8f3"
+
+[[generation]]
+id = "gen-43"
+index = 43
+lex_module = "R4.RatchetGen43"
+lifted_function = "crates/wasm/src/glm_weights.rs::resolve_discourse_antecedent"
+falsifiers_verified = 2
+prev_lifted = 2647
+next_lifted = 2651
+prev_residue = 87
+next_residue = 86
+telos_loss = 16
+spore_kappa_sha256 = "e4c020d52d2024f3a1cfa94ac3dc551bd5d8273f4c9476203883d122b64a198e"
+
+[[generation]]
+id = "gen-44"
+index = 44
+lex_module = "R4.RatchetGen44"
+lifted_function = "crates/wasm/src/glm_weights.rs::retrieve_orthogonal_analogical_basins"
+falsifiers_verified = 2
+prev_lifted = 2651
+next_lifted = 2655
+prev_residue = 86
+next_residue = 85
+telos_loss = 16
+spore_kappa_sha256 = "e55f1f9b75dcd5847267fa1301c53b2beb93c3d1c15c09b9baf6216f612e48a3"
+
+[[generation]]
+id = "gen-45"
+index = 45
+lex_module = "R4.RatchetGen45"
+lifted_function = "crates/wasm/src/glm_weights.rs::retrieve_top_concepts"
+falsifiers_verified = 2
+prev_lifted = 2655
+next_lifted = 2659
+prev_residue = 85
+next_residue = 84
+telos_loss = 16
+spore_kappa_sha256 = "d76e4e485d0771cf04da3dd88350340cba6a2e5db652063f87637ca7b0a5ee4c"
+
+[[generation]]
+id = "gen-46"
+index = 46
+lex_module = "R4.RatchetGen46"
+lifted_function = "crates/wasm/src/glm_weights.rs::retrieve_top_concepts_geometric_only"
+falsifiers_verified = 2
+prev_lifted = 2659
+next_lifted = 2663
+prev_residue = 84
+next_residue = 83
+telos_loss = 16
+spore_kappa_sha256 = "2177cb120a7c7deceb9a5743777c391834a5e3b9c11e88a038ebf4180bb2b603"
+
+[[generation]]
+id = "gen-47"
+index = 47
+lex_module = "R4.RatchetGen47"
+lifted_function = "crates/wasm/src/glm_weights.rs::rewrite_clause_in_stylistic_register"
+falsifiers_verified = 2
+prev_lifted = 2663
+next_lifted = 2667
+prev_residue = 83
+next_residue = 82
+telos_loss = 16
+spore_kappa_sha256 = "bc9449985624be274327cac343d6291834ae3947870adbe07cf920d4bef0626e"
+
+[[generation]]
+id = "gen-48"
+index = 48
+lex_module = "R4.RatchetGen48"
+lifted_function = "crates/wasm/src/glm_weights.rs::score_concept_lexical"
+falsifiers_verified = 2
+prev_lifted = 2667
+next_lifted = 2671
+prev_residue = 82
+next_residue = 81
+telos_loss = 16
+spore_kappa_sha256 = "273dd724de843de9372aead57fa57ee707ac8fcec47bf508d99ea2bd648429e9"
+
+[[generation]]
+id = "gen-49"
+index = 49
+lex_module = "R4.RatchetGen49"
+lifted_function = "crates/wasm/src/glm_weights.rs::snap_icosian_4d_q12"
+falsifiers_verified = 2
+prev_lifted = 2671
+next_lifted = 2675
+prev_residue = 81
+next_residue = 80
+telos_loss = 16
+spore_kappa_sha256 = "3d51bf79c5e07cf626666d9e84577598ac5d007416c741cc8ab5865ccc73dc71"
+
+[[generation]]
+id = "gen-50"
+index = 50
+lex_module = "R4.RatchetGen50"
+lifted_function = "crates/wasm/src/glm_weights.rs::split_balanced_sentences"
+falsifiers_verified = 2
+prev_lifted = 2676
+next_lifted = 2680
+prev_residue = 78
+next_residue = 77
+telos_loss = 16
+spore_kappa_sha256 = "cd09d97cc682a95123299befbf39b1c4f06e1543ecacfe7a8f2e07094880458b"
+
+[[generation]]
+id = "gen-51"
+index = 51
+lex_module = "R4.RatchetGen51"
+lifted_function = "crates/wasm/src/glm_weights.rs::split_section_horizon_clauses"
+falsifiers_verified = 2
+prev_lifted = 2680
+next_lifted = 2684
+prev_residue = 77
+next_residue = 76
+telos_loss = 16
+spore_kappa_sha256 = "299bd14bb466def179cf2bc7af81498d1cb0bb3a6873ee7e8b5378ebc9b47bed"
+
+[[generation]]
+id = "gen-52"
+index = 52
+lex_module = "R4.RatchetGen52"
+lifted_function = "crates/wasm/src/glm_weights.rs::title_case_phrase"
+falsifiers_verified = 2
+prev_lifted = 2684
+next_lifted = 2688
+prev_residue = 76
+next_residue = 75
+telos_loss = 16
+spore_kappa_sha256 = "3055b7b87f2491c2fdf0b9ed61babed0a7020439e456218900a681b59a38a972"
+
+[[generation]]
+id = "gen-53"
+index = 53
+lex_module = "R4.RatchetGen53"
+lifted_function = "crates/wasm/src/glm_weights.rs::tokenize_words_simple"
+falsifiers_verified = 2
+prev_lifted = 2688
+next_lifted = 2692
+prev_residue = 75
+next_residue = 74
+telos_loss = 16
+spore_kappa_sha256 = "476e235d2df92cc4e10f3464cf5e946a608564041176bdced5f712c2231cd9e2"
+
+[[generation]]
+id = "gen-54"
+index = 54
+lex_module = "R4.RatchetGen54"
+lifted_function = "crates/wasm/src/glm_weights.rs::translate_clause_to_target_language"
+falsifiers_verified = 2
+prev_lifted = 2692
+next_lifted = 2696
+prev_residue = 74
+next_residue = 73
+telos_loss = 16
+spore_kappa_sha256 = "d005d5134663460a66603b2f44e177dc50a156b328f46fa76c5f12212a1bf3d3"
+
+[[generation]]
+id = "gen-55"
+index = 55
+lex_module = "R4.RatchetGen55"
+lifted_function = "crates/wasm/src/glm_weights.rs::try_synthesize_agentic_harness_turn"
+falsifiers_verified = 2
+prev_lifted = 2696
+next_lifted = 2700
+prev_residue = 73
+next_residue = 72
+telos_loss = 16
+spore_kappa_sha256 = "bb4bb9977719c3646e76f506e00544bcef10090766eb1059a37d1f28453222a5"
+
+[[generation]]
+id = "gen-56"
+index = 56
+lex_module = "R4.RatchetGen56"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::build_opening_key"
+falsifiers_verified = 2
+prev_lifted = 2700
+next_lifted = 2704
+prev_residue = 72
+next_residue = 71
+telos_loss = 16
+spore_kappa_sha256 = "203c9a22c96dd3010a8c94af7eb214209a605478a1b9abfe5e605aa1f0279cb6"
+
+[[generation]]
+id = "gen-57"
+index = 57
+lex_module = "R4.RatchetGen57"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::build_predictions_json"
+falsifiers_verified = 2
+prev_lifted = 2704
+next_lifted = 2708
+prev_residue = 71
+next_residue = 70
+telos_loss = 16
+spore_kappa_sha256 = "0114a9dddfc0a4bc007529df8a98397c52af1909b2e97cb05b1ccc8e924bac77"
+
+[[generation]]
+id = "gen-58"
+index = 58
+lex_module = "R4.RatchetGen58"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::count_occupied_cells"
+falsifiers_verified = 2
+prev_lifted = 2708
+next_lifted = 2712
+prev_residue = 70
+next_residue = 69
+telos_loss = 16
+spore_kappa_sha256 = "8901d40adfb4d839bd3b7ef2c30b2699fc43ad5303f172cd859c5d17bbc9d43b"
+
+[[generation]]
+id = "gen-59"
+index = 59
+lex_module = "R4.RatchetGen59"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::dispatch_v1_chat_completions"
+falsifiers_verified = 2
+prev_lifted = 2712
+next_lifted = 2716
+prev_residue = 69
+next_residue = 68
+telos_loss = 16
+spore_kappa_sha256 = "bd5d1e469c6be93a46bc5c87fbbda565f17ef647f8b76b470bedb7ca22ab83b0"
+
+[[generation]]
+id = "gen-60"
+index = 60
+lex_module = "R4.RatchetGen60"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::dispatch_v1_messages"
+falsifiers_verified = 2
+prev_lifted = 2716
+next_lifted = 2720
+prev_residue = 68
+next_residue = 67
+telos_loss = 16
+spore_kappa_sha256 = "53add022f92fa6154a5d3603e373723c30755dfb9f5126dfad2a7b34b787ea41"
+
+[[generation]]
+id = "gen-61"
+index = 61
+lex_module = "R4.RatchetGen61"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::execute_cargo_json"
+falsifiers_verified = 2
+prev_lifted = 2720
+next_lifted = 2724
+prev_residue = 67
+next_residue = 66
+telos_loss = 16
+spore_kappa_sha256 = "c8b779cadfa8e27b0946dead35cde872940db09f73c108d7c1556f7dff7c28e8"
+
+[[generation]]
+id = "gen-62"
+index = 62
+lex_module = "R4.RatchetGen62"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::infer_turn"
+falsifiers_verified = 2
+prev_lifted = 2724
+next_lifted = 2728
+prev_residue = 66
+next_residue = 65
+telos_loss = 16
+spore_kappa_sha256 = "74387f33b8f9a56f162bbfe939ff92ba5f80ad6f75678c1c15704983d8633365"
+
+[[generation]]
+id = "gen-63"
+index = 63
+lex_module = "R4.RatchetGen63"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::intern_token"
+falsifiers_verified = 2
+prev_lifted = 2728
+next_lifted = 2732
+prev_residue = 65
+next_residue = 64
+telos_loss = 16
+spore_kappa_sha256 = "a7b6fa0ee28e2d37c582fe64c7b8ca13d899377173d44c84dda37436ec37929b"
+
+[[generation]]
+id = "gen-64"
+index = 64
+lex_module = "R4.RatchetGen64"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::merge_shard_bytes"
+falsifiers_verified = 2
+prev_lifted = 2732
+next_lifted = 2736
+prev_residue = 64
+next_residue = 63
+telos_loss = 16
+spore_kappa_sha256 = "1994dae499431a0d52a8029b5918b949896d0616ae2717ad9a89964d294d7455"
+
+[[generation]]
+id = "gen-65"
+index = 65
+lex_module = "R4.RatchetGen65"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::register_special_tokens"
+falsifiers_verified = 2
+prev_lifted = 2736
+next_lifted = 2740
+prev_residue = 63
+next_residue = 62
+telos_loss = 16
+spore_kappa_sha256 = "f77f68f4fa421b5f72d496531cd5b09d155935580ca19738d51a0257918360fd"
+
+[[generation]]
+id = "gen-66"
+index = 66
+lex_module = "R4.RatchetGen66"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::shard_catalog_json"
+falsifiers_verified = 2
+prev_lifted = 2740
+next_lifted = 2744
+prev_residue = 62
+next_residue = 61
+telos_loss = 16
+spore_kappa_sha256 = "becb36dd8136897ee4122f387d04e8111092408bcffcb2ad09ac98521e6ce377"
+
+[[generation]]
+id = "gen-67"
+index = 67
+lex_module = "R4.RatchetGen67"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::sync_workspace_into_mvm"
+falsifiers_verified = 2
+prev_lifted = 2744
+next_lifted = 2748
+prev_residue = 61
+next_residue = 60
+telos_loss = 16
+spore_kappa_sha256 = "396b3c81f5acf9df8cfa8f6785f7ef62ccca27091d0e7ef0c6c45c6d30d6c5d8"
+
+[[generation]]
+id = "gen-68"
+index = 68
+lex_module = "R4.RatchetGen68"
+lifted_function = "crates/wasm/src/lib.rs::StudioEngine::workspace_batch_json"
+falsifiers_verified = 2
+prev_lifted = 2748
+next_lifted = 2752
+prev_residue = 60
+next_residue = 59
+telos_loss = 16
+spore_kappa_sha256 = "7f28cc8f5d1224c41628216af1891eae7d15937b4c91c688c6177f6c5f37a16b"
+
+[[generation]]
+id = "gen-69"
+index = 69
+lex_module = "R4.RatchetGen69"
+lifted_function = "crates/wasm/src/lib.rs::canonical_stem"
+falsifiers_verified = 2
+prev_lifted = 2752
+next_lifted = 2756
+prev_residue = 59
+next_residue = 58
+telos_loss = 16
+spore_kappa_sha256 = "8e8191b05fe18a9760a173710ab663bc8e9c50bd724b6d0744c4484dff0fd262"
+
+[[generation]]
+id = "gen-70"
+index = 70
+lex_module = "R4.RatchetGen70"
+lifted_function = "crates/wasm/src/lib.rs::compute_unified_diff"
+falsifiers_verified = 2
+prev_lifted = 2756
+next_lifted = 2760
+prev_residue = 58
+next_residue = 57
+telos_loss = 16
+spore_kappa_sha256 = "7b24979a1455c23f814143ad311f024afc66335bcffd5271066d185da89edc70"
+
+[[generation]]
+id = "gen-71"
+index = 71
+lex_module = "R4.RatchetGen71"
+lifted_function = "crates/wasm/src/lib.rs::decode_request"
+falsifiers_verified = 2
+prev_lifted = 2760
+next_lifted = 2764
+prev_residue = 57
+next_residue = 56
+telos_loss = 16
+spore_kappa_sha256 = "198ca2bbe677895e29b1de1703b348c0a99aaa2dfc7988224cbf73a198fa0b90"
+
+[[generation]]
+id = "gen-72"
+index = 72
+lex_module = "R4.RatchetGen72"
+lifted_function = "crates/wasm/src/lib.rs::default_knowledge_turns"
+falsifiers_verified = 2
+prev_lifted = 2764
+next_lifted = 2768
+prev_residue = 56
+next_residue = 55
+telos_loss = 16
+spore_kappa_sha256 = "623c5dec72f4e36c8190763367a1ceb3b487c737f50d489cee6f3668367b49d0"
+
+[[generation]]
+id = "gen-73"
+index = 73
+lex_module = "R4.RatchetGen73"
+lifted_function = "crates/wasm/src/lib.rs::extract_first_rust_item_ident"
+falsifiers_verified = 2
+prev_lifted = 2768
+next_lifted = 2772
+prev_residue = 55
+next_residue = 54
+telos_loss = 16
+spore_kappa_sha256 = "57d560977dcc90ad4bd84e404a10c803d3a1ef1745338ef21be736e0458b0b5c"
+
+[[generation]]
+id = "gen-74"
+index = 74
+lex_module = "R4.RatchetGen74"
+lifted_function = "crates/wasm/src/lib.rs::format_trit_path"
+falsifiers_verified = 2
+prev_lifted = 2772
+next_lifted = 2776
+prev_residue = 54
+next_residue = 53
+telos_loss = 16
+spore_kappa_sha256 = "2ff443022c9303fad19be7e384c7ec6a9f11a09eff24721c14df8098278da9c8"
+
+[[generation]]
+id = "gen-75"
+index = 75
+lex_module = "R4.RatchetGen75"
+lifted_function = "crates/wasm/src/lib.rs::is_stopword"
+falsifiers_verified = 2
+prev_lifted = 2776
+next_lifted = 2780
+prev_residue = 53
+next_residue = 52
+telos_loss = 16
+spore_kappa_sha256 = "c1f5a3cdb6abbfdd69fa98cbb7c7583ee5310dca045f0b2f902aec377a18ad23"
+
+[[generation]]
+id = "gen-76"
+index = 76
+lex_module = "R4.RatchetGen76"
+lifted_function = "crates/wasm/src/lib.rs::merge_rust_code_surgically"
+falsifiers_verified = 2
+prev_lifted = 2780
+next_lifted = 2784
+prev_residue = 52
+next_residue = 51
+telos_loss = 16
+spore_kappa_sha256 = "a88dbc7ed92479e508ee74557f8338d8ad4b3f243c1e458a41f14891cbb12977"
+
+[[generation]]
+id = "gen-77"
+index = 77
+lex_module = "R4.RatchetGen77"
+lifted_function = "crates/wasm/src/lib.rs::normalize_word"
+falsifiers_verified = 2
+prev_lifted = 2784
+next_lifted = 2788
+prev_residue = 51
+next_residue = 50
+telos_loss = 16
+spore_kappa_sha256 = "c0309811c559a8dbac875c419c6094272f25c0b146f4f93079574c5b2904da6b"
+
+[[generation]]
+id = "gen-78"
+index = 78
+lex_module = "R4.RatchetGen78"
+lifted_function = "crates/wasm/src/lib.rs::process_envelope"
+falsifiers_verified = 2
+prev_lifted = 2788
+next_lifted = 2792
+prev_residue = 50
+next_residue = 49
+telos_loss = 16
+spore_kappa_sha256 = "7a69ddbdd844b67bde2c30fb0cf905075ebaac82210a448b8d5bceaf66aaa8d3"
+
+[[generation]]
+id = "gen-79"
+index = 79
+lex_module = "R4.RatchetGen79"
+lifted_function = "crates/wasm/src/lib.rs::repair_rust_files_from_cargo_report"
+falsifiers_verified = 2
+prev_lifted = 2792
+next_lifted = 2796
+prev_residue = 49
+next_residue = 48
+telos_loss = 16
+spore_kappa_sha256 = "0898c8985a1106abee7c08f6e7a80a889fe7d71882909d5a4e6d00bda48a5436"
+
+[[generation]]
+id = "gen-80"
+index = 80
+lex_module = "R4.RatchetGen80"
+lifted_function = "crates/wasm/src/lib.rs::studio_encode_prompt_q12_query"
+falsifiers_verified = 2
+prev_lifted = 2796
+next_lifted = 2800
+prev_residue = 48
+next_residue = 47
+telos_loss = 16
+spore_kappa_sha256 = "4533dfa4540fc5acd1153d48436e9138042481b8f23e709c4304c95b6c25b6e1"
+
+[[generation]]
+id = "gen-81"
+index = 81
+lex_module = "R4.RatchetGen81"
+lifted_function = "crates/wasm/src/mvm_shell.rs::MvmSandbox::exec_coreutil_archive"
+falsifiers_verified = 2
+prev_lifted = 2800
+next_lifted = 2804
+prev_residue = 47
+next_residue = 46
+telos_loss = 16
+spore_kappa_sha256 = "a800e76f9908c5430afb5265d25c28e0e2d5c22706c10d9b82daf5c22b87885d"
+
+[[generation]]
+id = "gen-82"
+index = 82
+lex_module = "R4.RatchetGen82"
+lifted_function = "crates/wasm/src/otel.rs::CanonicalInternTable::intern_hash"
+falsifiers_verified = 2
+prev_lifted = 2804
+next_lifted = 2808
+prev_residue = 46
+next_residue = 45
+telos_loss = 16
+spore_kappa_sha256 = "f323a1501a227964808649d57766f5dffe7d1af2f8497a1647445d5fd1b806a1"
+
+[[generation]]
+id = "gen-83"
+index = 83
+lex_module = "R4.RatchetGen83"
+lifted_function = "crates/wasm/src/otel.rs::CanonicalInternTable::intern_str"
+falsifiers_verified = 2
+prev_lifted = 2808
+next_lifted = 2812
+prev_residue = 45
+next_residue = 44
+telos_loss = 16
+spore_kappa_sha256 = "9355321e05b827133cef3abf0f2822477e0a8bccd5a84a10eb8d64b958b2205d"
+
+[[generation]]
+id = "gen-84"
+index = 84
+lex_module = "R4.RatchetGen84"
+lifted_function = "crates/wasm/src/otel.rs::create_bootstrap_trace"
+falsifiers_verified = 2
+prev_lifted = 2812
+next_lifted = 2816
+prev_residue = 44
+next_residue = 43
+telos_loss = 16
+spore_kappa_sha256 = "9b694d80d509610a058664e58d13c02c16639324f51b0efcd0f7b1a0d11e9630"
+
+[[generation]]
+id = "gen-85"
+index = 85
+lex_module = "R4.RatchetGen85"
+lifted_function = "crates/wasm/src/r4_geometric_stack.rs::SmolTokenizer::decode_global"
+falsifiers_verified = 2
+prev_lifted = 2816
+next_lifted = 2820
+prev_residue = 43
+next_residue = 42
+telos_loss = 16
+spore_kappa_sha256 = "978bc6035554e409799bdffb574416d34e3ba85bdeb830360495fbea82253e0c"
+
+[[generation]]
+id = "gen-86"
+index = 86
+lex_module = "R4.RatchetGen86"
+lifted_function = "crates/wasm/src/r4_geometric_stack.rs::SmolTokenizer::encode_global"
+falsifiers_verified = 2
+prev_lifted = 2820
+next_lifted = 2824
+prev_residue = 42
+next_residue = 41
+telos_loss = 16
+spore_kappa_sha256 = "3d544e1ff653da676c3de644840804d797247c42fffc48c9c7833e666b501581"
+
+[[generation]]
+id = "gen-87"
+index = 87
+lex_module = "R4.RatchetGen87"
+lifted_function = "crates/wasm/src/r4_geometric_stack.rs::SmolTokenizer::map_to_model_vocab"
+falsifiers_verified = 2
+prev_lifted = 2824
+next_lifted = 2828
+prev_residue = 41
+next_residue = 40
+telos_loss = 16
+spore_kappa_sha256 = "57a888b0dd48588fa9f8b0b40caa0375df705b44182957a524f9d1ccc07494b2"

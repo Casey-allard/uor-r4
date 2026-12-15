@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="prism-surface" content="prism/r4-workspace/1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self'; connect-src 'self' https: wss: http://127.0.0.1:* ws://127.0.0.1:*; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self';">
+  <title>LexLean-R4 Universal Reference Engine</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="app.css?v=v12r4-3219db005ae5">
+</head>
+<body class="prism-frame" data-layout-mode="chat" data-window-class="expanded" data-observatory-host="dock">
+  <prism-frame id="prism-frame" class="prism-frame-chrome" data-window-class="expanded">
+    <header id="prism-global-topbar" class="prism-global-topbar" role="banner" aria-label="Prism Studio Global Header">
+      <div class="prism-topbar-left">
+        <button id="toggle-sidebar-btn" type="button" class="prism-icon-btn" title="Toggle Navigation Drawer (Cmd+B)" aria-label="Toggle Left Sidebar">&#9776;</button>
+        <div class="prism-brand">
+          <span class="brand-badge">R4</span>
+          <strong class="prism-brand-name">LexLean-R4</strong>
+        </div>
+        <div class="prism-mode-switch" role="group" aria-label="Workspace Surface Mode">
+          <button id="topbar-mode-chat-btn" type="button" class="prism-seg-btn active" aria-pressed="true" title="Switch to Chat Mode">Chat</button>
+          <button id="toggle-studio-ide-btn" type="button" class="prism-seg-btn topbar-btn-studio-toggle" aria-pressed="false" title="Switch to 3-Pane Studio IDE Mode">Studio</button>
+        </div>
+      </div>
+
+      <div class="prism-topbar-center">
+        <label for="model-select" class="sr-only">Model Picker</label>
+        <select id="model-select" data-studio-id="model-picker" class="prism-model-select" aria-label="Select Local UOR-R4 Model">
+          <option value="uor-r4.qwen3-0.6b-holo" selected>Qwen3 0.6B &middot; Fast (410 MB)</option>
+          <option value="uor-r4.qwen3-1.7b-holo">Qwen3 1.7B &middot; Reasoning (1.1 GB)</option>
+        </select>
+        <button id="weight-cache-badge" data-studio-id="weight-status-badge" type="button" class="prism-status-pill" title="Click to download or verify active model weights">410 MB &middot; Auto-downloads on send</button>
+        <span id="topbar-model-tag" class="sr-only">SpiralCore Pure-Integer</span>
+        <canvas id="header-brain-pulse-canvas" class="header-brain-pulse-canvas" width="72" height="22" title="Live Neural Pulse" aria-label="Live Neural Activity Indicator"></canvas>
+      </div>
+
+      <div class="prism-topbar-actions topbar-actions">
+        <button id="toggle-web-access-btn" type="button" class="prism-pill-btn topbar-pill-web-on" aria-pressed="true" title="Toggle SpiralCore Net Mode">Net: SpiralCore</button>
+        <button id="open-github-connect-btn" type="button" class="prism-pill-btn" title="Connect GitHub Vault and Sync Repository">GitHub</button>
+        <button id="toggle-inspectors-btn" data-studio-id="hud-dropdown-toggle" type="button" class="prism-pill-btn" aria-expanded="false" aria-controls="inspectors-modal" title="Toggle Live Neural HUD &amp; Engine Inspectors">&#9889; HUD &#9662;</button>
+        <button id="open-settings-modal-btn" type="button" class="prism-icon-btn" title="Open Studio Settings" aria-label="Settings">&#9881;</button>
+      </div>
+    </header>
+
+    <div id="studio-toast-banner" class="studio-toast-banner" role="status" aria-live="polite" hidden>
+      <span id="studio-toast-message" class="studio-toast-message">Ready</span>
+      <button id="studio-toast-close-btn" type="button" class="prism-toast-close" aria-label="Dismiss notification">&times;</button>
+    </div>
+
+    <div id="studio-update-banner" class="studio-update-banner" role="status" aria-live="polite" hidden>
+      <span id="studio-update-banner-text">New Studio Version Live &mdash; Provenance updated on origin.</span>
+      <button id="studio-refresh-reload-btn" type="button" class="studio-update-reload-btn">Refresh &amp; Reload</button>
+    </div>
+  </prism-frame>
+
+  <main>
+    <!-- Column 1: Left Rail (History in Chat mode; [Explorer | Source Control] in Studio mode) -->
+    <aside class="prism-left-rail gpt-sidebar cursor-left-workbench workbench-sidebar" id="threads-sidebar" aria-label="Workspace Navigation, Explorer and Source Control">
+      <nav class="activity-bar cursor-activity-bar" id="cursor-activity-bar" role="toolbar" aria-label="Cursor Activity Bar">
+        <button id="cursor-act-explorer" type="button" class="activity-bar-btn cursor-act-btn active" data-view="explorer" title="Explorer (Cmd+Shift+E)" aria-label="Explorer">
+          <svg class="activity-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7v13a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
+          <span class="sr-only">Explorer</span>
+          <span id="activity-btn-explorer" hidden></span>
+        </button>
+        <button id="cursor-act-scm" type="button" class="activity-bar-btn cursor-act-btn" data-view="scm" title="Source Control (Ctrl+Shift+G)" aria-label="Source Control">
+          <svg class="activity-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M18 15V9a9 9 0 00-9-9"/><circle cx="6" cy="18" r="3"/><line x1="6" y1="9" x2="6" y2="15"/></svg>
+          <span id="cursor-scm-badge" class="activity-badge cursor-act-pill">0</span>
+          <span class="sr-only">Source Control</span>
+          <span id="activity-btn-scm" hidden></span>
+        </button>
+      </nav>
+
+      <div class="workbench-sidebar-content" id="workbench-sidebar-content">
+        <div class="sidebar-top">
+          <div class="brand-row">
+            <div class="brand-text">
+              <strong>Workspace</strong>
+              <span>MVM /workspace &middot; Pure Integer</span>
+            </div>
+            <button id="close-sidebar-btn" type="button" class="sidebar-action-icon-btn" title="Hide sidebar" aria-label="Hide sidebar">&times;</button>
+          </div>
+        </div>
+
+        <!-- Studio View 1: Explorer -->
+        <div id="sidebar-view-explorer" class="sidebar-view-content active" role="region" aria-label="Workspace File Explorer">
+          <div id="cursor-explorer-section" class="cursor-explorer-section">
+            <div class="cursor-explorer-header">
+              <span id="sidebar-heading-explorer" class="sidebar-heading">EXPLORER</span>
+              <div class="cursor-explorer-actions">
+                <button id="cursor-open-folder-btn" type="button" class="cursor-mini-btn" title="Open Local Folder">Open</button>
+                <button id="cursor-new-file-quick-btn" type="button" class="cursor-mini-btn" title="New File">+ File</button>
+                <button id="cursor-new-folder-btn" type="button" class="cursor-mini-btn" title="New Directory">+ Dir</button>
+              </div>
+            </div>
+            <div class="cursor-tree-filter-wrap">
+              <label for="cursor-tree-filter" class="sr-only">Filter Workspace Files</label>
+              <input id="cursor-tree-filter" type="text" class="cursor-tree-filter" placeholder="Filter files (Cmd+P)..." autocomplete="off" spellcheck="false">
+            </div>
+            <div id="cursor-file-tree" class="cursor-file-tree" role="tree" aria-label="Workspace File Tree"></div>
+          </div>
+        </div>
+
+        <!-- Studio View 2: Source Control (SCM) -->
+        <div id="sidebar-view-scm" class="sidebar-view-content" role="region" aria-label="Source Control and Diffs" hidden>
+          <div id="cursor-scm-section" class="cursor-scm-section">
+            <div class="sidebar-heading sidebar-summary">SOURCE CONTROL &middot; GITHUB</div>
+            <div class="scm-workflow-card" id="scm-github-workflow-card">
+              <div class="scm-row">
+                <label for="scm-repo-input" class="sr-only">GitHub Repository</label>
+                <input id="scm-repo-input" type="text" class="cursor-tree-filter" value="UOR-Foundation/Prism" placeholder="owner/repo" autocomplete="off" spellcheck="false" aria-label="GitHub owner/repo">
+                <button id="scm-detect-repo-btn" type="button" class="cursor-mini-btn" title="Auto-detect hosted GitHub repo">Detect</button>
+                <button id="scm-clone-btn" type="button" class="cursor-mini-btn cursor-mini-btn-accept">Clone</button>
+              </div>
+              <div class="scm-row">
+                <label for="scm-branch-select" class="sr-only">Active Branch</label>
+                <select id="scm-branch-select" class="sidebar-select scm-branch-select" aria-label="Active GitHub Branch">
+                  <option value="main" selected>main</option>
+                </select>
+                <label for="scm-new-branch-input" class="sr-only">New Branch Name</label>
+                <input id="scm-new-branch-input" type="text" class="cursor-tree-filter" placeholder="feat/branch" autocomplete="off" spellcheck="false" aria-label="New branch name">
+                <button id="scm-create-branch-btn" type="button" class="cursor-mini-btn">Branch</button>
+              </div>
+              <div id="scm-lazy-status" class="scm-lazy-status">Workspace local (connect owner/repo; &gt;40 files lazy-loaded)</div>
+            </div>
+
+            <div id="cursor-scm-summary" class="cursor-scm-summary">Working tree clean on <code>main</code></div>
+            <div id="cursor-scm-list" class="cursor-scm-list" aria-label="Modified and Staged Files">
+              <div class="cursor-scm-empty">Working tree clean on <code>main</code></div>
+            </div>
+            <pre id="scm-live-diff-preview" class="scm-diff-preview" aria-label="Live Workspace Diff Preview">Working tree clean &mdash; modify a file to inspect unified diff.</pre>
+
+            <div class="cursor-scm-actions">
+              <button id="cursor-scm-accept-all-btn" type="button" class="cursor-mini-btn cursor-mini-btn-accept">Accept All</button>
+              <button id="cursor-scm-discard-all-btn" type="button" class="cursor-mini-btn cursor-mini-btn-reject">Reject All</button>
+            </div>
+
+            <div class="scm-workflow-card" id="scm-commit-pr-card">
+              <div class="scm-row">
+                <label for="scm-commit-message-input" class="sr-only">Commit Message</label>
+                <input id="scm-commit-message-input" type="text" class="cursor-tree-filter" placeholder="Commit message..." autocomplete="off" spellcheck="false" aria-label="Commit message">
+                <button id="scm-commit-push-btn" type="button" class="cursor-mini-btn cursor-mini-btn-accept">Commit &amp; Push</button>
+              </div>
+              <div class="scm-row">
+                <label for="scm-pr-title-input" class="sr-only">Pull Request Title</label>
+                <input id="scm-pr-title-input" type="text" class="cursor-tree-filter" placeholder="Pull request title..." autocomplete="off" spellcheck="false" aria-label="Pull request title">
+                <button id="scm-create-pr-btn" type="button" class="cursor-mini-btn">Open PR</button>
+                <button id="scm-merge-pr-btn" type="button" class="cursor-mini-btn cursor-mini-btn-accept" disabled>Merge PR</button>
+              </div>
+              <div class="scm-row">
+                <span id="scm-ci-pages-chip" class="scm-ci-chip" role="status" aria-live="polite">CI &amp; Pages: Standby</span>
+                <button id="scm-refresh-ci-btn" type="button" class="cursor-mini-btn">Check CI</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search View (Triggered by Cmd+Shift+F) -->
+        <div id="sidebar-view-search" class="sidebar-view-content" role="region" aria-label="Search Workspace" hidden>
+          <div class="sidebar-section-header">
+            <span class="sidebar-heading">SEARCH &middot; WORKSPACE</span>
+          </div>
+          <div class="cursor-tree-filter-wrap">
+            <label for="cursor-search-input" class="sr-only">Search Codebase</label>
+            <input id="cursor-search-input" type="text" class="cursor-tree-filter" placeholder="Search across workspace files (Enter)..." autocomplete="off" spellcheck="false">
+          </div>
+          <div id="cursor-search-results" class="cursor-search-results">
+            <div class="cursor-scm-empty">Type query to search workspace files</div>
+          </div>
+        </div>
+
+        <!-- Chat Mode History View -->
+        <div id="sidebar-view-history" class="sidebar-view-content" role="region" aria-label="Chat Sessions and History">
+          <div class="sidebar-section-header">
+            <button id="new-thread-btn" type="button" class="new-chat-btn">+ New Thread</button>
+            <span id="chat-clear-btn" hidden></span>
+          </div>
+          <div id="sidebar-panel-history" class="sidebar-view-panel active">
+            <div class="sidebar-section">
+              <div class="sidebar-section-header">
+                <span class="sidebar-heading">Conversations</span>
+                <button id="clear-all-threads-btn" type="button" class="sidebar-action-icon-btn" title="Clear all threads" aria-label="Clear all threads">&times;</button>
+              </div>
+              <div id="chat-thread-list" class="thread-list-wrap">
+                <ul id="thread-list" class="thread-list" aria-label="Chat Threads"></ul>
+              </div>
+            </div>
+            <details class="sidebar-collapsible" open>
+              <summary class="sidebar-heading sidebar-summary">Starter Prompts</summary>
+              <div class="sidebar-presets" role="group" aria-label="Quick Starter Prompts">
+                <button type="button" class="chat-preset-btn sidebar-preset-item" data-chat-prompt="Explain how Lorentz geodesic attention and integer E8 quantization avoid floating-point drift over long context.">
+                  Geometric Reasoning
+                </button>
+                <button type="button" class="chat-preset-btn sidebar-preset-item" data-chat-prompt="Review and fix any edge-case panic in this Rust snippet:\nfn median_pair(xs: &[i32]) -> i32 { xs[xs.len() / 2] + xs[xs.len() / 2 - 1] }">
+                  Debug Rust Snippet
+                </button>
+                <button type="button" class="chat-preset-btn sidebar-preset-item" data-chat-prompt="Inspect /workspace files, check git status, and draft a verification plan.">
+                  Workspace &amp; Git Audit
+                </button>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-model-status">
+            <span class="status-dot"></span>
+            <span>Stack: <code id="stat-schema">uor-r4.lut-stack/8</code> &middot; <code>memory.point.points</code></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Column 2: Center Workbench (Code Editor / Opaque Preview / Unified Diff + Bottom Terminal Split) -->
+    <section class="prism-center-workbench dockable-canvas-pane cursor-center-workbench workbench-center-pane" id="dockable-canvas-pane" aria-label="Center Code Workbench, Preview and Terminal">
+      <div id="editor-tabs-bar" class="cursor-editor-tabs-bar editor-tabs-bar" role="region" aria-label="Open Editor Tabs and Mode Toolbar">
+        <div id="cursor-editor-tabs" class="cursor-editor-tabs editor-tabs" role="tablist" aria-label="Open Files"></div>
+        <button id="editor-new-tab-btn" type="button" class="cursor-mini-btn" title="New File Tab" aria-label="New File Tab">+</button>
+        <span id="cursor-editor-tabs-bar" hidden></span>
+        <div class="cursor-workbench-toolbar" role="toolbar" aria-label="Workbench Surface Switcher">
+          <button id="workbench-tab-code" type="button" class="cursor-wb-btn active" data-workbench-mode="code" aria-pressed="true">Code</button>
+          <button id="workbench-tab-preview" type="button" class="cursor-wb-btn" data-workbench-mode="preview" aria-pressed="false">Preview</button>
+          <button id="workbench-tab-diff" type="button" class="cursor-wb-btn" data-workbench-mode="diff" aria-pressed="false">Diff</button>
+          <button id="cursor-cmdk-trigger-btn" type="button" class="cursor-wb-btn cursor-wb-btn-accent" title="Inline Edit Selection (Cmd+K)">Cmd+K</button>
+          <button id="cursor-run-check-btn" type="button" class="cursor-wb-btn" title="Run In-Wasm R4-32 Check">Check</button>
+          <button id="topbar-terminal-btn" type="button" class="cursor-wb-btn" data-canvas-tab="terminal" aria-pressed="true" title="Toggle Integrated Terminal Drawer (Ctrl+`)">Terminal</button>
+        </div>
+      </div>
+
+      <div id="cursor-breadcrumbs-bar" class="cursor-breadcrumbs-bar" aria-label="Editor Breadcrumbs">
+        <div id="cursor-breadcrumbs" class="cursor-breadcrumbs">
+          <span id="cursor-crumb-path" class="cursor-crumb-path">src/attention.rs</span>
+          <span class="crumb-sep">&middot;</span>
+          <span id="cursor-crumb-folder" class="crumb-dir">src</span>
+          <span class="crumb-sep">&rsaquo;</span>
+          <strong id="cursor-crumb-file" class="crumb-file">attention.rs</strong>
+          <span class="crumb-sep">&rsaquo;</span>
+          <code id="cursor-crumb-symbol" class="crumb-symbol">fn flock_attention_step</code>
+        </div>
+        <div class="cursor-breadcrumb-meta">
+          <span id="cursor-file-git-badge" class="cursor-git-pill">HEAD &middot; clean</span>
+        </div>
+      </div>
+
+      <div class="canvas-body">
+        <!-- Workbench Panel 1: Code Editor -->
+        <div id="canvas-panel-workspace" class="canvas-panel active" role="tabpanel" aria-labelledby="workbench-tab-code" tabindex="0">
+          <div id="cursor-code-editor" class="cursor-code-editor">
+            <div class="ide-pane cursor-code-editor-pane" id="editor-trainer-pane" aria-label="Workspace Code Editor">
+              <div class="pane-subheader cursor-editor-subheader">
+                <strong>Editor (<code id="editor-file-path">src/attention.rs</code>)</strong>
+                <div class="cursor-editor-header-right">
+                  <span class="cursor-shortcut-hint"><code>Cmd+K</code> Edit &middot; <code>Tab</code> Complete &middot; <code>Cmd+S</code> Save</span>
+                  <code id="editor-file-receipt" class="metric-code">&mdash;</code>
+                </div>
+              </div>
+
+              <div id="cursor-cmdk-bar" class="cursor-cmdk-bar" data-testid="cursor-cmdk-floating-bar" role="region" aria-label="Cmd+K Inline Edit Bar" hidden>
+                <div class="cursor-cmdk-header">
+                  <div class="cursor-cmdk-title-group">
+                    <span class="cursor-cmdk-badge">Cmd+K &middot; Holo v13</span>
+                    <code id="cursor-cmdk-range-badge" class="cursor-cmdk-range">src/attention.rs:Ln 1-12</code>
+                  </div>
+                  <button id="cursor-cmdk-close-btn" type="button" class="cursor-cmdk-close" title="Close Inline Edit (Esc)" aria-label="Close Inline Edit">&times;</button>
+                </div>
+                <div class="cursor-cmdk-form" role="group" aria-label="Inline Edit Controls">
+                  <label for="cursor-cmdk-input" class="sr-only">Inline Edit Instruction</label>
+                  <input id="cursor-cmdk-input" type="text" class="cursor-cmdk-input" placeholder="Edit selection or synthesize code in /workspace..." autocomplete="off" spellcheck="false">
+                  <button id="cursor-cmdk-submit-btn" type="button" class="cursor-cmdk-btn cursor-cmdk-btn-generate">Generate</button>
+                  <button id="cursor-cmdk-accept-btn" type="button" class="cursor-cmdk-btn cursor-cmdk-btn-accept" disabled>Accept</button>
+                  <button id="cursor-cmdk-reject-btn" type="button" class="cursor-cmdk-btn cursor-cmdk-btn-reject" disabled>Reject</button>
+                </div>
+                <pre id="cursor-cmdk-diff-hunk" class="code-block diff-colored-block cursor-cmdk-diff-hunk" aria-label="Inline Edit Unified Diff Hunk" hidden></pre>
+              </div>
+
+              <div class="field cursor-editor-field">
+                <label for="workspace-editor-textarea" class="sr-only">Active Workspace Source Code</label>
+                <div id="cursor-editor-surface" class="cursor-editor-surface">
+                  <div id="editor-line-numbers" class="cursor-line-gutter editor-line-numbers" aria-hidden="true">
+                    <div id="cursor-line-gutter">1</div>
+                  </div>
+                  <div id="cursor-ghost-overlay" class="cursor-ghost-overlay" aria-hidden="true"></div>
+                  <textarea id="workspace-editor-textarea" class="code-textarea cursor-code-textarea" rows="14" spellcheck="false"></textarea>
+                </div>
+              </div>
+
+              <div id="cursor-ghost-text-bar" class="cursor-ghost-text-bar" role="status" aria-live="polite" aria-label="Ghost-Text Autocomplete" hidden>
+                <span class="cursor-ghost-pill">Tab &middot; /7+/8</span>
+                <code id="cursor-ghost-text-preview" class="cursor-ghost-preview">pub fn flock_consensus_step(q12: &amp;[i16; 8]) -&gt; u8</code>
+                <span id="cursor-ghost-meta" class="cursor-ghost-meta">Basin #18</span>
+                <button id="cursor-ghost-accept-btn" type="button" class="cursor-ghost-accept-btn" title="Accept Completion (Tab)">Accept</button>
+              </div>
+
+              <div id="cursor-problems-strip" class="cursor-problems-strip" role="region" aria-label="Compiler Diagnostics">
+                <span class="cursor-problems-title">Diagnostics (<code>R4-32</code>):</span>
+                <span id="cursor-problems-summary" class="cursor-problems-ok">&#10003; 0 errors, 0 warnings</span>
+              </div>
+
+              <div class="button-row cursor-editor-actions">
+                <button id="workspace-save-btn" type="button" class="cursor-mini-btn">Save File (Cmd+S)</button>
+              </div>
+              <output id="workspace-status" class="admit-output" role="status" aria-live="polite"></output>
+              <ul id="workspace-file-list" class="workspace-list" hidden aria-label="Virtual Workspace Files"></ul>
+              <input id="workspace-mount-input" name="workspace-mount-input" type="file" multiple webkitdirectory hidden aria-label="Mount Local Repository Files">
+            </div>
+          </div>
+        </div>
+
+        <!-- Workbench Panel 2: Opaque Sandbox Preview -->
+        <div id="canvas-panel-preview" class="canvas-panel" role="tabpanel" aria-labelledby="workbench-tab-preview" tabindex="0" hidden>
+          <div class="preview-toolbar">
+            <code class="preview-origin-pill">sandbox="allow-scripts" &middot; ./index.html?surface=preview</code>
+            <button id="preview-refresh-btn" type="button" class="cursor-mini-btn">Refresh Preview</button>
+          </div>
+          <iframe id="live-preview-iframe" sandbox="allow-scripts" src="./index.html?surface=preview" credentialless title="Isolated Workspace Preview"></iframe>
+          <pre id="preview-console-output" class="preview-console-output" role="log" aria-live="polite" aria-label="Preview Console Output">Preview sandbox standby.</pre>
+        </div>
+
+        <!-- Workbench Panel 3: Unified Diff & Artifact Preview -->
+        <div id="canvas-panel-diff" class="canvas-panel" role="tabpanel" aria-labelledby="workbench-tab-diff" tabindex="0" hidden>
+          <div class="patch-card">
+            <div class="reply-card-header">
+              <span class="reply-title">Unified Diff (<code id="chat-diff-file">src/attention.rs</code>)</span>
+              <div class="diff-toolbar-group" role="group" aria-label="Diff Actions">
+                <button id="chat-diff-view-btn" type="button" class="table-action-btn active" aria-pressed="true">Diff</button>
+                <button id="chat-artifact-view-btn" type="button" class="table-action-btn" aria-pressed="false">Artifact</button>
+                <button id="chat-apply-patch-btn" type="button" class="table-action-btn">Apply Patch</button>
+                <button id="cursor-accept-all-btn" type="button" class="cursor-patch-action-btn cursor-patch-accept">Accept All</button>
+                <button id="cursor-reject-all-btn" type="button" class="cursor-patch-action-btn cursor-patch-reject">Reject All</button>
+              </div>
+            </div>
+            <div id="chat-diff-file-pills" class="diff-file-pills" role="tablist" aria-label="Staged Multi-File Patches"></div>
+            <pre id="chat-diff-preview" class="code-block diff-colored-block" aria-label="Proposed Unified Diff"></pre>
+            <div id="chat-artifact-preview" class="artifact-preview-container" aria-label="Interactive Artifact Preview" hidden></div>
+          </div>
+        </div>
+
+        <!-- Bottom Split Drawer: Integrated Linux Terminal -->
+        <div id="terminal-split-drawer" class="terminal-split-drawer" role="region" aria-label="Integrated Linux Terminal Drawer">
+          <div class="canvas-header">
+            <nav class="canvas-tabs" role="tablist" aria-label="Bottom Split Tabs">
+              <button id="canvas-tab-terminal" type="button" class="canvas-tab-btn active" role="tab" aria-selected="true" aria-controls="canvas-panel-terminal" data-tab-id="terminal">
+                <span>TERMINAL</span>
+                <span class="canvas-tab-pill">lexlean-sh</span>
+              </button>
+              <button id="canvas-tab-workspace" type="button" class="canvas-tab-btn" role="tab" aria-selected="false" aria-controls="canvas-panel-workspace" data-tab-id="workspace" hidden>
+                <span>Editor</span>
+              </button>
+            </nav>
+            <div class="terminal-drawer-actions">
+              <button id="terminal-open-inspectors-btn" type="button" class="btn-terminal-action" title="Open Observatory">Observatory</button>
+              <button id="close-canvas-pane-btn" type="button" class="canvas-close-btn" title="Toggle Terminal Drawer (Ctrl+`)" aria-label="Hide Terminal Drawer">&times;</button>
+            </div>
+          </div>
+
+          <div id="canvas-panel-terminal" class="canvas-panel active" role="tabpanel" aria-labelledby="canvas-tab-terminal" tabindex="0">
+            <div id="terminal-container" class="terminal-container">
+              <div id="terminal-topbar" class="terminal-topbar">
+                <div class="terminal-title">
+                  <span class="terminal-dot term-red"></span>
+                  <span class="terminal-dot term-yellow"></span>
+                  <span class="terminal-dot term-green"></span>
+                  <span class="terminal-name">MVM Linux RV64IMAC &mdash; /workspace</span>
+                </div>
+                <div class="terminal-actions">
+                  <button id="terminal-clear-btn" type="button" class="btn-terminal-action">Clear</button>
+                  <button id="terminal-reset-btn" type="button" class="btn-terminal-action">Reset Engine</button>
+                </div>
+              </div>
+              <div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-label="Terminal scrollback output"></div>
+              <form id="terminal-form" class="terminal-form" novalidate>
+                <label id="terminal-prompt-label" for="terminal-input" class="terminal-prompt">lexlean-sh $</label>
+                <input id="terminal-input" type="text" class="terminal-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Terminal Command Input">
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Column 3: Right Pane (Chat Stream + Composer + Docked Studio Observatory) -->
+    <div id="prism-right-column" class="prism-right-column">
+      <section class="prism-right-pane gpt-main-pane cowork-chat-pane cursor-ai-right-pane" id="claude-code-desktop" aria-labelledby="heading-claude-desktop">
+        <h1 id="heading-claude-desktop" class="sr-only">LexLean-R4 Studio Chat</h1>
+
+        <div id="chat-transcript" class="chat-transcript" role="log" aria-live="polite" aria-label="Assistant Conversation History">
+          <div id="chat-messages" class="chat-messages"></div>
+        </div>
+
+        <div class="gpt-composer-dock">
+          <div class="composer-shell">
+            <div id="composer-autocomplete-menu" class="composer-autocomplete-menu" role="listbox" aria-label="Slash Commands and Context Mentions" hidden></div>
+            <div id="hydration-inline-progress" class="hydration-inline-progress" role="status" aria-live="polite" hidden>
+              <div id="hydration-inline-progress-label" class="hydration-inline-progress-label">Preparing model weights...</div>
+              <div class="hydration-inline-progress-track"><div id="hydration-inline-progress-fill" class="hydration-inline-progress-fill"></div></div>
+            </div>
+
+            <form id="claude-chat-form" class="gpt-composer-form ts-rich-composer" novalidate>
+              <div id="composer-attachments-bar" class="composer-attachments-bar" aria-label="Attached Context Chips" hidden></div>
+
+              <div class="composer-field">
+                <label for="claude-chat-input" class="sr-only">Message UOR-R4 GLM</label>
+                <textarea id="claude-chat-input" data-studio-id="chat-input" name="claude-chat-input" rows="2" placeholder="Ask, build, inspect /workspace with pure-integer UOR-R4... (/think, /patch, Cmd+K)" autocomplete="off" spellcheck="false"></textarea>
+              </div>
+
+              <div id="composer-send-bar" class="composer-send-bar">
+                <div class="composer-send-bar-left">
+                  <button id="composer-attach-btn" type="button" class="composer-action-btn" title="Attach File (+)" aria-label="Attach File">+</button>
+                  <input type="file" id="composer-file-input" multiple hidden aria-label="Attach file">
+                  <select id="composer-model-select" class="composer-model-select" hidden aria-hidden="true" tabindex="-1">
+                    <option value="uor-r4.qwen3-0.6b-holo" selected>Qwen3 0.6B &middot; Fast (410 MB)</option>
+                    <option value="uor-r4.qwen3-1.7b-holo">Qwen3 1.7B &middot; Reasoning (1.1 GB)</option>
+                  </select>
+                  <button id="composer-slash-btn" type="button" class="composer-trigger-pill" title="Slash Commands" aria-label="Slash Commands">/</button>
+                  <button id="composer-mention-btn" type="button" class="composer-trigger-pill" title="Attach @ Context Chip" aria-label="Attach Context Mention">@</button>
+                </div>
+
+                <div class="composer-send-bar-right">
+                  <div class="composer-mode-group" role="group" aria-label="Composer Tool Policy">
+                    <button id="composer-mode-agent" type="button" class="composer-mode-btn active" data-composer-mode="agentic" aria-pressed="true" title="Agent mode (read and write tools)">Agent</button>
+                    <button id="composer-mode-plan" type="button" class="composer-mode-btn" data-composer-mode="plan" aria-pressed="false" title="Plan mode (read-only analysis)">Plan</button>
+                  </div>
+                  <button id="composer-autorun-toggle" type="button" class="composer-mode-btn active" aria-pressed="true" title="Toggle Auto-run for MVM commands">Auto-run: On</button>
+                  <span id="composer-token-badge" class="composer-token-badge" title="Live Token Estimate">0t</span>
+                  <button id="composer-stop-btn" type="button" class="composer-stop-btn" hidden title="Stop Streaming">Stop</button>
+                  <button id="composer-send-btn" type="submit" class="composer-send-btn" title="Send (Enter)" aria-label="Send Message">&crarr;</button>
+                  <button id="claude-chat-submit" type="submit" hidden tabindex="-1" aria-hidden="true">Send</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Docked Observatory Host in Studio Mode (data-observatory-host="dock") -->
+      <aside id="observatory-dock-split" class="observatory-dock-split" data-observatory-host="hud" aria-label="Studio Live Observatory Dock" hidden aria-hidden="true"></aside>
+    </div>
+
+    <!-- Bottom IDE Status Bar -->
+    <footer id="ide-status-bar" class="ide-status-bar cursor-status-bar" aria-label="Studio IDE Status Bar">
+      <div class="cursor-status-left status-bar-left">
+        <span id="status-remote-indicator" class="cursor-status-item status-remote" title="In-Browser WASM Execution">
+          <span class="status-dot status-dot-live"></span>
+          LexLean WASM
+        </span>
+        <span id="status-git-branch" class="cursor-status-item">&#9095; <span id="cursor-status-branch">main</span></span>
+        <span id="status-git-dirty" class="cursor-status-item">0 uncommitted</span>
+        <button id="status-problems" type="button" class="cursor-status-item cursor-status-btn" title="Run R4-32 Verification">
+          <span id="cursor-status-r432">0 &otimes; 0 &warn;</span>
+        </button>
+        <span id="status-model-badge" class="cursor-status-item">
+          <span id="active-model-badge" class="active-model-badge"><span id="cursor-status-model">UOR-R4 [Local LUT-8]</span></span>
+        </span>
+        <span id="cursor-status-local-badge" class="cursor-status-item cursor-status-local" hidden>LOCAL WASM &middot; 0 Cloud Calls</span>
+      </div>
+      <div class="cursor-status-center status-bar-center">
+        <span id="status-active-file" class="cursor-status-item">src/attention.rs</span>
+        <span id="status-cursor-pos" class="cursor-status-item"><span id="cursor-status-lncol">Ln 1, Col 1</span></span>
+        <span id="status-encoding" class="cursor-status-item"><span id="cursor-status-encoding">UTF-8</span></span>
+        <span id="status-language" class="cursor-status-item">Rust</span>
+      </div>
+      <div class="cursor-status-right status-bar-right">
+        <span id="cursor-status-ghost" class="cursor-status-item">Tab: /8 Ready</span>
+        <span id="cursor-status-q12" class="cursor-status-item">256D Q12 &middot; Cl(0,6)</span>
+        <button id="status-terminal-btn" type="button" class="cursor-status-item cursor-status-btn" title="Toggle Terminal (Ctrl+`)">Terminal</button>
+        <span id="cursor-status-bar" hidden></span>
+      </div>
+    </footer>
+  </main>
+
+  <!-- GitHub Host Vault Modal (R4-39) -->
+  <div id="github-connect-modal" class="prism-modal github-connect-modal" hidden role="dialog" aria-modal="true" aria-label="Connect GitHub Vault and Sync Repository">
+    <div id="github-connect-backdrop" class="inspectors-modal-backdrop"></div>
+    <div class="prism-modal-dialog github-connect-dialog">
+      <div class="github-connect-header">
+        <div>
+          <strong>GitHub Host Vault &amp; Repository Sync</strong>
+          <div class="github-connect-subtitle">Zero-NIC Host Vault &mdash; Credentials stay in Dedicated Worker memory</div>
+        </div>
+        <button id="close-github-connect-btn" type="button" class="btn-secondary btn-xs" aria-label="Close GitHub Vault">&times; Close</button>
+      </div>
+      <div class="github-connect-body">
+        <div class="field">
+          <label for="github-token-input">GitHub Personal Access Token</label>
+          <div class="github-input-row">
+            <input id="github-token-input" type="password" placeholder="Fine-grained PAT for private clone or push..." autocomplete="off" spellcheck="false">
+            <button id="save-github-token-btn" type="button" class="btn-primary">Save Token</button>
+            <button id="clear-github-token-btn" type="button" class="btn-secondary">Clear</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="github-repo-input">Clone or Connect Repository into <code>/workspace</code></label>
+          <div class="github-input-row">
+            <input id="github-repo-input" type="text" value="UOR-Foundation/Prism" placeholder="owner/repo" autocomplete="off" spellcheck="false">
+            <button id="github-detect-repo-btn" type="button" class="btn-secondary">Detect</button>
+            <button id="github-connect-branches-btn" type="button" class="btn-secondary">Branches</button>
+            <button id="clone-github-repo-btn" type="button" class="btn-primary">Clone</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="github-branch-select">Branch Selector &amp; New Branch</label>
+          <div class="github-input-row">
+            <select id="github-branch-select" aria-label="Select GitHub Branch">
+              <option value="main" selected>main</option>
+            </select>
+            <input id="github-new-branch-input" type="text" aria-label="New GitHub Branch Name" placeholder="feat/my-branch" autocomplete="off" spellcheck="false">
+            <button id="github-create-branch-btn" type="button" class="btn-secondary">Create Branch</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="spiralcore-relay-input">SpiralCore Edge Relay Endpoint (Optional)</label>
+          <div class="github-input-row">
+            <input id="spiralcore-relay-input" type="text" placeholder="Custom Secure WSS Relay Endpoint" autocomplete="off" spellcheck="false">
+            <button id="save-relay-url-btn" type="button" class="btn-secondary">Apply Relay</button>
+          </div>
+        </div>
+        <output id="github-connect-status" class="admit-output" role="status" aria-live="polite">Host Vault standby &middot; Direct-HTTPS DoH and GitHub REST ready.</output>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="prism-modal settings-modal" hidden role="dialog" aria-modal="true" aria-label="Studio Settings and Engine Preferences">
+    <div id="settings-modal-backdrop" class="inspectors-modal-backdrop"></div>
+    <div class="prism-modal-dialog settings-modal-dialog">
+      <div class="github-connect-header">
+        <div>
+          <strong>Studio Settings &amp; Engine Preferences</strong>
+          <div class="github-connect-subtitle">Appearance, Pure-Integer Inference &amp; Off-Origin Hydration Policy</div>
+        </div>
+        <button id="close-settings-modal-btn" type="button" class="btn-secondary btn-xs" aria-label="Close Settings">&times; Close</button>
+      </div>
+      <div class="github-connect-body">
+        <div class="field">
+          <label for="custom-theme-toggle">
+            <input type="checkbox" id="custom-theme-toggle">
+            <span>Enable Warm Light Theme (Default: Obsidian Dark)</span>
+          </label>
+        </div>
+        <div class="field">
+          <label for="custom-density-select">UI Density</label>
+          <select id="custom-density-select" class="sidebar-select">
+            <option value="comfortable">Comfortable</option>
+            <option value="compact" selected>Compact</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="custom-mode-select">Agentic Operating Mode</label>
+          <select id="custom-mode-select" class="sidebar-select">
+            <option value="coding" selected>Agentic Coding Harness</option>
+            <option value="math">Mathematical Verification</option>
+            <option value="fast">Fast Latent Inference</option>
+          </select>
+        </div>
+        <div class="field">
+          <div class="field-label-row">
+            <label for="custom-retain-lambda">Memory Retain Factor (&lambda;)</label>
+            <span id="custom-retain-lambda-val" class="metric-code">0.85</span>
+          </div>
+          <input type="range" id="custom-retain-lambda" min="0" max="1" step="0.05" value="0.85">
+        </div>
+        <div class="field">
+          <label for="custom-plurality-votes">Plurality Voting Ensemble Heads (<em>K</em>)</label>
+          <input type="number" id="custom-plurality-votes" min="1" max="16" value="8">
+        </div>
+        <div class="field">
+          <label for="mcp-policy-select">Tool Execution Security Policy</label>
+          <select id="mcp-policy-select" class="sidebar-select">
+            <option value="safe" selected>Safe Local Execution (In-Browser)</option>
+            <option value="confirm">Ask Before Execution</option>
+            <option value="deny">Deny All Tool Calls</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="settings-offline-q31-toggle">
+            <input type="checkbox" id="settings-offline-q31-toggle">
+            <span>Offline Emergency Mode: UOR-R4 Native Q31 D85 (0-Download 4L 256D)</span>
+          </label>
+        </div>
+        <div class="field">
+          <label for="settings-allow-off-origin-weights">
+            <input type="checkbox" id="settings-allow-off-origin-weights">
+            <span>Allow Custom External Weight Mirrors (Non-Catalog URLs)</span>
+          </label>
+        </div>
+        <div class="field">
+          <label for="settings-mlp-shortlist-mode">SwiGLU Geodesic Neuron Shortlisting (R4-61)</label>
+          <select id="settings-mlp-shortlist-mode" class="sidebar-select">
+            <option value="auto" selected>Auto (Receipt-Gated)</option>
+            <option value="sparse">Geodesic Sparse (K=1536)</option>
+            <option value="dense">Dense Exact (0-LSB)</option>
+          </select>
+        </div>
+        <div class="github-input-row">
+          <button id="topbar-prism-holo-btn" type="button" class="btn-secondary">Prism ID &amp; .holo Compiler</button>
+          <button id="settings-verify-slab-btn" type="button" class="btn-secondary">Verify / Repair OPFS Slab</button>
+        </div>
+        <output id="settings-modal-status" class="admit-output" role="status" aria-live="polite"></output>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Workspace File / Directory Modal -->
+  <div id="new-path-modal" class="prism-modal new-path-modal" hidden role="dialog" aria-modal="true" aria-label="Create New Workspace File or Directory">
+    <div id="new-path-modal-backdrop" class="inspectors-modal-backdrop"></div>
+    <div class="prism-modal-dialog new-path-modal-dialog">
+      <div class="github-connect-header">
+        <div>
+          <strong id="new-path-modal-title">New Workspace Path</strong>
+          <div class="github-connect-subtitle">Create file or directory inside MVM <code>/workspace</code></div>
+        </div>
+        <button id="close-new-path-modal-btn" type="button" class="btn-secondary btn-xs" aria-label="Close New Path Dialog">&times; Close</button>
+      </div>
+      <form id="new-path-form" class="github-connect-body" novalidate>
+        <input id="new-path-kind-input" type="hidden" value="file">
+        <div class="field">
+          <label for="new-path-input">Relative Path under <code>/workspace</code></label>
+          <input id="new-path-input" type="text" placeholder="src/new_module.rs" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="github-input-row">
+          <button id="new-path-submit-btn" type="submit" class="btn-primary">Create</button>
+          <button id="new-path-cancel-btn" type="button" class="btn-secondary">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Stitch Prism Identity & Hologram v4 .holo Compiler Modal -->
+  <div id="prism-holo-modal" class="prism-modal github-connect-modal" hidden role="dialog" aria-modal="true" aria-label="Stitch Prism Identity and Hologram v4 Compiler">
+    <div id="prism-holo-backdrop" class="inspectors-modal-backdrop"></div>
+    <div class="prism-modal-dialog github-connect-dialog">
+      <div class="github-connect-header">
+        <div>
+          <strong>Stitch Prism Identity &amp; Hologram v4 <code>.holo</code> Compiler</strong>
+          <div class="github-connect-subtitle">Login-free <code>uor-addr/sha256</code> identity + verifiable <code>holo://lexlean-r4</code> archive</div>
+        </div>
+        <button id="prism-holo-close-btn" type="button" class="btn-secondary btn-xs" aria-label="Close Prism Holo Modal">&times; Close</button>
+      </div>
+      <div class="github-connect-body">
+        <div id="prism-identity-summary" class="stitch-health-card">
+          <div><strong>Prism ID:</strong> <code id="prism-modal-prism-id">initializing&hellip;</code></div>
+          <div><strong>Device ID:</strong> <code id="prism-modal-device-id">&mdash;</code></div>
+          <div><strong>Persona:</strong> <code id="prism-modal-persona">unbound</code></div>
+          <div><strong>Latest <code>.holo</code> Fingerprint:</strong> <code id="prism-modal-holo-fp">not compiled yet</code></div>
+        </div>
+        <div class="field">
+          <label for="prism-persona-handle-input">Bind Foundry Persona Handle</label>
+          <div class="github-input-row">
+            <input id="prism-persona-handle-input" type="text" value="lexlean-r4-studio" placeholder="persona handle" autocomplete="off" spellcheck="false">
+            <button id="prism-bind-persona-btn" type="button" class="btn-secondary">Bind Persona</button>
+            <button id="prism-identity-init-btn" type="button" class="btn-secondary">Refresh ID</button>
+          </div>
+        </div>
+        <div class="github-input-row">
+          <button id="prism-compile-holo-btn" type="button" class="btn-primary">Compile &amp; Verify .holo v4</button>
+          <button id="prism-download-holo-btn" type="button" class="btn-secondary">Download .holo</button>
+          <button id="prism-copy-me-manifest-btn" type="button" class="btn-secondary">Inspect Descriptor</button>
+        </div>
+        <output id="prism-holo-status" class="admit-output" role="status" aria-live="polite">Stitch Prism Identity ready.</output>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Open & Command Palette Modal (Cmd+P / Cmd+Shift+P) -->
+  <div id="cursor-command-palette" class="cursor-command-palette cursor-quick-open-modal" data-testid="cursor-quick-open-modal" hidden role="dialog" aria-modal="true" aria-label="Quick Open and Command Palette">
+    <div class="cursor-palette-backdrop" id="cursor-palette-backdrop"></div>
+    <div class="cursor-palette-dialog">
+      <div class="cursor-palette-header">
+        <span id="cursor-palette-mode-badge" class="cursor-palette-mode-badge">Quick Open (Cmd+P)</span>
+        <input id="cursor-palette-input" class="cursor-palette-input" type="text" aria-label="Quick Open and Command Palette Filter" placeholder="Type a file name or &gt; for commands..." autocomplete="off">
+        <button id="cursor-palette-close-btn" type="button" class="btn-secondary btn-xs" title="Close (Esc)">Esc</button>
+      </div>
+      <div id="cursor-palette-list" class="cursor-palette-list" role="listbox" aria-label="Quick Open Results"></div>
+      <div class="cursor-palette-footer">
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Dismiss</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Dropdown Neural HUD & Engine Inspectors (also ?surface=observatory host) -->
+  <div id="inspectors-modal" data-studio-id="neural-hud-dropdown" class="inspectors-modal" hidden role="region" aria-label="Live Neural HUD and Engine Inspectors">
+    <div id="inspectors-modal-backdrop" class="inspectors-modal-backdrop" hidden></div>
+    <div class="inspectors-modal-dialog">
+      <div class="inspectors-modal-header">
+        <div class="inspectors-modal-brand">
+          <strong>Neural HUD &amp; Engine Inspectors</strong>
+          <span id="inspectors-live-pulse-pill" class="panel-badge">Live Worker Stream</span>
+        </div>
+        <nav class="canvas-tabs inspectors-tabs-nav" role="tablist" aria-label="Engine Inspector Tabs">
+          <button id="canvas-tab-traces" type="button" class="canvas-tab-btn" role="tab" aria-selected="false" aria-controls="canvas-panel-traces" data-tab-id="traces">
+            <span>Observatory &amp; 3D</span>
+          </button>
+          <button id="canvas-tab-inspector" type="button" class="canvas-tab-btn" role="tab" aria-selected="false" aria-controls="canvas-panel-inspector" data-tab-id="inspector">
+            <span>ML Inspector</span>
+          </button>
+          <button id="canvas-tab-diagnostics" type="button" class="canvas-tab-btn" role="tab" aria-selected="false" aria-controls="canvas-panel-diagnostics" data-tab-id="diagnostics">
+            <span>Diagnostics</span>
+          </button>
+          <button id="canvas-tab-mcp" type="button" class="canvas-tab-btn" role="tab" aria-selected="false" aria-controls="canvas-panel-mcp" data-tab-id="mcp">
+            <span>MCP Audit</span>
+          </button>
+          <button id="canvas-tab-feed" type="button" class="canvas-tab-btn" role="tab" aria-selected="false" aria-controls="canvas-panel-feed" data-tab-id="feed">
+            <span>Self-Improve</span>
+          </button>
+          <button id="canvas-tab-consolidation" type="button" class="canvas-tab-btn" role="tab" aria-selected="false" aria-controls="canvas-panel-consolidation" data-tab-id="consolidation">
+            <span>Consolidation</span>
+          </button>
+          <button id="canvas-tab-customizations" type="button" class="canvas-tab-btn" role="tab" aria-selected="false" aria-controls="canvas-panel-customizations" data-tab-id="customizations">
+            <span>Preferences</span>
+          </button>
+        </nav>
+        <button id="close-inspectors-modal-btn" type="button" class="btn-secondary btn-xs" title="Close Inspectors (Esc)" aria-label="Close Inspectors">&times; Close</button>
+      </div>
+
+      <div id="neural-hud-compact-strip" class="neural-hud-compact-strip" role="region" aria-label="Compact Live Neural HUD Ribbon">
+        <div class="neural-hud-metrics-row">
+          <span class="neural-hud-chip"><strong>TTFT</strong> <code id="neural-hud-ttft">&mdash;</code></span>
+          <span class="neural-hud-chip"><strong>Speed</strong> <code id="neural-hud-tps">&mdash;</code></span>
+          <span class="neural-hud-chip"><strong>Lane</strong> <code id="neural-hud-backend">wasm-simd128</code></span>
+          <span class="neural-hud-chip"><strong>KV</strong> <code id="neural-hud-kv">0 tok</code></span>
+        </div>
+        <div class="neural-hud-actions-row">
+          <canvas id="neural-hud-sparkline-canvas" class="neural-hud-sparkline-canvas" width="110" height="22" title="Kappa Resonance Sparkline"></canvas>
+          <button id="neural-hud-expand-btn" type="button" class="btn-secondary btn-xs" aria-expanded="false" aria-controls="canvas-panel-traces">4-Canvas Deck &#9662;</button>
+          <button id="neural-hud-close-btn" type="button" class="btn-secondary btn-xs" title="Hide Neural HUD" aria-label="Hide Neural HUD">&times;</button>
+        </div>
+      </div>
+
+      <div class="inspectors-modal-body">
+        <!-- Traces & 4-Canvas Live Holo Observatory -->
+        <div id="canvas-panel-traces" class="canvas-panel" role="tabpanel" aria-labelledby="canvas-tab-traces" tabindex="0">
+          <div class="traces-header">
+            <h3>Holo Observatory &amp; OTel Waterfall (<code>uor.gllm.trace/1</code>)</h3>
+            <div class="agent-mini-btn-group">
+              <button id="export-otlp-json-btn" type="button" class="agent-mini-btn agent-mini-btn-primary">Toggle OTLP/JSON</button>
+              <span id="live-otel-trace-badge" class="panel-badge">uor.gllm.trace/1</span>
+            </div>
+          </div>
+          <div class="traces-metrics-grid">
+            <div class="diag-item"><span class="diag-label">Root Trace ID</span><code id="trace-stat-trace-id">&mdash;</code></div>
+            <div class="diag-item"><span class="diag-label">Interned UOR Hashes</span><code id="trace-stat-interned-count">0</code></div>
+            <div class="diag-item"><span class="diag-label">Dedup Hits</span><code id="trace-stat-dedup-hits">0</code></div>
+            <div class="diag-item"><span class="diag-label">Payload Savings</span><code id="trace-stat-savings">0%</code></div>
+          </div>
+
+          <section id="holo-observatory-deck" class="holo-observatory-deck" aria-label="Holo v13 Live Neural and Storage Geometry Observatory">
+            <div class="holo-obs-toolbar">
+              <div class="holo-obs-title-group">
+                <strong class="holo-obs-title">Holo v13 Live Neural &amp; Storage Geometry Observatory</strong>
+                <span id="holo-obs-status-badge" class="neural-3d-status">Awaiting Live Token Frame</span>
+              </div>
+              <div class="holo-obs-actions">
+                <button id="holo-obs-mlp-mode-btn" type="button" class="neural-btn">MLP: Auto</button>
+                <button id="holo-obs-verify-slab-btn" type="button" class="neural-btn">Verify Slab</button>
+                <button id="holo-obs-refresh-storage-btn" type="button" class="neural-btn">Refresh Storage Map</button>
+                <button id="holo-obs-pause-toggle" type="button" class="neural-btn">Live Stream: ON</button>
+              </div>
+            </div>
+            <div class="holo-obs-stats-strip">
+              <div class="diag-item"><span class="diag-label">TTFT / Speed</span><code id="holo-obs-speed-stat">&mdash;</code></div>
+              <div class="diag-item"><span class="diag-label">Prefix KV Reused</span><code id="holo-obs-prefix-stat">0 tok</code></div>
+              <div class="diag-item"><span class="diag-label">Shortlist K / Min Hamming</span><code id="holo-obs-shortlist-stat">4096 / &mdash;</code></div>
+              <div class="diag-item"><span class="diag-label">Execution Backend</span><code id="holo-obs-backend-stat">wasm-simd128</code></div>
+            </div>
+            <div class="holo-obs-grid">
+              <div class="holo-obs-card">
+                <div class="holo-obs-card-head">
+                  <span>1. 28-Layer Residual &amp; Bit-Width Waterfall</span>
+                  <code id="holo-obs-layer-caption">Q18..NORM</code>
+                </div>
+                <canvas id="holo-layer-waterfall-canvas" class="holo-obs-canvas" width="460" height="220" aria-label="28-Layer Residual Magnitude and Bit-Width Waterfall"></canvas>
+              </div>
+              <div class="holo-obs-card">
+                <div class="holo-obs-card-head">
+                  <span>2. 151,936-Vocab RHT-512 Hamming &amp; Logit Race</span>
+                  <code id="holo-obs-vocab-caption">Top-6 Q16 Logits</code>
+                </div>
+                <canvas id="holo-shortlist-race-canvas" class="holo-obs-canvas" width="460" height="220" aria-label="RHT-512 Hamming Bell Curve and Top-6 Logit Race"></canvas>
+              </div>
+              <div class="holo-obs-card">
+                <div class="holo-obs-card-head">
+                  <span>3. Causal Starling-Flock Sparse Attention Matrix</span>
+                  <code id="holo-obs-flock-caption">KV Peaks + Prefix Reuse</code>
+                </div>
+                <canvas id="holo-causal-flock-canvas" class="holo-obs-canvas" width="460" height="220" aria-label="Causal Starling-Flock Sparse Attention Matrix"></canvas>
+              </div>
+              <div class="holo-obs-card">
+                <div class="holo-obs-card-head">
+                  <span>4. Stationary OPFS + MVM CoW + 3D RHT Hypercube</span>
+                  <code id="holo-obs-storage-caption">1 MiB Pieces &middot; 4 KiB Sectors</code>
+                </div>
+                <canvas id="holo-storage-geometry-canvas" class="holo-obs-canvas" width="460" height="220" aria-label="Stationary OPFS Layout MVM CoW Sectors and 3D RHT Vocab Clusters"></canvas>
+              </div>
+            </div>
+          </section>
+
+          <div id="neural-3d-viewport" class="neural-3d-viewport" role="region" aria-label="3D Holographic Neural Process Viewport">
+            <div class="neural-3d-toolbar">
+              <div class="neural-3d-title-group">
+                <span class="neural-3d-title">Riemannian Manifold &middot; Least-Action Geodesics (<em>k</em> = 7)</span>
+                <span id="neural-3d-status" class="neural-3d-status" role="status" aria-live="polite">Initializing &middot; WebGL2</span>
+              </div>
+              <div class="neural-3d-controls">
+                <button id="neural-3d-pulse-btn" type="button" class="neural-btn">Fire Cascade</button>
+                <button id="neural-3d-labels-toggle" type="button" class="neural-btn">Labels: ON</button>
+                <button id="neural-3d-reset-btn" type="button" class="neural-btn">Reset Camera</button>
+                <button id="neural-3d-anim-toggle" type="button" class="neural-btn">Pause Orbit</button>
+              </div>
+            </div>
+            <div class="neural-cognitive-stages" aria-label="Geometric Stages">
+              <div class="cognitive-stage-pill active" id="neural-stage-context"><span class="stage-step">1. Cl(0,6)</span><code id="neural-stage-context-val">256D Q12</code></div>
+              <div class="cognitive-stage-pill active" id="neural-stage-attention"><span class="stage-step">2. Flock</span><code id="neural-stage-attention-val">8-Head Swarm</code></div>
+              <div class="cognitive-stage-pill active" id="neural-stage-radix"><span class="stage-step">3. Basins</span><code id="neural-stage-radix-val">17,408 Basins</code></div>
+              <div class="cognitive-stage-pill active" id="neural-stage-horizon"><span class="stage-step">4. Geodesic</span><code id="neural-stage-horizon-val">Least-Action</code></div>
+              <div class="cognitive-stage-pill active" id="neural-stage-backprop"><span class="stage-step">5. Icosian</span><code id="neural-stage-backprop-val">17 Roots</code></div>
+            </div>
+            <div class="neural-3d-canvas-wrap">
+              <canvas id="neural-3d-canvas" class="neural-3d-canvas" width="800" height="440" aria-label="Interactive 3D Holographic Neural WebGL Canvas"></canvas>
+              <div id="neural-3d-labels" class="neural-3d-labels" aria-hidden="true"></div>
+            </div>
+            <div id="neural-ospf-ticker" class="neural-ospf-ticker">
+              <span class="ospf-ticker-badge">GEODESIC ACTION ROUTE</span>
+              <span id="neural-ospf-route-text" class="ospf-ticker-route">Token Ingress &rarr; Clifford Holonomy &rarr; Radix /8 Basins &rarr; Least Action</span>
+            </div>
+          </div>
+
+          <pre id="trace-raw-otlp-output" class="code-block" hidden aria-label="Hydrated OTLP JSON Payload"></pre>
+          <div id="trace-waterfall-tree" class="trace-waterfall-tree"></div>
+        </div>
+
+        <!-- ML Coordinate Inspector -->
+        <div id="canvas-panel-inspector" class="canvas-panel" role="tabpanel" aria-labelledby="canvas-tab-inspector" tabindex="0" hidden>
+          <div class="inspector-panel-container">
+            <div class="pane-subheader">
+              <strong>ML &amp; Geometric Coordinate Inspector</strong>
+              <span class="metric-code">256D Q12 Latent Space</span>
+            </div>
+            <div class="inspector-section">
+              <h4>256D Latent Projection Activation Sparkline</h4>
+              <div id="inspector-sparkline" class="inspector-sparkline-grid"></div>
+            </div>
+            <div class="inspector-section">
+              <h4>Clifford <span class="latex-mathcal">C</span>&#8467;(0,6) Graded Subspaces (2<sup>6</sup> = 64 Basis Elements)</h4>
+              <div id="inspector-clifford-grades" class="inspector-clifford-grid">
+                <div class="grade-cell"><span class="grade-title">Gr 0</span><span class="grade-dim">1</span></div>
+                <div class="grade-cell"><span class="grade-title">Gr 1</span><span class="grade-dim">6</span></div>
+                <div class="grade-cell"><span class="grade-title">Gr 2</span><span class="grade-dim">15</span></div>
+                <div class="grade-cell"><span class="grade-title">Gr 3</span><span class="grade-dim">20</span></div>
+                <div class="grade-cell"><span class="grade-title">Gr 4</span><span class="grade-dim">15</span></div>
+                <div class="grade-cell"><span class="grade-title">Gr 5</span><span class="grade-dim">6</span></div>
+                <div class="grade-cell"><span class="grade-title">Gr 6</span><span class="grade-dim">1</span></div>
+              </div>
+            </div>
+            <div class="inspector-section">
+              <h4>Icosian Golden Quaternion Roots (<span class="latex-mathbb">&#8484;</span>[&phi;], 17 Roots)</h4>
+              <div id="inspector-icosian-roots" class="inspector-icosian-list"></div>
+            </div>
+            <div class="inspector-section">
+              <h4>E8 Lattice Root Occupancy (16 &times; 64 &times; 17)</h4>
+              <div id="inspector-e8-grid" class="inspector-e8-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MCP Tool Audit Panel -->
+        <div id="canvas-panel-mcp" class="canvas-panel" role="tabpanel" aria-labelledby="canvas-tab-mcp" tabindex="0" hidden>
+          <div class="mcp-panel-container">
+            <div class="pane-subheader">
+              <strong>Model Context Protocol (MCP) Audit Log</strong>
+              <span class="metric-code">In-Browser Sandbox</span>
+            </div>
+            <div id="mcp-tools-list" class="mcp-tools-list"></div>
+            <div id="mcp-audit-log" class="mcp-audit-log" role="log" aria-live="polite">
+              <div class="mcp-log-item">[Bootstrap] MCP in-browser sandbox active.</div>
+            </div>
+            <div class="mcp-audit-actions">
+              <button id="mcp-audit-export-btn" type="button" class="btn-secondary btn-sm">Export Audit Journal (NDJSON)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verdant Synthesis & .uorc Watchdog Feed Panel -->
+        <div id="canvas-panel-feed" class="canvas-panel" role="tabpanel" aria-labelledby="canvas-tab-feed" tabindex="0" hidden>
+          <div class="feed-header">
+            <h3>Verdant Synthesis KPIs &amp; <code>.uorc</code> Watchdog</h3>
+            <span id="verdant-synthesis-panel-badge" class="panel-badge">4-Facet Holon &middot; 0 Float Ops</span>
+          </div>
+          <div id="uorc-watchdog-banner" class="frontier-summary-banner">
+            <div class="frontier-banner-top">
+              <strong>OPFS <code>/generations/</code> <code>.uorc</code> Capsule &amp; 3-Strike Watchdog</strong>
+              <span id="uorc-worker-pool-badge" class="paper-badge">Worker Pool: Probing</span>
+            </div>
+            <p id="uorc-watchdog-status" class="frontier-banner-desc">Active Head: <code>gen-0</code> &middot; Strikes: <code>0/3</code></p>
+            <div class="paper-actions">
+              <button id="uorc-admit-capsule-btn" type="button" class="paper-test-btn">Admit Verified .uorc Capsule</button>
+              <button id="uorc-rollback-btn" type="button" class="paper-test-btn">Simulate Watchdog Rollback</button>
+            </div>
+          </div>
+          <div id="telos-self-improve-card" class="frontier-summary-banner">
+            <div class="frontier-banner-top">
+              <strong>Verdant Ontological Telos (<code>R4-55</code>)</strong>
+              <span id="telos-verdict-badge" class="paper-badge">TelosAdmitted</span>
+            </div>
+            <p id="telos-summary-text" class="frontier-banner-desc">Parametric loss minimization over Opacity, Legibility &amp; Dissonance.</p>
+            <div class="paper-actions">
+              <button id="telos-run-tick-btn" type="button" class="paper-test-btn">Run Verdant Telos Tick</button>
+            </div>
+          </div>
+          <div id="verdant-synthesis-kpi-grid" class="frontier-claims-grid"></div>
+          <div id="engine-frontier-ledger" class="frontier-ledger-section"></div>
+          <div class="feed-grid" id="literature-feed-list"></div>
+        </div>
+
+        <!-- Diagnostics Panel -->
+        <div id="canvas-panel-diagnostics" class="canvas-panel" role="tabpanel" aria-labelledby="canvas-tab-diagnostics" tabindex="0" hidden>
+          <div class="metrics-grid" role="region" aria-label="Geometric Engine Metrics">
+            <div class="metric-card"><span class="metric-label">Vocabulary Atoms</span><strong id="stat-vocab" class="metric-value">0</strong></div>
+            <div class="metric-card"><span class="metric-label">/7 Opening Rows</span><strong id="stat-turn-rows" class="metric-value">0 / 0</strong></div>
+            <div class="metric-card"><span class="metric-label">/8 Point-Key Rows</span><strong id="stat-point-rows" class="metric-value">0</strong></div>
+            <div class="metric-card"><span class="metric-label">Occupied Cells</span><strong id="stat-cells" class="metric-value">0 / 256</strong></div>
+            <div class="metric-card"><span class="metric-label">Trained Epochs</span><strong id="stat-train-epochs" class="metric-value">0 ep</strong></div>
+            <div class="metric-card metric-card-wide"><span class="metric-label">State Receipt (SHA-256)</span><code id="stat-state-receipt" class="metric-code">initializing&hellip;</code></div>
+          </div>
+          <div class="diag-grid" id="chat-flock-grid">
+            <div class="diag-item"><span class="diag-label">Consensus</span><code id="chat-diag-consensus">Cl(0)</code></div>
+            <div class="diag-item"><span class="diag-label">Resonance</span><code id="chat-diag-resonance">0</code></div>
+            <div class="diag-item"><span class="diag-label">Icosian Root</span><code id="chat-diag-root">root #0</code></div>
+            <div class="diag-item"><span class="diag-label">Turn Receipt</span><code id="chat-diag-receipt">&mdash;</code></div>
+          </div>
+        </div>
+
+        <!-- Weight Consolidation Panel -->
+        <div id="canvas-panel-consolidation" class="canvas-panel" role="tabpanel" aria-labelledby="canvas-tab-consolidation" tabindex="0" hidden>
+          <div class="consolidation-header">
+            <h3>Self-Organizing Weight Consolidation</h3>
+            <span class="panel-badge">Web Worker &middot; Discrete Coordinate Descent</span>
+          </div>
+          <div class="consolidation-controls">
+            <div class="field">
+              <label for="consolidation-epochs">Optimization Sweeps (1..12)</label>
+              <input id="consolidation-epochs" type="number" min="1" max="12" value="3">
+            </div>
+            <button id="run-consolidation-btn" type="button" class="btn-primary">Run Consolidation</button>
+          </div>
+          <div class="progress-bar-container">
+            <progress id="consolidation-progress-bar" value="0" max="100" class="progress-bar-fill"></progress>
+          </div>
+          <div class="diag-grid">
+            <div class="diag-item"><span class="diag-label">Status</span><code id="consolidation-status-text">Ready</code></div>
+            <div class="diag-item"><span class="diag-label">Initial Loss</span><code id="consolidation-stat-init-loss">&mdash;</code></div>
+            <div class="diag-item"><span class="diag-label">Final Loss</span><code id="consolidation-stat-final-loss">&mdash;</code></div>
+            <div class="diag-item"><span class="diag-label">Reduction</span><code id="consolidation-stat-reduction">&mdash;</code></div>
+            <div class="diag-item"><span class="diag-label">Weight Size</span><code id="consolidation-stat-size">&mdash;</code></div>
+          </div>
+          <div class="console-box">
+            <span class="console-title">Worker Log</span>
+            <pre id="consolidation-log-stream" class="console-log-stream" aria-label="Consolidation Worker Log"></pre>
+          </div>
+        </div>
+
+        <!-- Customizations Summary Panel -->
+        <div id="canvas-panel-customizations" class="canvas-panel" role="tabpanel" aria-labelledby="canvas-tab-customizations" tabindex="0" hidden>
+          <div class="pane-subheader">
+            <strong>Preferences &amp; Runtime Policies</strong>
+            <span class="metric-code">Use Topbar Settings (&equiv;) to Edit</span>
+          </div>
+          <p class="panel-description">Theme, UI density, retain factor (&lambda;), plurality heads (<em>K</em>), MCP tool policy, and off-origin weight download consent live in the unified Settings dialog.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden compatibility hooks preserved for honest_model_plumbing_e2e and app.js contracts -->
+  <div id="prism-compat-hooks" hidden aria-hidden="true">
+    <button id="cursor-hydrate-shards-btn" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+    <button id="cursor-train-quick-btn" type="button" hidden aria-hidden="true" tabindex="-1"></button>
+  </div>
+
+  <!-- Isolated ?surface=preview mount -->
+  <div id="preview-sandbox-root" class="preview-sandbox-root" hidden></div>
+
+  <script type="module" src="app.js?v=v12r4-3219db005ae5"></script>
+</body>
+</html>
