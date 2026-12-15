@@ -1,3 +1,8 @@
+<picture>
+  <source srcset="assets/readme-banner.webp" type="image/webp">
+  <img src="assets/readme-banner.png" alt="UOR-R4: Geometric language research, UOR Foundation" width="100%">
+</picture>
+
 <p align="center">
   <img src="docs/figures/start/hero-how-it-thinks.svg" alt="How UOR-R4 predicts the next word: text is cut into numbered pieces, placed as points on a geometric object, and read by rotating a few neighbours into one frame." width="100%">
 </p>
@@ -25,6 +30,10 @@ UOR-R4 is an open research project testing whether geometry and exact memory can
 > repository is the record to 12 December, and the sections below describe that record. Current
 > status, dated and pinned to commits: **[the R4 line](docs/r4-line/README.md)**. Corrections to
 > the 13 December thesis: **[errata](docs/r4-line/thesis-errata.md)**.
+
+**Start here:** [Read the active R4 line](docs/r4-line/README.md) for the current research status, or [try the historical M1 next-token predictor](#quick-start) to explore the previously qualified model.
+
+**Contents:** [At a glance](#at-a-glance) · [What this is](#what-this-is) · [Current state](#current-state) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Repository map](#repository-map) · [Contributing](#contributing) · [Citation and license](#citation-and-license) · [Contributors](#contributors)
 
 ## At a glance
 
